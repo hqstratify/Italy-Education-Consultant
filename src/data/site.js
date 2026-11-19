@@ -11,30 +11,21 @@
  */
 
 /**
- * PRIMARY NUMBER — deliberately a single number.
+ * THE PUBLIC PHONE NUMBER — one number, everywhere (correction C9).
  *
- * Every "Call" button, phone icon and dialer CTA across the site — including
- * the legal pages — is built from these constants, so every direct-call action
- * lands on the same line. Change it here and the whole site follows. Do not
- * hard-code a number anywhere else.
+ * Owner-confirmed 19 Nov 2026: 087963 71248 is the only public number. The
+ * two older lines (82874 40841, 78387 37649) were removed from the site.
+ *
+ * The display format matches the Google Business Profile exactly, because
+ * Google compares the number shown on the site with the listing. The tel:
+ * link uses full international format so the dialer works from any country.
+ *
+ * Every phone link, Call button and schema field is built from these three
+ * constants. Never hard-code a number anywhere else.
  */
-export const PHONE_DISPLAY = '+91 87963 71248';
+export const PHONE_DISPLAY = '087963 71248';
 export const PHONE_DIGITS = '918796371248';
 export const PHONE_HREF = `tel:+${PHONE_DIGITS}`;
-
-/**
- * PUBLISHED DIRECTORY — every reachable line, listed in the footer and in the
- * Contact section's Phone block.
- *
- * This is separate from the primary number above on purpose: the directory
- * lists all reachable lines, while Call buttons always route to the primary.
- * Each entry is individually clickable via its own tel: link.
- */
-export const PHONE_NUMBERS = [
-  { display: '+91 82874 40841', digits: '918287440841' },
-  { display: '+91 78387 37649', digits: '917838737649' },
-  { display: '+91 87963 71248', digits: '918796371248' },
-];
 
 /** Live Google Business Profile / Maps listing. */
 export const GOOGLE_BUSINESS_URL = 'https://maps.app.goo.gl/w7wQryRTsKEsRbgY6';
@@ -42,15 +33,33 @@ export const GOOGLE_BUSINESS_URL = 'https://maps.app.goo.gl/w7wQryRTsKEsRbgY6';
 /** TO CONFIRM — direct Google Reviews link (only surface real reviews). */
 export const GOOGLE_REVIEWS_URL = 'https://maps.app.goo.gl/w7wQryRTsKEsRbgY6';
 
+/**
+ * Owner-confirmed 19 Nov 2026 as this business's own account, in answer to
+ * correction C12 (which had assumed it belonged to a different brand).
+ */
 export const INSTAGRAM_URL = 'https://www.instagram.com/iestudyitaly';
 export const INSTAGRAM_HANDLE = '@iestudyitaly';
 
+/**
+ * NAP — must stay identical here, in the footer, on the contact page, in the
+ * schema and on the Google Business Profile (corrections C10 and C11).
+ *
+ * Postcode owner-confirmed 19 Nov 2026 as 110015, matching the Google
+ * listing. The site previously showed 110027. Do not change it again
+ * without checking Google first — repeated NAP edits hurt local ranking.
+ */
 export const ADDRESS_LINES = [
   'Italy Education Consultants',
   'Third Floor, B-11, Frontside,',
   'Block B, Rajouri Garden,',
-  'New Delhi, Delhi 110027, India',
+  'New Delhi 110015',
 ];
+
+/** Single-line NAP, for schema and anywhere the address must not wrap. */
+export const ADDRESS_ONE_LINE =
+  'Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi 110015';
+
+export const POSTAL_CODE = '110015';
 
 /**
  * Verified listing coordinates, resolved from the business Google Maps link.
@@ -63,7 +72,7 @@ export const DIRECTIONS_URL = GOOGLE_BUSINESS_URL;
 
 export const MAP_EMBED_URL =
   `https://www.google.com/maps?q=${encodeURIComponent(
-    'Italy Education Consultants, B-11, Block B, Rajouri Garden, New Delhi, Delhi 110027'
+    `Italy Education Consultants, ${ADDRESS_ONE_LINE}`
   )}&ll=${GEO.lat},${GEO.lng}&z=17&hl=en&output=embed`;
 
 /** TO CONFIRM — business hours (not supplied yet; shown as originally briefed). */

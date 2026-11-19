@@ -16,7 +16,6 @@ import Section, { Eyebrow } from '../components/ui/Section';
 import Reveal from '../components/ui/Reveal';
 import InstagramIcon from '../components/ui/InstagramIcon';
 import {
-  PHONE_NUMBERS,
   PHONE_DISPLAY,
   PHONE_HREF,
   ADDRESS_LINES,
@@ -340,18 +339,15 @@ export default function ContactPage() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <Reveal delay={0} className="h-full">
               <InfoCard icon={Phone} title="Phone">
-                <ul className="space-y-1">
-                  {PHONE_NUMBERS.map((phone) => (
-                    <li key={phone.digits}>
-                      <a
-                        href={`tel:+${phone.digits}`}
-                        className="inline-block whitespace-nowrap tabular-nums transition-colors hover:text-forest"
-                      >
-                        {phone.display}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <a
+                  href={PHONE_HREF}
+                  className="inline-block whitespace-nowrap tabular-nums transition-colors hover:text-forest"
+                >
+                  {PHONE_DISPLAY}
+                </a>
+                <span className="mt-1 block text-[13.5px] text-charcoal/55">
+                  {HOURS.days}, {HOURS.time}
+                </span>
               </InfoCard>
             </Reveal>
 

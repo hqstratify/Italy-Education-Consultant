@@ -6,7 +6,9 @@ import {
   INSTAGRAM_URL,
   INSTAGRAM_HANDLE,
   GOOGLE_BUSINESS_URL,
-  PHONE_NUMBERS,
+  ADDRESS_LINES,
+  PHONE_DISPLAY,
+  PHONE_HREF,
 } from '../data/site';
 
 /**
@@ -46,29 +48,24 @@ export default function Footer({ linkPrefix = '', stickyBarSpace = true }) {
             <p className="mt-6 max-w-[36ch] text-[15px] leading-relaxed text-sage/70">
               Specialist guidance for Indian students planning to pursue higher education in Italy.
             </p>
-            <p className="mt-6 text-[13.5px] leading-relaxed text-sage/55">
-              Rajouri Garden, New Delhi 110027
-            </p>
+            {/* NAP block — must stay word for word identical to the contact
+                page, the schema and the Google Business Profile (C11). */}
+            <address className="mt-6 not-italic text-[13.5px] leading-relaxed text-sage/55">
+              {ADDRESS_LINES.slice(1).map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
 
-            {/* Directory of every published line. Call CTAs elsewhere on the
-                site always route to PHONE_HREF instead. */}
-            <div className="mt-8">
-              <h3 className="flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-sage/50">
-                <Phone size={13} aria-hidden="true" />
-                Call Us
-              </h3>
-              <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                {PHONE_NUMBERS.map((phone) => (
-                  <li key={phone.digits}>
-                    <a
-                      href={`tel:+${phone.digits}`}
-                      className="inline-block whitespace-nowrap py-1 text-[14.5px] tabular-nums text-sage/85 transition-colors hover:text-ivory"
-                    >
-                      {phone.display}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-6">
+              <a
+                href={PHONE_HREF}
+                className="inline-flex items-center gap-2.5 text-[15px] tabular-nums text-sage/85 transition-colors hover:text-ivory"
+              >
+                <Phone size={14} aria-hidden="true" />
+                {PHONE_DISPLAY}
+              </a>
             </div>
           </div>
 

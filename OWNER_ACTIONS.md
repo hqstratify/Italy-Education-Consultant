@@ -161,15 +161,28 @@ campaigns.
 Phase 2 changes the homepage, footer, contact page and schema. These answers are
 needed first — the full list is in `PLACEHOLDERS_TODO.md`.
 
+**Answered on 19 November 2026 and already applied to the site:** postcode
+**110015**, Instagram **@iestudyitaly** (confirmed as yours), **087963 71248**
+as the only public number, and the four trust figures confirmed as provable.
+
+Still needed:
+
 | # | Question | Why it matters |
 | --- | --- | --- |
-| 1 | **What is the correct postcode — 110015 or 110027?** Check a utility bill or the rent agreement. | Google says 110015, the website says 110027. They must match exactly, and it must only be changed **once**. |
-| 2 | **Which Instagram account belongs to this business?** | The footer currently links to `@iestudyitaly`, which is a different brand and must be removed. |
-| 3 | **Confirm the single public phone number: 087963 71248.** The site currently shows three. | Google shows one number. The other two must be removed or justified. |
-| 4 | **Can you prove the figures 11K+ students, 50+ universities, 10 years and 99% visa success from records?** | Unprovable numbers must come off the site (correction C15). |
-| 5 | **Exact opening hours, as shown on Google.** | They must match the Business Profile word for word. |
-| 6 | **Which host is the website on?** | See action 1. |
-| 7 | **A real photo of the team at the Rajouri Garden office.** | The plan requires a real photo, not stock, in the homepage hero. |
+| 1 | **Exact opening hours, as shown on Google.** | They must match the Business Profile word for word. The site currently shows Mon–Sat, 10:00 AM – 7:00 PM. |
+| 2 | **Which host is the website on?** | See action 1 at the top of this file. |
+| 3 | **A real photo of the team at the Rajouri Garden office.** | The plan requires a real photo, not stock, in the homepage hero. |
+| 4 | **Where should enquiry forms be delivered?** | Both forms currently have nowhere to send to. A form service (Formspree, Web3Forms) or a CRM endpoint is needed before the new pages start driving traffic. |
+
+### One thing to keep an eye on
+
+Your Instagram is **@iestudyitaly**, and you have confirmed the account is
+yours, so the site links to it. Just be aware the plan's correction C14 warns
+against sharing a social account with IE Study Abroad / Immigration Experts —
+if that account is ever *also* used for another business, Google can read it as
+a signal that the two companies are the same, which works against ranking this
+listing on its own. If it is used only for Italy Education Consultants, there
+is nothing to do.
 
 ---
 
@@ -178,7 +191,8 @@ needed first — the full list is in `PLACEHOLDERS_TODO.md`.
 | Item | Value |
 | --- | --- |
 | Canonical site address | `https://italyeducationconsultants.com` (no www) |
-| Public phone | 087963 71248 → `tel:+918796371248` |
+| Public phone (the only one) | 087963 71248 → `tel:+918796371248` |
+| Address (NAP) | Italy Education Consultants, Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi 110015 |
 | Sitemap | `https://italyeducationconsultants.com/sitemap.xml` |
 | GA4 ID location | `public/analytics.js` |
 | Search Console verification | meta tag in every page `<head>`, plus DNS TXT for the Domain property |

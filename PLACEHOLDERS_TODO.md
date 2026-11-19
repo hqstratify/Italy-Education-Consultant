@@ -6,7 +6,7 @@ decision from the owner. Each row says where it is and what is needed.
 Keep this file up to date as pages P1–P13 are built. Nothing on this list
 should still be open when the site is considered finished.
 
-Last updated: 19 November 2026 (end of Phase 1)
+Last updated: 19 November 2026 (Phase 1 + owner answers applied)
 
 ---
 
@@ -14,13 +14,19 @@ Last updated: 19 November 2026 (end of Phase 1)
 
 | # | Where | Currently | What is needed |
 | --- | --- | --- | --- |
-| A1 | `src/data/site.js` → `ADDRESS_LINES`, `MAP_EMBED_URL`; `index.html` schema `postalCode` | `110027` | **[VERIFY postcode]** Google's listing says **110015**. Check a utility bill or rent agreement and use one value everywhere — site, schema and Google. Change it only once (correction C10). |
-| A2 | `src/data/site.js` → `INSTAGRAM_URL`, `INSTAGRAM_HANDLE`; `index.html` schema `sameAs` | `@iestudyitaly` | **[VERIFY]** This handle belongs to another brand and must be removed (correction C12). Confirm this business's own handle — the plan suggests `@italyeducationconsultants`. |
-| A3 | `src/data/site.js` → `PHONE_NUMBERS` | Three numbers: 82874 40841, 78387 37649, 87963 71248 | **[VERIFY]** The brief says 087963 71248 is the only public number (correction C9). Confirm whether the other two come off the site entirely. |
-| A4 | `src/data/site.js` → `PHONE_DISPLAY` | `+91 87963 71248` | The brief's display format is `087963 71248`, matching Google. Confirm which format to show. The `tel:+918796371248` link is already correct. |
-| A5 | `src/data/site.js` → `STATS` (shown in `TrustBar.jsx`, `Achievements.jsx`, `Hero.jsx`) | 11K+ students · 50+ universities · 10 years · 99% visa success | **[ADD proof or remove]** Correction C15: show only numbers provable from records. The "verify before publication" footnotes were removed at the owner's request, so these now read as plain fact. |
 | A6 | `src/data/site.js` → `HOURS` | Mon–Sat, 10:00 AM – 7:00 PM | **[VERIFY]** Must match the Google Business Profile exactly. |
 | A7 | Hosting | unknown | **[ADD]** No deploy config was in the repository. Needed to activate the right C1 redirect — see `deploy/README.md`. |
+| A8 | Homepage hero | stock Italian architecture | **[ADD]** A real photo of the team at the Rajouri Garden office, for the Phase 2 hero. Alt text is specified in the brief, section 2.1 A. |
+
+## A-RESOLVED. Answered by the owner on 19 November 2026
+
+| # | Question | Answer given | Applied |
+| --- | --- | --- | --- |
+| A1 | Postcode 110015 or 110027? | **110015** | ✅ `ADDRESS_LINES`, `ADDRESS_ONE_LINE`, `POSTAL_CODE`, `MAP_EMBED_URL`, schema `postalCode`. The site now matches Google. **Do not change again.** |
+| A2 | Which Instagram account? | **@iestudyitaly** — confirmed as this business's own | ✅ Kept. Correction C12 had assumed it belonged to another brand; the owner says it does not. See note D4. |
+| A3 | Is 087963 71248 the only number? | **Yes, the only number** | ✅ The other two lines removed site-wide. `PHONE_NUMBERS` deleted; one number now comes from `PHONE_DISPLAY`/`PHONE_HREF`. |
+| A4 | Which display format? | **087963 71248** | ✅ Matches Google. `tel:+918796371248` unchanged. |
+| A5 | Are the four statistics provable? | **Yes, proved from records** | ✅ Kept as they are. See note D5 — keep the evidence on file. |
 
 ## B. Content placeholders already in the code
 
@@ -40,11 +46,13 @@ Last updated: 19 November 2026 (end of Phase 1)
 
 | # | Correction | Phase | Note |
 | --- | --- | --- | --- |
-| C1 | C7 — homepage H1 → "Italy Education Consultants in Delhi" | 2 | Current H1 is "Study in Italy With Specialists Who Know the Process." and moves to the subheading. |
-| C2 | C9–C12 — one phone, one NAP, correct postcode, own Instagram | 2 | Blocked on A1–A4. |
-| C3 | C13 — the 13 new pages P1–P13 | 3–5 | Not started. |
-| C4 | C14 — brand separation check | 5 | No shared contact details were found in the code during Phase 1. A plagiarism check still needs running on the written content. |
-| C5 | C15 — unprovable statistics | 2 | Blocked on A5. |
+| C1 | C7 — homepage H1 → "Italy Education Consultants in Delhi" | 2 | Not started. Current H1 is "Study in Italy With Specialists Who Know the Process." and moves to the subheading. |
+| C2 | C9–C11 — one phone, one NAP, correct postcode | — | ✅ **Done** 19 Nov 2026. |
+| C3 | C12 — Instagram | — | ✅ **Closed** 19 Nov 2026: owner confirmed `@iestudyitaly` is theirs. |
+| C4 | C13 — the 13 new pages P1–P13 | 3–5 | Not started. |
+| C5 | C14 — brand separation check | 5 | No shared contact details in the code. A plagiarism check still needs running on the written content. |
+| C6 | C15 — unprovable statistics | — | ✅ **Closed** 19 Nov 2026: owner confirms all four are provable from records. |
+| C7 | Section 2 — homepage layout, trust bar, services grid, header mega-menu, office section, GA4 `generate_lead` | 2 | Not started. Partly depends on pages P1–P13 existing. |
 
 ## D. Notes recorded during Phase 1
 
@@ -55,6 +63,18 @@ Last updated: 19 November 2026 (end of Phase 1)
   IE Study Abroad / Immigration Experts or Italy Study Consultants, **except**
   the `@iestudyitaly` Instagram link recorded as A2. No text was copied from
   those sites — all page copy was written for this project.
-- **C15 (statistics):** the four figures in A5 appear in three places — the
-  hero floating cards, the trust bar under the hero, and the achievements
-  section. If they cannot be proved, all three need changing together.
+- **C15 (statistics):** the four figures appear in three places — the hero
+  floating cards, the trust bar under the hero, and the achievements section.
+  All come from `STATS` in `site.js`, so they change together.
+- **D4 (Instagram, @iestudyitaly):** the brief's correction C12 assumed this
+  handle belonged to a different brand, and C14 warns against sharing an
+  Instagram account with IE Study Abroad / Immigration Experts. The owner
+  confirmed on 19 Nov 2026 that the account is their own, so it stays. Worth a
+  second look only if the account is ever also used by another business — a
+  shared social account is the kind of signal Google uses to associate two
+  listings, which is what C14 is guarding against.
+- **D5 (statistics evidence):** the owner confirms 11K+ students, 50+
+  university connections, 10 years and 99% visa success are provable from
+  records. Keep that evidence on file. These now appear as plain claims with
+  no qualifier, so they should be reviewed each time they are refreshed
+  (the brief schedules a refresh in week 12).
