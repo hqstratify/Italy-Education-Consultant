@@ -34,7 +34,7 @@ const serviceSchema = {
       provider: {
         '@type': 'EducationalOrganization',
         name: 'Italy Education Consultants',
-        '@id': 'https://www.italyeducationconsultants.com/#organization',
+        '@id': 'https://italyeducationconsultants.com/#organization',
       },
     },
   })),

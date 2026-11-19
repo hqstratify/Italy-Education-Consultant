@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 
-# TO CONFIRM: replace with the live domain before publishing.
-Sitemap: https://www.italyeducationconsultants.com/sitemap.xml
+# The image credits page carries its own noindex tag; it is excluded from the
+# sitemap but left crawlable so the CC BY-SA attribution links stay reachable.
+
+Sitemap: https://italyeducationconsultants.com/sitemap.xml

@@ -1,0 +1,38 @@
+# =============================================================================
+# Italy Education Consultants — Netlify config (correction C1)
+# =============================================================================
+# USE: copy this file to the REPOSITORY ROOT as netlify.toml, then redeploy.
+#
+# Also set italyeducationconsultants.com as the Primary domain in
+# Site settings -> Domain management. Netlify then issues a certificate
+# covering both hosts and 301s the alias to the primary automatically;
+# the rule below makes that explicit and survives a settings change.
+# =============================================================================
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "https://www.italyeducationconsultants.com/*"
+  to = "https://italyeducationconsultants.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.italyeducationconsultants.com/*"
+  to = "https://italyeducationconsultants.com/:splat"
+  status = 301
+  force = true
+
+# Vite fingerprints filenames in /assets/, so they are safe to cache forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# HTML must revalidate, or visitors keep an old page after a deploy.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

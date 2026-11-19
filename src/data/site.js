@@ -88,6 +88,34 @@ export const STATS = [
 ];
 
 /**
+ * ---------------------------------------------------------------------------
+ * CANONICAL ORIGIN
+ * ---------------------------------------------------------------------------
+ * Non-www is the single working version of the site. Every canonical tag,
+ * Open Graph URL, schema `@id` and sitemap entry must use this origin, and
+ * www must 301-redirect here (see deploy/ and OWNER_ACTIONS.md).
+ * No trailing slash — paths below supply their own.
+ */
+export const SITE_ORIGIN = 'https://italyeducationconsultants.com';
+
+/**
+ * Every indexable route on the site, in sitemap order.
+ * `scripts/generate-sitemap.mjs` reads this list at build time, so a page
+ * cannot go live without appearing in sitemap.xml.
+ *
+ * As pages P1–P13 are built, add each one here on its publish day.
+ * `priority` is advisory only — Google ignores it, but it keeps the file
+ * readable for the owner.
+ */
+export const ROUTES = [
+  { path: '/', priority: '1.0' },
+  { path: '/contact/', priority: '0.8' },
+  { path: '/privacy-policy/', priority: '0.3' },
+  { path: '/terms-and-conditions/', priority: '0.3' },
+  { path: '/disclaimer/', priority: '0.3' },
+];
+
+/**
  * Links flagged `external` are real routes, so they are never prefixed with the
  * home-page path — they work identically from any page.
  */

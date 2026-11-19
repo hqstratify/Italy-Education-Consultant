@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "_comment": [
+    "Italy Education Consultants — Vercel config (correction C1).",
+    "USE: copy this file to the REPOSITORY ROOT as vercel.json, then redeploy.",
+    "Also add both italyeducationconsultants.com and www.italyeducationconsultants.com",
+    "as domains in the Vercel project, and set the non-www one as Primary —",
+    "Vercel then issues certificates for both and handles the 301 itself.",
+    "The redirect below is a belt-and-braces fallback.",
+    "Delete this _comment key before use; Vercel tolerates it but it is noise."
+  ],
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.italyeducationconsultants.com" }],
+      "destination": "https://italyeducationconsultants.com/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}
