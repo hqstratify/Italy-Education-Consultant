@@ -49,7 +49,7 @@ export default function P3VisaChecklist() {
       hero={IMAGES.visualBreak}
       ctaLabel="Book free document check"
       faqs={faqs}
-      relatedIds={['P4', 'P10', 'P2', 'P7']}
+      relatedIds={['P1', 'P4', 'P10', 'P2']}
       formId="visa_p3"
       finalCta={{
         heading: 'Free visa document check at Rajouri Garden',

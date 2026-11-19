@@ -6,7 +6,7 @@ decision from the owner. Each row says where it is and what is needed.
 Keep this file up to date as pages P1–P13 are built. Nothing on this list
 should still be open when the site is considered finished.
 
-Last updated: 19 November 2026 (end of Phase 2)
+Last updated: 19 November 2026 (end of Phase 5 — all phases complete)
 
 ---
 
@@ -191,3 +191,91 @@ that must be checked against the official source before promoting the page.
 Same two items as P1–P5: **no real photos** (all reuse the licensed stock
 architecture images) and **no plagiarism check** — both need action outside
 the codebase.
+
+## H. Guide pages P11–P13 (added in Phase 5)
+
+### P11 Student Stories — BUILT BUT NOT PUBLISHED ⚠️
+
+This is the one page that cannot be finished from code. The brief is explicit:
+*"This page is built from real students only… Never invent a story, quote,
+name or photo."* No consented stories have been supplied, so:
+
+- `STUDENT_STORIES` in `src/data/site.js` is an **empty array**.
+- P11 is `published: false`, so it is not in the menu, the footer or
+  `sitemap.xml`, and its shell carries `noindex, follow`.
+- The page is reachable at `/student-stories/` for review, and renders a
+  short honest note instead of stories.
+- At 544 words it does **not** meet the 1,000-word rule — the brief expects
+  that to be met by six real stories of 120–150 words each.
+
+**To publish it:** add six or more entries to `STUDENT_STORIES`, set
+`published: true` on P11 in `CONTENT_PAGES`, and change `robots` in
+`student-stories/index.html` to `index, follow`. Everything else — menu,
+footer, sitemap, the homepage Student Stories link — follows automatically.
+
+**Consent checklist before adding each story** (from the brief): a signed
+photo and quote release, the student has approved the final text, no passport
+or visa document images, no exact home addresses.
+
+| # | What is needed | Where |
+| --- | --- | --- |
+| H1 | 6+ real student stories with written consent | `STUDENT_STORIES` |
+| H2 | **[ADD]** 2–3 video testimonials from the Week 8 drive | `STUDENT_VIDEOS` |
+| H3 | **[ADD]** Verified figures: students guided, universities attended, DSU scholarships won | `STORY_STATS` |
+| H4 | **[ADD]** Google reviews widget for this listing only | P11 "What students say on Google" |
+| H5 | **[VERIFY]** List of universities our students attend | P11 FAQ answer |
+
+No `Review` or `AggregateRating` schema was added anywhere, per the brief.
+
+### P12 Medicine / P13 Part-time work — published
+
+| Page | Claim to verify | Where |
+| --- | --- | --- |
+| P12 | English-taught medicine university list | "The degree" — **[ADD]** current list |
+| P12 | Whether IMAT remains the route for 2027/28 | "The IMAT and the 2025 reform" |
+| P12 | 2027 IMAT dates and whether a test centre in India is offered | "How the IMAT works" |
+| P12 | Private university medicine admissions and fees | "Private universities" |
+| P12 | Current NMC foreign medical graduate rules | "Eligibility for Indian students" |
+| P12 | 2027 IMAT decree timeline | Timeline table |
+| P12 | Availability of related backup degrees | "Is medicine in Italy right for you?" |
+| P13 | 20 hours a week / 1,040 hour annual cap | "How many hours can students work?" |
+| P13 | University job calls (collaborazioni studentesche) | Jobs table |
+| P13 | €7–€10 an hour market rate | "How much can you earn?" |
+| P13 | Taxable income threshold | "Taxes and contracts" |
+| P13 | Whether work income affects DSU eligibility | "Rules that protect your permit" — per region |
+| P13 | Post-study permit conversion rules | "After graduation" |
+
+---
+
+# FINAL SUMMARY — what is left across the whole site
+
+## Blocking before launch
+
+| # | Item | Why it blocks |
+| --- | --- | --- |
+| 1 | **Fix the www certificate, then the redirect** | Google currently sends visitors to a security warning. Code side is done; see OWNER_ACTIONS action 1. Needs the host name from you. |
+| 2 | **Connect the enquiry forms** | Both the homepage form and the contact form validate correctly but send nowhere. With WhatsApp and email removed, no written enquiry can reach you. |
+| 3 | **Verify the facts marked [VERIFY]** | ~60 claims across the 12 published guides, catalogued in sections F, G and H. The money and deadline figures matter most. |
+| 4 | **Run a plagiarism check** | Brief rule 1 and correction C14. Needs Copyscape or Siteliner. |
+
+## Should be done before launch
+
+| # | Item |
+| --- | --- |
+| 5 | Real photographs — the office, counsellors, students. All 13 pages currently reuse licensed CC BY-SA stock architecture, which also forces the `/image-credits.html` attribution link in the footer. |
+| 6 | Confirm opening hours against the Google Business Profile (`HOURS`). |
+| 7 | Google rating (`GOOGLE_RATING`) — unlocks the hero eyebrow, trust-bar badge and P11 stats together. |
+| 8 | `og-image.jpg` (1200×630) — referenced but does not exist. |
+| 9 | Partner universities (`PARTNER_UNIVERSITIES`) — only real agreements. |
+| 10 | "How to reach us" metro + landmark line (`HOW_TO_REACH`). |
+| 11 | Replace the placeholder testimonials on the homepage (`TESTIMONIALS`). |
+| 12 | Extra `sameAs` profiles — YouTube, Facebook, Google `?cid=`. |
+| 13 | Loan partner names on P7, and real course examples on P8/P9. |
+
+## Known deviations from the brief
+
+| Item | Status |
+| --- | --- |
+| P5 meta description is 169 characters (brief asks 150–160) | The brief's own supplied text, used verbatim. Trim if you want to control where Google cuts it. |
+| P11 under 1,000 words and unpublished | Correct per the brief — it cannot be filled without real students. |
+| Homepage keeps a single H1 and the brief's title tag | As required by C7/C8. |

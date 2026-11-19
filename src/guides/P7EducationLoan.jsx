@@ -48,7 +48,7 @@ export default function P7EducationLoan() {
       hero={IMAGES.finalCta}
       ctaLabel="Plan my funding"
       faqs={faqs}
-      relatedIds={['P2', 'P6', 'P3']}
+      relatedIds={['P1', 'P2', 'P6', 'P3']}
       formId="loan_p7"
       finalCta={{
         heading: 'Plan your Italy funding with experts',

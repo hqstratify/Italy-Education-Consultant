@@ -7,7 +7,7 @@ the part only you (or whoever holds the logins) can complete.
 Work through them in order. Actions 1 and 2 are urgent: until they are done,
 some people who find you on Google land on a security warning.
 
-Last updated: 19 November 2026
+Last updated: 19 November 2026 (all five build phases complete)
 
 ---
 
@@ -63,7 +63,7 @@ nothing and one of the files in `deploy/` must be copied into place.
    then click **Verify**. DNS changes can take 15 minutes to a few hours.
 4. Once verified, open **Sitemaps** in the left menu and submit:
    `sitemap.xml`
-   The status must read **Success**. If it says "Couldn't fetch", wait for the
+   It lists 17 URLs. The status must read **Success**. If it says "Couldn't fetch", wait for the
    new site version to be deployed first.
 
 > A verification meta tag is already in the code on every page
@@ -196,3 +196,75 @@ is nothing to do.
 | Sitemap | `https://italyeducationconsultants.com/sitemap.xml` |
 | GA4 ID location | `public/analytics.js` |
 | Search Console verification | meta tag in every page `<head>`, plus DNS TXT for the Domain property |
+
+---
+
+## 8. Request indexing for the new pages (after the site is live)
+
+Twelve new pages went live in this build. Once the site is deployed and the
+www redirect from action 1 is working:
+
+1. Search Console → **URL Inspection** (top search bar).
+2. Paste each URL below, press Enter, then click **Request indexing**.
+3. Do a few a day rather than all at once.
+
+```
+https://italyeducationconsultants.com/italy-university-admissions/
+https://italyeducationconsultants.com/cost-of-studying-in-italy/
+https://italyeducationconsultants.com/italy-student-visa-checklist/
+https://italyeducationconsultants.com/declaration-of-value-italy/
+https://italyeducationconsultants.com/study-in-italy-without-ielts/
+https://italyeducationconsultants.com/dsu-scholarship-italy/
+https://italyeducationconsultants.com/education-loan-for-italy/
+https://italyeducationconsultants.com/study-in-italy-after-12th/
+https://italyeducationconsultants.com/masters-in-italy/
+https://italyeducationconsultants.com/universitaly-pre-enrolment/
+https://italyeducationconsultants.com/medicine-in-italy/
+https://italyeducationconsultants.com/part-time-work-in-italy/
+```
+
+The brief publishes these on a weekly calendar from 2 December 2026 to
+24 February 2027. They are all built and live in the code now, so you can
+either release them together or request indexing one per week to follow the
+calendar. Ask the developer if you prefer the staggered option — it is one
+flag per page.
+
+**Not in this list:** `/student-stories/`. It is built but deliberately
+unpublished until real student stories with written consent exist. See
+PLACEHOLDERS_TODO.md section H.
+
+---
+
+## 9. Checking the facts on the guide pages — **IMPORTANT**
+
+The twelve guides contain about 60 claims marked `[VERIFY]` in the page text,
+taken from the brief. They are visible on purpose: nothing unverified should
+look confirmed to a family planning around it.
+
+Check each against the official source — MUR / Universitaly, the Italian
+Embassy or VFS, the university, the regional DSU body, or the NMC — then
+delete the `[VERIFY]` marker and update the "Last updated" date on that page.
+
+Start with the ones families plan money and dates around:
+
+| Priority | Claim | Pages | Source to check |
+| --- | --- | --- | --- |
+| 1 | **€10,179.85** per year visa funds | P2, P3, P7 | Current Universitaly / embassy circular |
+| 2 | Visa issue deadlines (30 Nov 2026, 31 Oct 2027) | P3, P10 | Ministerial circular |
+| 3 | Tuition bands and living costs by city | P2 | Universities, DSU bodies |
+| 4 | ISEE ~€25–27k and ISPE ~€50–60k thresholds | P6 | Current regional bando |
+| 5 | 20 hours a week / 1,040 hour cap | P13 | Current Italian law |
+| 6 | IMAT still applies to English-taught medicine | P12 | 2027/28 ministerial decree |
+| 7 | NMC rules for practising in India | P12 | National Medical Commission |
+| 8 | Section 80E tax deduction | P7 | A tax adviser |
+
+A full list is in PLACEHOLDERS_TODO.md, sections F, G and H.
+
+---
+
+## 10. Run a plagiarism check before publishing
+
+Brief rule 1 and correction C14 require it. Run each guide through Copyscape
+or Siteliner. All copy was written for this project and nothing was taken
+from italystudyconsultants.com or the IE Study Abroad site, but the check is
+your evidence of that.

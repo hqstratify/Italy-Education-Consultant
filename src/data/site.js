@@ -292,7 +292,7 @@ export const CONTENT_PAGES = [
     label: 'Medicine in Italy',
     group: 'Study Options',
     publish: '2027-02-17',
-    published: false,
+    published: true,
     guide: 'Medicine in Italy in English',
     priority: '0.8',
   },
@@ -302,7 +302,7 @@ export const CONTENT_PAGES = [
     label: 'Part-time Work',
     group: 'Guides',
     publish: '2027-02-24',
-    published: false,
+    published: true,
     guide: 'Part-time work rules',
     priority: '0.7',
   },
@@ -623,6 +623,56 @@ export const TESTIMONIALS = [
       'My shortlist was built around my actual marks and budget rather than a generic list. That honesty is what convinced my parents as much as me.',
   },
 ];
+
+/**
+ * ---------------------------------------------------------------------------
+ * STUDENT STORIES (page P11)
+ * ---------------------------------------------------------------------------
+ * EMPTY ON PURPOSE. The brief is explicit: this page is built from real
+ * students only, with written consent, and no story, quote, name or photo may
+ * be invented. None have been supplied yet, so the array is empty and P11 is
+ * left unpublished in CONTENT_PAGES.
+ *
+ * To publish: add at least six entries (the brief asks for 6 x 120-150 words
+ * to clear the 1,000-word rule), then set published: true on P11.
+ *
+ * Consent checklist before adding a story (brief P11): signed photo and quote
+ * release, the student has approved the final text, no passport or visa
+ * document images, no exact home addresses.
+ *
+ * Shape:
+ * {
+ *   name: 'First name only',
+ *   course: 'MSc Computer Engineering',
+ *   university: 'University of Padua',
+ *   city: 'Padua',
+ *   from: 'Rajouri Garden, Delhi',
+ *   background: 'B.Tech CSE',
+ *   intake: 'September 2026',
+ *   challenge: '...',   // in the student's words
+ *   whatWeDid: '...',
+ *   outcome: '...',     // [VERIFY with records]
+ *   quote: '...',       // unedited apart from spelling
+ *   photo: '/images/stories/first-name.jpg',  // optional
+ * }
+ */
+export const STUDENT_STORIES = [];
+
+/**
+ * [ADD] Video testimonials for P11 (brief: Week 8 drive).
+ * Shape: { youtubeId: '...', caption: 'Name, Course, University, City, intake year' }
+ */
+export const STUDENT_VIDEOS = [];
+
+/**
+ * [ADD] "At a glance" figures for P11 - only numbers provable from records.
+ * Each stays hidden until a real value is set.
+ */
+export const STORY_STATS = {
+  studentsGuided: null,
+  universitiesAttended: null,
+  dsuScholarshipsWon: null,
+};
 
 export const FAQS = [
   {
