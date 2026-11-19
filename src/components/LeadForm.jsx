@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { ShieldCheck, ArrowRight, CheckCircle2, Phone } from 'lucide-react';
 import { Eyebrow } from './ui/Section';
+import { trackLead } from '../lib/analytics';
 import {
   COURSE_OPTIONS,
   QUALIFICATION_OPTIONS,
   INTAKE_OPTIONS,
+  CITY_PLACEHOLDER,
   PHONE_HREF,
   PHONE_DISPLAY,
 } from '../data/site';
@@ -13,6 +15,7 @@ const EMPTY = {
   name: '',
   phone: '',
   email: '',
+  city: '',
   qualification: '',
   course: '',
   intake: '',
@@ -23,7 +26,10 @@ function validate(values) {
   if (!values.name.trim()) errors.name = 'Please enter your full name.';
   if (!/^[+\d][\d\s-]{7,17}$/.test(values.phone.trim()))
     errors.phone = 'Please enter a valid phone number.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim()))
+  // Brief 2.1 H marks Name and Phone as the required fields. Email is
+  // validated only once something has been typed, so an optional field can
+  // never block the form.
+  if (values.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim()))
     errors.email = 'Please enter a valid email address.';
   if (!values.qualification) errors.qualification = 'Please select your current qualification.';
   if (!values.course) errors.course = 'Please select a preferred course area.';
@@ -31,11 +37,16 @@ function validate(values) {
   return errors;
 }
 
-function Field({ id, label, error, children }) {
+function Field({ id, label, error, optional = false, children }) {
   return (
     <div>
       <label htmlFor={id} className="field-label">
         {label}
+        {optional && (
+          <span className="ml-1.5 font-normal normal-case tracking-normal text-charcoal/35">
+            (optional)
+          </span>
+        )}
       </label>
       {children}
       {error && (
@@ -75,6 +86,7 @@ export default function LeadForm() {
      * Until that is wired up, the confirmation panel offers a direct call so an
      * enquiry is never left without a way through.
      */
+    trackLead('profile_check_homepage');
     setSubmitted(true);
   };
 
@@ -94,12 +106,12 @@ export default function LeadForm() {
         <div className="grid overflow-hidden rounded-[2rem] border border-forest/10 shadow-soft lg:grid-cols-[0.9fr_1.1fr]">
           {/* Left rail */}
           <div className="grain bg-forest px-8 py-12 sm:px-12 lg:py-16">
-            <Eyebrow tone="light">Free Profile Assessment</Eyebrow>
+            <Eyebrow tone="light">Free Profile Check</Eyebrow>
             <h2 className="max-w-[16ch] text-display-md text-balance text-ivory">
-              Find Out What’s Possible for Your Profile.
+              Book your free profile check
             </h2>
             <p className="mt-6 max-w-prose text-[16px] leading-relaxed text-sage/85">
-              Tell us a little about yourself and get personalized guidance for studying in Italy.
+              Tell us a little about yourself and Italy Education Consultants will come back with guidance built around your profile.
             </p>
 
             <ul className="mt-10 space-y-4 border-t border-ivory/15 pt-8">
@@ -176,18 +188,24 @@ export default function LeadForm() {
                     />
                   </Field>
 
-                  <div className="sm:col-span-2">
-                    <Field id="email" label="Email Address" error={errors.email}>
-                      <input
-                        type="email"
-                        autoComplete="email"
-                        inputMode="email"
-                        placeholder="you@example.com"
-                        required
-                        {...inputProps('email')}
-                      />
-                    </Field>
-                  </div>
+                  <Field id="email" label="Email Address" error={errors.email} optional>
+                    <input
+                      type="email"
+                      autoComplete="email"
+                      inputMode="email"
+                      placeholder="you@example.com"
+                      {...inputProps('email')}
+                    />
+                  </Field>
+
+                  <Field id="city" label="City" error={errors.city} optional>
+                    <input
+                      type="text"
+                      autoComplete="address-level2"
+                      placeholder={CITY_PLACEHOLDER}
+                      {...inputProps('city')}
+                    />
+                  </Field>
 
                   <Field id="qualification" label="Current Qualification" error={errors.qualification}>
                     <select required {...inputProps('qualification')}>
@@ -219,8 +237,8 @@ export default function LeadForm() {
                   </div>
                 </div>
 
-                <button type="submit" className="btn-primary group mt-8 w-full">
-                  Get My Free Profile Assessment
+                <button type="submit" className="btn-accent group mt-8 w-full">
+                  Submit
                   <ArrowRight
                     size={17}
                     aria-hidden="true"

@@ -37,6 +37,16 @@ export const GOOGLE_REVIEWS_URL = 'https://maps.app.goo.gl/w7wQryRTsKEsRbgY6';
  * Owner-confirmed 19 Nov 2026 as this business's own account, in answer to
  * correction C12 (which had assumed it belonged to a different brand).
  */
+/**
+ * Hero eyebrow rating (brief 2.1 A: "Rajouri Garden, New Delhi · ★5.0 Google rating").
+ *
+ * [VERIFY] Left null on purpose. The brief says to pull this live from the
+ * reviews widget or refresh it monthly, and inventing a rating would be a
+ * fabricated review claim. While it is null the eyebrow shows the location
+ * only. Set it to the real current figure, e.g. { stars: '5.0', count: 37 }.
+ */
+export const GOOGLE_RATING = null;
+
 export const INSTAGRAM_URL = 'https://www.instagram.com/iestudyitaly';
 export const INSTAGRAM_HANDLE = '@iestudyitaly';
 
@@ -60,6 +70,16 @@ export const ADDRESS_ONE_LINE =
   'Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi 110015';
 
 export const POSTAL_CODE = '110015';
+
+/**
+ * [ADD] "How to reach us" line for the contact page (brief 2.4): nearest
+ * Metro station and a recognisable landmark. Left null because guessing the
+ * nearest station for this exact address would be inventing a fact. Set it to
+ * a sentence such as:
+ *   'Five minutes from Rajouri Garden Metro station (Blue and Pink lines), just behind [landmark].'
+ * The block is hidden on the page while this is null.
+ */
+export const HOW_TO_REACH = null;
 
 /**
  * Verified listing coordinates, resolved from the business Google Maps link.
@@ -89,12 +109,30 @@ export const HOURS = {
 export const COUNSELLING_ANCHOR = '#counselling';
 export const CONTACT_ANCHOR = '#contact';
 
+/**
+ * Trust-bar figures (brief 2.1 B). Owner confirmed on 19 Nov 2026 that all
+ * four are provable from records, which is what correction C15 requires.
+ * Refresh them with verified numbers each quarter (brief 2.6).
+ *
+ * Note: the label is "University connections", not "partner universities".
+ * The brief only allows the word partner for universities you hold a real
+ * agreement with — see PARTNER_UNIVERSITIES below.
+ */
 export const STATS = [
-  { value: 11, suffix: 'K+', label: 'Student Success Stories' },
-  { value: 50, suffix: '+', label: 'University Connections' },
+  { value: 11, suffix: 'K+', label: 'Students guided' },
+  { value: 50, suffix: '+', label: 'University connections' },
   { value: 10, suffix: '', unit: ' Years', label: 'Experience' },
-  { value: 99, suffix: '%', label: 'Reported Visa Success Rate' },
+  { value: 99, suffix: '%', label: 'Visa success rate' },
 ];
+
+/**
+ * [ADD] Partner universities for the trust bar (brief 2.1 B).
+ * Empty on purpose: the brief allows only universities you have a real
+ * agreement or working relationship with, and naming one without that would
+ * be a fabricated partnership. The strip is hidden while this is empty.
+ * Format: { name: 'University of Padua', logo: '/images/partners/padua.webp' }
+ */
+export const PARTNER_UNIVERSITIES = [];
 
 /**
  * ---------------------------------------------------------------------------
@@ -108,6 +146,197 @@ export const STATS = [
 export const SITE_ORIGIN = 'https://italyeducationconsultants.com';
 
 /**
+ * ---------------------------------------------------------------------------
+ * CONTENT PAGES (P1–P13 from the brief, section 3)
+ * ---------------------------------------------------------------------------
+ * The single registry behind the header menu, the footer quick links, the
+ * homepage service and guide sections, and sitemap.xml.
+ *
+ * `published` is the switch. While it is false the page is NOT linked
+ * anywhere and is NOT in the sitemap, so the site never ships a dead link or
+ * sends Google to a 404. Build the page in Phase 3–5, flip the flag, done —
+ * the menu, footer and sitemap all pick it up with no other edit.
+ *
+ * `group` places the page in the header menu described in brief section 2.2.
+ * `card` / `blurb` are the homepage service-card texts from section 2.1 C.
+ * ---------------------------------------------------------------------------
+ */
+export const CONTENT_PAGES = [
+  {
+    id: 'P1',
+    path: '/italy-university-admissions/',
+    label: 'University Admissions',
+    group: 'Services',
+    publish: '2026-12-02',
+    published: false,
+    card: 'University admissions',
+    blurb: 'Course shortlist, applications and offer letters from Italian public universities',
+    icon: 'GraduationCap',
+    priority: '0.9',
+  },
+  {
+    id: 'P2',
+    path: '/cost-of-studying-in-italy/',
+    label: 'Cost of Studying',
+    group: 'Guides',
+    publish: '2026-12-09',
+    published: false,
+    guide: 'Cost of Studying in Italy 2027',
+    priority: '0.8',
+  },
+  {
+    id: 'P3',
+    path: '/italy-student-visa-checklist/',
+    label: 'Student Visa',
+    group: 'Services',
+    publish: '2026-12-16',
+    published: false,
+    card: 'Student visa',
+    blurb: 'Type D visa file prepared and checked line by line',
+    icon: 'Stamp',
+    guide: 'Italy Student Visa Checklist 2027',
+    priority: '0.8',
+  },
+  {
+    id: 'P4',
+    path: '/declaration-of-value-italy/',
+    label: 'Declaration of Value & CIMEA',
+    group: 'Services',
+    publish: '2026-12-23',
+    published: false,
+    card: 'Declaration of Value & CIMEA',
+    blurb: 'Which one you need, and getting it on time',
+    icon: 'FileCheck',
+    guide: 'Declaration of Value & CIMEA',
+    priority: '0.8',
+  },
+  {
+    id: 'P5',
+    path: '/study-in-italy-without-ielts/',
+    label: 'Without IELTS',
+    group: 'Study Options',
+    publish: '2026-12-30',
+    published: false,
+    guide: 'Study in Italy without IELTS',
+    priority: '0.8',
+  },
+  {
+    id: 'P6',
+    path: '/dsu-scholarship-italy/',
+    label: 'DSU Scholarship',
+    group: 'Guides',
+    publish: '2027-01-06',
+    published: false,
+    card: 'DSU scholarship',
+    blurb: 'ISEE parificato, documents and deadlines',
+    icon: 'Coins',
+    guide: 'DSU Scholarship Guide 2027',
+    priority: '0.9',
+  },
+  {
+    id: 'P7',
+    path: '/education-loan-for-italy/',
+    label: 'Education Loan',
+    group: 'Services',
+    publish: '2027-01-13',
+    published: false,
+    card: 'Education loan',
+    blurb: 'Loan options and documents for Indian families',
+    icon: 'Landmark',
+    priority: '0.8',
+  },
+  {
+    id: 'P8',
+    path: '/study-in-italy-after-12th/',
+    label: "After 12th (Bachelor's)",
+    group: 'Study Options',
+    publish: '2027-01-20',
+    published: false,
+    guide: "Bachelor's in Italy after 12th",
+    priority: '0.8',
+  },
+  {
+    id: 'P9',
+    path: '/masters-in-italy/',
+    label: "Master's in Italy",
+    group: 'Study Options',
+    publish: '2027-01-27',
+    published: false,
+    guide: "Master's in Italy",
+    priority: '0.8',
+  },
+  {
+    id: 'P10',
+    path: '/universitaly-pre-enrolment/',
+    label: 'Universitaly Pre-enrolment',
+    group: 'Services',
+    publish: '2027-02-03',
+    published: false,
+    card: 'Universitaly pre-enrolment',
+    blurb: 'Your pre-enrolment, done right the first time',
+    icon: 'ClipboardCheck',
+    priority: '0.8',
+  },
+  {
+    id: 'P11',
+    path: '/student-stories/',
+    label: 'Student Stories',
+    group: 'Top',
+    publish: '2027-02-10',
+    published: false,
+    priority: '0.7',
+  },
+  {
+    id: 'P12',
+    path: '/medicine-in-italy/',
+    label: 'Medicine in Italy',
+    group: 'Study Options',
+    publish: '2027-02-17',
+    published: false,
+    guide: 'Medicine in Italy in English',
+    priority: '0.8',
+  },
+  {
+    id: 'P13',
+    path: '/part-time-work-in-italy/',
+    label: 'Part-time Work',
+    group: 'Guides',
+    publish: '2027-02-24',
+    published: false,
+    guide: 'Part-time work rules',
+    priority: '0.7',
+  },
+];
+
+/** Only pages that actually exist. Everything that links or indexes uses this. */
+export const LIVE_PAGES = CONTENT_PAGES.filter((p) => p.published);
+
+const livePage = (id) => LIVE_PAGES.find((p) => p.id === id);
+
+/** Pages in one menu group that are live; used to hide empty dropdowns. */
+export const liveGroup = (group) => LIVE_PAGES.filter((p) => p.group === group);
+
+/**
+ * The 6 homepage service cards (brief 2.1 C). The cards describe real
+ * services, so they are always shown; each becomes a link only once its page
+ * is published.
+ */
+export const SERVICE_CARDS = CONTENT_PAGES.filter((p) => p.card).map((p) => ({
+  id: p.id,
+  title: p.card,
+  blurb: p.blurb,
+  icon: p.icon,
+  href: p.published ? p.path : null,
+}));
+
+/** The homepage "Free guides" list (brief 2.1 D). */
+export const GUIDE_LINKS = CONTENT_PAGES.filter((p) => p.guide).map((p) => ({
+  id: p.id,
+  title: p.guide,
+  href: p.published ? p.path : null,
+}));
+
+/**
  * Every indexable route on the site, in sitemap order.
  * `scripts/generate-sitemap.mjs` reads this list at build time, so a page
  * cannot go live without appearing in sitemap.xml.
@@ -119,6 +348,8 @@ export const SITE_ORIGIN = 'https://italyeducationconsultants.com';
 export const ROUTES = [
   { path: '/', priority: '1.0' },
   { path: '/contact/', priority: '0.8' },
+  // Published content pages are added automatically — see CONTENT_PAGES.
+  ...LIVE_PAGES.map((p) => ({ path: p.path, priority: p.priority })),
   { path: '/privacy-policy/', priority: '0.3' },
   { path: '/terms-and-conditions/', priority: '0.3' },
   { path: '/disclaimer/', priority: '0.3' },
@@ -130,12 +361,43 @@ export const ROUTES = [
  */
 export const CONTACT_PAGE = '/contact/';
 
+/**
+ * Header menu — the structure from brief section 2.2.
+ *
+ * A `children` array makes the item a dropdown. Dropdown contents are built
+ * from the published content pages, so a group that has no live pages yet
+ * falls back to the matching homepage section instead of showing an empty
+ * menu. As P1–P13 are published the dropdowns fill in automatically.
+ */
+const pageLink = (p) => ({ label: p.label, href: p.path, external: true });
+
 export const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Scholarships', href: '#scholarships' },
+  {
+    label: 'Services',
+    href: '#services',
+    children: [
+      { label: 'All services', href: '#services' },
+      ...liveGroup('Services').map(pageLink),
+    ],
+  },
+  // Hidden until at least one study-option page is live — an empty dropdown
+  // is worse than no dropdown.
+  ...(liveGroup('Study Options').length
+    ? [{ label: 'Study Options', children: liveGroup('Study Options').map(pageLink) }]
+    : []),
+  {
+    label: 'Guides',
+    href: '#scholarships',
+    children: [
+      { label: 'Scholarships', href: '#scholarships' },
+      ...liveGroup('Guides').map(pageLink),
+    ],
+  },
   { label: 'Why Us', href: '#why-us' },
-  { label: 'Success Stories', href: '#stories' },
+  {
+    label: 'Student Stories',
+    ...(livePage('P11') ? { href: '/student-stories/', external: true } : { href: '#stories' }),
+  },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact Us', href: CONTACT_PAGE, external: true },
 ];
@@ -460,6 +722,10 @@ export const FAQS = [
     a: 'That is precisely what the free profile assessment covers. We look at your academics, chosen field, budget and career goals and tell you honestly what looks realistic — including if a different route would serve you better.',
   },
   {
+    q: 'Where is your office?',
+    a: 'Italy Education Consultants, Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi 110015. We are open Monday to Saturday, 10:00 AM to 7:00 PM. Call 087963 71248 to book a free profile check, or just walk in with your marksheets.',
+  },
+  {
     q: 'How do I start?',
     a: 'Start with a free profile assessment. Share a few details about your academics, preferred programme and budget, and we will come back to you with a clear view of your options and the next steps.',
   },
@@ -475,14 +741,22 @@ export const FOOTER_LINKS = {
     { label: 'FAQ', href: '#faq' },
     { label: 'Contact Us', href: CONTACT_PAGE, external: true },
   ],
-  services: [
-    { label: 'Profile Evaluation', href: '#services' },
-    { label: 'University Selection', href: '#services' },
-    { label: 'Application Assistance', href: '#services' },
-    { label: 'Scholarship Guidance', href: '#scholarships' },
-    { label: 'Italy Student Visa Guidance', href: '#services' },
-    { label: 'Pre-Departure Support', href: '#services' },
-  ],
+  /**
+   * Brief 2.3: quick links to all 13 new pages. Only the published ones are
+   * listed, so the footer never carries a dead link; the rest appear as they
+   * go live. While none are published this column falls back to the homepage
+   * service sections.
+   */
+  services: LIVE_PAGES.length
+    ? LIVE_PAGES.map((p) => ({ label: p.label, href: p.path, external: true }))
+    : [
+        { label: 'University Admissions', href: '#services' },
+        { label: 'Student Visa Guidance', href: '#services' },
+        { label: 'Declaration of Value & CIMEA', href: '#services' },
+        { label: 'DSU Scholarship', href: '#scholarships' },
+        { label: 'Universitaly Pre-enrolment', href: '#services' },
+        { label: 'Education Loan', href: '#services' },
+      ],
   legal: [
     { label: 'Privacy Policy', href: '/privacy-policy/', external: true },
     { label: 'Terms & Conditions', href: '/terms-and-conditions/', external: true },
@@ -515,9 +789,7 @@ export const QUALIFICATION_OPTIONS = [
   'Other',
 ];
 
-export const INTAKE_OPTIONS = [
-  'September 2026',
-  'Spring 2027',
-  'September 2027',
-  'Not decided yet',
-];
+export const INTAKE_OPTIONS = ['2027', '2028', 'Not decided yet'];
+
+/** Brief 2.1 H adds a City field to the enquiry form. */
+export const CITY_PLACEHOLDER = 'e.g. New Delhi';

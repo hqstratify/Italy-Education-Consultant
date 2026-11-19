@@ -6,7 +6,7 @@ decision from the owner. Each row says where it is and what is needed.
 Keep this file up to date as pages P1–P13 are built. Nothing on this list
 should still be open when the site is considered finished.
 
-Last updated: 19 November 2026 (Phase 1 + owner answers applied)
+Last updated: 19 November 2026 (end of Phase 2)
 
 ---
 
@@ -16,7 +16,12 @@ Last updated: 19 November 2026 (Phase 1 + owner answers applied)
 | --- | --- | --- | --- |
 | A6 | `src/data/site.js` → `HOURS` | Mon–Sat, 10:00 AM – 7:00 PM | **[VERIFY]** Must match the Google Business Profile exactly. |
 | A7 | Hosting | unknown | **[ADD]** No deploy config was in the repository. Needed to activate the right C1 redirect — see `deploy/README.md`. |
-| A8 | Homepage hero | stock Italian architecture | **[ADD]** A real photo of the team at the Rajouri Garden office, for the Phase 2 hero. Alt text is specified in the brief, section 2.1 A. |
+| A8 | `src/data/images.js` → `heroPrimary` | stock Italian architecture | **[ADD]** A real photo of the team at the Rajouri Garden office (brief 2.1 A). Alt text: "Italy Education Consultants team at the Rajouri Garden office, New Delhi". The stock photo was kept rather than blanked, so the hero still looks finished until the real one arrives. |
+| A9 | `src/data/site.js` → `GOOGLE_RATING` | `null` | **[VERIFY]** Brief 2.1 A wants "★5.0 Google rating" in the hero eyebrow, and 2.1 B a live review widget in the trust bar. Left null because inventing a rating would be a fabricated review claim. Set it to `{ stars: '5.0', count: 37 }` and both the eyebrow and the trust-bar badge appear automatically. Refresh monthly. |
+| A10 | `src/data/site.js` → `PARTNER_UNIVERSITIES` | `[]` | **[ADD]** Brief 2.1 B wants partner university logos or names — only universities you hold a real agreement or working relationship with. The strip is hidden while the array is empty. |
+| A11 | `src/data/site.js` → `HOW_TO_REACH` | `null` | **[ADD]** Brief 2.4 wants a "How to reach us" line on the contact page: nearest Metro station and a landmark. The block is hidden while null. |
+| A12 | `index.html` schema → `sameAs` | Instagram + Google Maps only | **[ADD]** Brief 2.5 also lists YouTube, Facebook and the `maps.google.com/?cid=` link. Add each profile URL once confirmed. |
+| A13 | Homepage student stories (brief 2.1 E) | placeholder testimonials | **[VERIFY]** Brief 2.1 E wants 3 real students with photo, name, university and city, linking to `/student-stories/` — "Only real students who agreed in writing". Still the placeholder names from B6. |
 
 ## A-RESOLVED. Answered by the owner on 19 November 2026
 
@@ -46,13 +51,28 @@ Last updated: 19 November 2026 (Phase 1 + owner answers applied)
 
 | # | Correction | Phase | Note |
 | --- | --- | --- | --- |
-| C1 | C7 — homepage H1 → "Italy Education Consultants in Delhi" | 2 | Not started. Current H1 is "Study in Italy With Specialists Who Know the Process." and moves to the subheading. |
+| C1 | C7 — homepage H1 → "Italy Education Consultants in Delhi" | — | ✅ **Done** 19 Nov 2026. The old H1 is now the subheading. One H1 on the page. |
 | C2 | C9–C11 — one phone, one NAP, correct postcode | — | ✅ **Done** 19 Nov 2026. |
 | C3 | C12 — Instagram | — | ✅ **Closed** 19 Nov 2026: owner confirmed `@iestudyitaly` is theirs. |
 | C4 | C13 — the 13 new pages P1–P13 | 3–5 | Not started. |
 | C5 | C14 — brand separation check | 5 | No shared contact details in the code. A plagiarism check still needs running on the written content. |
 | C6 | C15 — unprovable statistics | — | ✅ **Closed** 19 Nov 2026: owner confirms all four are provable from records. |
-| C7 | Section 2 — homepage layout, trust bar, services grid, header mega-menu, office section, GA4 `generate_lead` | 2 | Not started. Partly depends on pages P1–P13 existing. |
+| C7 | Section 2 — homepage layout, trust bar, services grid, header menu, office section, GA4 `generate_lead` | — | ✅ **Done** 19 Nov 2026, except the items listed in table A above. |
+
+## E. How the 13 pages get linked (Phases 3–5)
+
+`CONTENT_PAGES` in `src/data/site.js` is the single registry for P1–P13. Each
+entry has a `published` flag, currently `false` for all thirteen.
+
+While a page is unpublished it is **not** linked from the menu, the footer or
+the homepage, and is **not** in `sitemap.xml` — so the site never ships a dead
+link or sends Google to a 404. The homepage service cards still describe all
+six services (they are real services), but a card only becomes clickable once
+its page exists.
+
+To publish a page: build it, then set `published: true`. The header dropdown,
+footer quick links, homepage service card, guide list and sitemap all pick it
+up with no other edit.
 
 ## D. Notes recorded during Phase 1
 

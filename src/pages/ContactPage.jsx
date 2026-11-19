@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import { trackLead } from '../lib/analytics';
 import Footer from '../components/Footer';
 import Section, { Eyebrow } from '../components/ui/Section';
 import Reveal from '../components/ui/Reveal';
@@ -19,6 +20,7 @@ import {
   PHONE_DISPLAY,
   PHONE_HREF,
   ADDRESS_LINES,
+  HOW_TO_REACH,
   HOURS,
   DIRECTIONS_URL,
   MAP_EMBED_URL,
@@ -102,6 +104,7 @@ function ContactForm() {
     setStatus('sending');
     try {
       await submitEnquiry(values);
+      trackLead('contact_page');
       setStatus('sent');
     } catch {
       setStatus('error');
@@ -427,6 +430,21 @@ export default function ContactPage() {
                   </span>
                 ))}
               </address>
+
+              {/* "How to reach us" (brief 2.4). Renders only once the real
+                  metro station and landmark are filled in — see
+                  HOW_TO_REACH in site.js. */}
+              {HOW_TO_REACH && (
+                <div className="mt-6 rounded-2xl border border-forest/10 bg-ivory p-5">
+                  <h3 className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-charcoal/45">
+                    How to reach us
+                  </h3>
+                  <p className="mt-2 text-[15.5px] leading-relaxed text-charcoal/75">
+                    {HOW_TO_REACH}
+                  </p>
+                </div>
+              )}
+
               <a
                 href={DIRECTIONS_URL}
                 target="_blank"

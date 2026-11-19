@@ -44,13 +44,18 @@
       canonical/OG tags and @id values.
       Review / AggregateRating schema is intentionally NOT included — add it only once
       genuine, verifiable review data is available.
+
+      [ADD] Brief 2.5 also lists YouTube, Facebook and the maps.google.com/?cid=
+      link under "sameAs". They are left out rather than guessed; add each
+      profile URL to the sameAs array below once it is confirmed.
     -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": ["LocalBusiness", "EducationalOrganization"],
+            "@type": "EducationalOrganization",
+            "additionalType": "https://schema.org/ProfessionalService",
             "@id": "https://italyeducationconsultants.com/#organization",
             "name": "Italy Education Consultants",
             "description": "Specialist guidance for Indian students planning to pursue higher education in Italy — university selection, applications, scholarships and Italy student visa guidance.",
@@ -96,7 +101,7 @@
                 "closes": "19:00"
               }
             ],
-            "areaServed": { "@type": "Country", "name": "India" },
+            "areaServed": "Delhi NCR",
             "knowsAbout": [
               "Study in Italy from India",
               "Italy university admissions",

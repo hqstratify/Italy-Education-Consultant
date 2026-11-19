@@ -31,9 +31,9 @@ export default function Contact() {
     <Section id="contact" tone="ivory">
       <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <Eyebrow>Get in Touch</Eyebrow>
+          <Eyebrow>Visit Us</Eyebrow>
           <h2 className="max-w-[16ch] text-display-md text-balance text-forest">
-            Let’s Talk About Your Plans for Italy.
+            Visit our Rajouri Garden office
           </h2>
 
           <div className="mt-10 space-y-8">

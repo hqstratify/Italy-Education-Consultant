@@ -1,15 +1,101 @@
-import { useEffect, useState } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Menu, X, Phone, ChevronDown } from 'lucide-react';
 import Wordmark from './ui/Wordmark';
-import { NAV_LINKS, PHONE_HREF, PHONE_DISPLAY } from '../data/site';
+import { NAV_LINKS, PHONE_HREF, PHONE_DISPLAY, COUNSELLING_ANCHOR } from '../data/site';
 
 /**
+ * Header menu — structure from brief section 2.2.
+ *
  * `linkPrefix` is '' on the home page and '/' on the standalone pages, so
  * section anchors resolve back to the home page from anywhere. Links flagged
  * `external` are real routes and are never prefixed.
  */
 const resolve = (link, linkPrefix) =>
   link.external ? link.href : `${linkPrefix}${link.href}`;
+
+/**
+ * One desktop dropdown. Opens on hover for mouse users and on focus for
+ * keyboard users; Escape closes it and returns focus to the trigger. The
+ * trigger is a real button with aria-expanded so screen readers announce it.
+ */
+function Dropdown({ item, linkPrefix }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+  const triggerRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    const onClickAway = (e) => {
+      if (!wrapRef.current?.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClickAway);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClickAway);
+    };
+  }, [open]);
+
+  return (
+    <li
+      ref={wrapRef}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      // Closes when focus leaves the group entirely (tabbing past the last item).
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen((v) => !v)}
+        onFocus={() => setOpen(true)}
+        className="group relative flex items-center gap-1 whitespace-nowrap rounded py-2 text-[13.5px] font-medium text-charcoal/75 transition-colors hover:text-forest"
+      >
+        {item.label}
+        <ChevronDown
+          size={13}
+          aria-hidden="true"
+          className={`transition-transform duration-300 ease-premium ${open ? 'rotate-180' : ''}`}
+        />
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-terracotta transition-transform duration-300 ease-premium group-hover:scale-x-100"
+        />
+      </button>
+
+      <div
+        className={`absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 transition-all duration-300 ease-premium ${
+          open ? 'visible opacity-100' : 'invisible -translate-y-1 opacity-0'
+        }`}
+      >
+        <ul className="min-w-[250px] rounded-2xl border border-forest/10 bg-ivory/95 p-2 shadow-lift backdrop-blur-xl">
+          {item.children.map((child) => (
+            <li key={child.label}>
+              <a
+                href={resolve(child, linkPrefix)}
+                onClick={() => setOpen(false)}
+                className="block rounded-xl px-4 py-2.5 text-[14px] text-charcoal/80 transition-colors hover:bg-forest hover:text-ivory"
+              >
+                {child.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
 
 export default function Navbar({ linkPrefix = '' }) {
   const [scrolled, setScrolled] = useState(false);
@@ -56,23 +142,27 @@ export default function Navbar({ linkPrefix = '' }) {
           <Wordmark />
         </a>
 
-        {/* gap tightens at lg so all seven items fit on one line; the original
+        {/* gap tightens at lg so every item fits on one line; the original
             spacing returns from xl up, where there is room for it. */}
         <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={resolve(link, linkPrefix)}
-                className="group relative rounded whitespace-nowrap py-2 text-[13.5px] font-medium text-charcoal/75 transition-colors hover:text-forest"
-              >
-                {link.label}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-terracotta transition-transform duration-300 ease-premium group-hover:scale-x-100"
-                />
-              </a>
-            </li>
-          ))}
+          {NAV_LINKS.map((link) =>
+            link.children ? (
+              <Dropdown key={link.label} item={link} linkPrefix={linkPrefix} />
+            ) : (
+              <li key={link.label}>
+                <a
+                  href={resolve(link, linkPrefix)}
+                  className="group relative whitespace-nowrap rounded py-2 text-[13.5px] font-medium text-charcoal/75 transition-colors hover:text-forest"
+                >
+                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-terracotta transition-transform duration-300 ease-premium group-hover:scale-x-100"
+                  />
+                </a>
+              </li>
+            )
+          )}
         </ul>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -83,8 +173,11 @@ export default function Navbar({ linkPrefix = '' }) {
           >
             <Phone size={18} aria-hidden="true" />
           </a>
-          <a href={`${linkPrefix}#counselling`} className="btn-primary px-5 py-3 text-[13px]">
-            Get Free Counselling
+          <a
+            href={`${linkPrefix}${COUNSELLING_ANCHOR}`}
+            className="btn-accent px-5 py-3 text-[13px]"
+          >
+            Book free check
           </a>
         </div>
 
@@ -100,32 +193,54 @@ export default function Navbar({ linkPrefix = '' }) {
         </button>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — dropdowns flatten into labelled groups so everything
+          is reachable with one tap and no nested menus. */}
       <div
         id="mobile-menu"
         hidden={!open}
-        className="border-t border-forest/10 bg-ivory lg:hidden"
+        className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-forest/10 bg-ivory lg:hidden"
       >
         <ul className="container flex flex-col py-3">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={resolve(link, linkPrefix)}
-                onClick={() => setOpen(false)}
-                className="block border-b border-forest/5 py-4 font-display text-2xl text-forest"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {NAV_LINKS.map((link) =>
+            link.children ? (
+              <li key={link.label} className="border-b border-forest/5 py-4">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-charcoal/40">
+                  {link.label}
+                </p>
+                <ul className="mt-2">
+                  {link.children.map((child) => (
+                    <li key={child.label}>
+                      <a
+                        href={resolve(child, linkPrefix)}
+                        onClick={() => setOpen(false)}
+                        className="block py-2.5 font-display text-xl text-forest"
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li key={link.label}>
+                <a
+                  href={resolve(link, linkPrefix)}
+                  onClick={() => setOpen(false)}
+                  className="block border-b border-forest/5 py-4 font-display text-2xl text-forest"
+                >
+                  {link.label}
+                </a>
+              </li>
+            )
+          )}
         </ul>
         <div className="container flex flex-col gap-3 pb-8 pt-2">
           <a
-            href={`${linkPrefix}#counselling`}
+            href={`${linkPrefix}${COUNSELLING_ANCHOR}`}
             onClick={() => setOpen(false)}
-            className="btn-primary w-full"
+            className="btn-accent w-full"
           >
-            Get Free Counselling
+            Book free profile check
           </a>
           <a href={PHONE_HREF} className="btn-secondary w-full">
             <Phone size={17} aria-hidden="true" />
