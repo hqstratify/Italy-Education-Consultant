@@ -6,3 +6,7 @@ dist-ssr
 *.local
 .DS_Store
 .vite
+
+# scratch folders used while sourcing images
+.cand/
+.img/
