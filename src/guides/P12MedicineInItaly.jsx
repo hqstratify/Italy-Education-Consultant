@@ -1,5 +1,5 @@
 import GuidePage, { H2, H3, P, Points, Table, CtaBox, Note, GuideLink } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -35,7 +35,7 @@ export default function P12MedicineInItaly() {
           'A 6-year European medical degree at public-university fees, through one exam: the IMAT.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.heroPrimary}
+      hero={GUIDE_IMAGES.P12}
       ctaLabel="Check my medicine eligibility"
       faqs={faqs}
       relatedIds={['P8', 'P6', 'P2', 'P1']}

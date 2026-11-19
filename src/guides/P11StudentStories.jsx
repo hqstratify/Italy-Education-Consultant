@@ -1,5 +1,5 @@
 import GuidePage, { H2, H3, P, Table, CtaBox, Note, GuideLink } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 import {
   STUDENT_STORIES,
   STUDENT_VIDEOS,
@@ -96,7 +96,7 @@ export default function P11StudentStories() {
         subheading: 'Real students, real universities, in their own words.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.visualBreak}
+      hero={GUIDE_IMAGES.P11}
       ctaLabel="Start your own story"
       faqs={faqs}
       relatedIds={['P1', 'P6']}

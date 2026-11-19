@@ -17,17 +17,20 @@ and remove its row below — and if every row goes, remove the footer link too.
 | `scholarships-detail.jpg` | [Padova – Palazzo del Bo](https://commons.wikimedia.org/wiki/File:Padova_-_Palazzo_del_Bo_-_202209201018_5.jpeg) | Loredana Arrabito | CC BY-SA 4.0 |
 | `italy-campus-wide.jpg` | [Bologna, Archiginnasio, courtyard (2)](https://commons.wikimedia.org/wiki/File:Bologna,_Archiginnasio,_courtyard_(2).jpg) | Palickap | CC BY-SA 4.0 |
 | `italy-final.jpg` | [Canal in Venice and Università Ca' Foscari (VE) 01](https://commons.wikimedia.org/wiki/File:Canal_in_Venice_and_Universit%C3%A0_Ca%27_Foscari_(VE)_01.jpg) | SIG SG 510 | CC BY-SA 4.0 |
+| `bologna-entrance.jpg` | [Palazzo Poggi UniBo](https://commons.wikimedia.org/wiki/File:Palazzo_Poggi_UniBo.jpg) | Mattia Barci | CC BY-SA 4.0 |
+| `rome-sapienza.jpg` | [La Sapienza Università di Roma](https://commons.wikimedia.org/wiki/File:La_Sapienza_Universit%C3%A0_di_Roma.jpg) | Góngora | CC BY-SA 4.0 |
+| `siena-palazzo.jpg` | [SienaPalazzoIlPrato1](https://commons.wikimedia.org/wiki/File:SienaPalazzoIlPrato1.jpg) | LigaDue | CC BY-SA 4.0 |
 
 ## Note on university buildings
 
 These are public photographs of historic university architecture in Padua,
-Bologna and Venice. They illustrate the setting of higher education in Italy and
+Bologna, Rome, Siena and Venice. They illustrate the setting of higher education in Italy and
 do **not** imply any partnership, affiliation or endorsement by the institutions
 shown. Do not add captions or claims that would suggest otherwise.
 
 ## Optimisation
 
-The files are unoptimised originals (~5 MB total). Before launch, run them
+The files are optimised (1.7 MB total for 10 photographs). Before launch, run them
 through an image optimiser (Squoosh, ImageOptim, `sharp`) and consider exporting
 WebP/AVIF versions — this is the single biggest performance win available on
 this page.

@@ -1,5 +1,5 @@
 import GuidePage, { H2, H3, P, Points, Steps, Table, CtaBox, GuideLink } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: 'Where is your office?',
-    a: 'Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi. Call 087963 71248.',
+    a: 'Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi. Call +91 8796371248.',
   },
 ];
 
@@ -39,7 +39,7 @@ export default function P1UniversityAdmissions() {
           'From your first shortlist to your offer letter, handled by Delhi’s Italy-only specialists.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.about}
+      hero={GUIDE_IMAGES.P1}
       faqs={faqs}
       relatedIds={['P4', 'P10', 'P6', 'P3', 'P2']}
       formId="admissions_p1"

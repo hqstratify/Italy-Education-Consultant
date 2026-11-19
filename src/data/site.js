@@ -13,7 +13,7 @@
 /**
  * THE PUBLIC PHONE NUMBER — one number, everywhere (correction C9).
  *
- * Owner-confirmed 19 Nov 2026: 087963 71248 is the only public number. The
+ * Owner-confirmed 19 Nov 2026: this is the only public number. The
  * two older lines (82874 40841, 78387 37649) were removed from the site.
  *
  * The display format matches the Google Business Profile exactly, because
@@ -23,7 +23,7 @@
  * Every phone link, Call button and schema field is built from these three
  * constants. Never hard-code a number anywhere else.
  */
-export const PHONE_DISPLAY = '087963 71248';
+export const PHONE_DISPLAY = '+91 8796371248';
 export const PHONE_DIGITS = '918796371248';
 export const PHONE_HREF = `tel:+${PHONE_DIGITS}`;
 
@@ -773,7 +773,7 @@ export const FAQS = [
   },
   {
     q: 'Where is your office?',
-    a: 'Italy Education Consultants, Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi 110015. We are open Monday to Saturday, 10:00 AM to 7:00 PM. Call 087963 71248 to book a free profile check, or just walk in with your marksheets.',
+    a: 'Italy Education Consultants, Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi 110015. We are open Monday to Saturday, 10:00 AM to 7:00 PM. Call +91 8796371248 to book a free profile check, or just walk in with your marksheets.',
   },
   {
     q: 'How do I start?',

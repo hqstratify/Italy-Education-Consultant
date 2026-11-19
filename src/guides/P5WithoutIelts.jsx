@@ -1,5 +1,5 @@
 import GuidePage, { H2, P, Points, Steps, Table, CtaBox, GuideLink } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -34,7 +34,7 @@ export default function P5WithoutIelts() {
         subheading: 'No IELTS? You may still qualify. Here’s what Italian universities actually accept.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.services}
+      hero={GUIDE_IMAGES.P5}
       ctaLabel="Check my eligibility"
       faqs={faqs}
       relatedIds={['P1', 'P8', 'P9', 'P3']}

@@ -1,5 +1,5 @@
 import GuidePage, { H2, P, Points, Steps, Table, CtaBox, GuideLink } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -35,7 +35,7 @@ export default function P9MastersInItaly() {
           'Two-year English-taught master’s degrees at public universities, with scholarships to match.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.about}
+      hero={GUIDE_IMAGES.P9}
       ctaLabel="Evaluate my profile"
       faqs={faqs}
       relatedIds={['P1', 'P6', 'P5', 'P2']}

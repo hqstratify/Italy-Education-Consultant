@@ -10,7 +10,7 @@ import GuidePage, {
   Note,
   GuideLink,
 } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -46,7 +46,7 @@ export default function P3VisaChecklist() {
           'Every document, in the right order, checked line by line before your VFS appointment.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.visualBreak}
+      hero={GUIDE_IMAGES.P3}
       ctaLabel="Book free document check"
       faqs={faqs}
       relatedIds={['P1', 'P4', 'P10', 'P2']}

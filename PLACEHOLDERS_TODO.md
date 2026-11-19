@@ -279,3 +279,26 @@ No `Review` or `AggregateRating` schema was added anywhere, per the brief.
 | P5 meta description is 169 characters (brief asks 150–160) | The brief's own supplied text, used verbatim. Trim if you want to control where Google cuts it. |
 | P11 under 1,000 words and unpublished | Correct per the brief — it cannot be filled without real students. |
 | Homepage keeps a single H1 and the brief's title tag | As required by C7/C8. |
+
+---
+
+## I. Imagery update (19 November 2026)
+
+Each guide page now has its own photograph, assigned in `GUIDE_IMAGES` in
+`src/data/images.js` and keyed by page id. Three new photographs were added
+(Palazzo Poggi in Bologna, La Sapienza in Rome, a palazzo in Siena), taking
+the set to **10 photographs across 13 guide pages**.
+
+**Three pages still share an image with another page** — P11 with P4,
+P12 with P9, P13 with P10. Wikimedia rate-limited further downloads during
+the build (HTTP 429), so three more could not be fetched. Two ways to close
+this:
+
+1. Supply the business's own photographs. This is what brief rule 8 requires
+   anyway, and it also removes the CC BY-SA attribution obligation and the
+   `/image-credits.html` footer link entirely.
+2. Ask the developer to retry the downloads later, when the rate limit has
+   cleared. Only three files and three lines in `GUIDE_IMAGES` are involved.
+
+All ten photographs are optimised (1.7 MB total) and credited in
+`public/images/CREDITS.md` and on `/image-credits.html`.

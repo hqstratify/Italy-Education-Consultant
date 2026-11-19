@@ -177,7 +177,7 @@ export default function Navbar({ linkPrefix = '' }) {
             href={`${linkPrefix}${COUNSELLING_ANCHOR}`}
             className="btn-accent px-5 py-3 text-[13px]"
           >
-            Book free check
+            Book free profile check
           </a>
         </div>
 

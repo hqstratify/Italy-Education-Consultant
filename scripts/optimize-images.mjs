@@ -22,6 +22,9 @@ const MAX_WIDTH = {
   'scholarships-detail.jpg': 900,
   'italy-campus-wide.jpg': 1800,
   'italy-final.jpg': 1600,
+  'bologna-entrance.jpg': 900,
+  'rome-sapienza.jpg': 1100,
+  'siena-palazzo.jpg': 1100,
 };
 
 const kb = (n) => `${Math.round(n / 1024)} KB`;

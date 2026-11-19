@@ -1,5 +1,5 @@
 import GuidePage, { H2, P, Points, Steps, Table, Checklist, CtaBox, GuideLink } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -35,7 +35,7 @@ export default function P4DeclarationOfValue() {
           'DoV or CIMEA? We tell you which one you need, and get your documents ready in time.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.heroSecondary}
+      hero={GUIDE_IMAGES.P4}
       ctaLabel="Book free document check"
       faqs={faqs}
       relatedIds={['P3', 'P10', 'P1']}

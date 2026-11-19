@@ -9,7 +9,7 @@ import GuidePage, {
   Note,
   GuideLink,
 } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -45,7 +45,7 @@ export default function P7EducationLoan() {
           'How to fund an Italian degree, which loan type fits, and how it fits your visa file.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.finalCta}
+      hero={GUIDE_IMAGES.P7}
       ctaLabel="Plan my funding"
       faqs={faqs}
       relatedIds={['P1', 'P2', 'P6', 'P3']}

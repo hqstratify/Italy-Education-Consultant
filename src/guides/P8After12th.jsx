@@ -1,5 +1,5 @@
 import GuidePage, { H2, P, Points, Table, CtaBox, Note, GuideLink } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -34,7 +34,7 @@ export default function P8After12th() {
         subheading: 'A three-year European degree, often in English, at public-university fees.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.heroPrimary}
+      hero={GUIDE_IMAGES.P8}
       ctaLabel="Check my eligibility"
       faqs={faqs}
       relatedIds={['P5', 'P2', 'P6', 'P12', 'P1']}

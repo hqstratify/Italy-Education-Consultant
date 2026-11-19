@@ -25,7 +25,7 @@ import {
  * Rules from section 4 that the template enforces for every page:
  *   - exactly one <h1>, containing the page keyword
  *   - "Last updated" under the H1
- *   - hero with "Book free profile check" and "Call 087963 71248"
+ *   - hero with "Book free profile check" and the Call button
  *   - FAQPage + BreadcrumbList JSON-LD generated from the page's own data
  *   - internal links out, and the enquiry form at the end
  * ---------------------------------------------------------------------------

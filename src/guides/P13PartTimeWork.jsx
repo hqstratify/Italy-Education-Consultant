@@ -1,5 +1,5 @@
 import GuidePage, { H2, P, Points, Table, CtaBox, Note, GuideLink } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -35,7 +35,7 @@ export default function P13PartTimeWork() {
           'What a study permit allows, what jobs students find, and how much it really helps.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.services}
+      hero={GUIDE_IMAGES.P13}
       ctaLabel="Ask a counsellor"
       faqs={faqs}
       relatedIds={['P2', 'P6', 'P7', 'P1']}

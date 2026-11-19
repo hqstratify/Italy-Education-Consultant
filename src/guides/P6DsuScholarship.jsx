@@ -10,7 +10,7 @@ import GuidePage, {
   Note,
   GuideLink,
 } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -46,7 +46,7 @@ export default function P6DsuScholarship() {
           'Free tuition, a yearly grant, housing and meals, for students who prepare the right documents on time.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.scholarships}
+      hero={GUIDE_IMAGES.P6}
       ctaLabel="Check my DSU eligibility"
       faqs={faqs}
       relatedIds={['P2', 'P7', 'P1']}

@@ -8,7 +8,7 @@ import GuidePage, {
   Note,
   GuideLink,
 } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -43,7 +43,7 @@ export default function P10Universitaly() {
         subheading: 'The step between your offer letter and your visa, done right the first time.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.heroSecondary}
+      hero={GUIDE_IMAGES.P10}
       ctaLabel="Get help with Universitaly"
       faqs={faqs}
       relatedIds={['P3', 'P4', 'P1']}

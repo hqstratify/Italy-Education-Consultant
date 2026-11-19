@@ -1,5 +1,5 @@
 import GuidePage, { H2, H3, P, Points, Steps, Table, CtaBox, Note, GuideLink } from './GuidePage';
-import { IMAGES } from '../data/images';
+import { GUIDE_IMAGES } from '../data/images';
 
 const faqs = [
   {
@@ -35,7 +35,7 @@ export default function P2CostOfStudying() {
           'Fees, rent and a realistic monthly budget, plus how scholarships bring the total down.',
         lastUpdated: '19 November 2026',
       }}
-      hero={IMAGES.heroPrimary}
+      hero={GUIDE_IMAGES.P2}
       ctaLabel="Get my personal budget"
       faqs={faqs}
       relatedIds={['P6', 'P7', 'P13', 'P1']}
