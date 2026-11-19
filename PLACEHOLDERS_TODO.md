@@ -153,3 +153,41 @@ Update the "Last updated" date in each page's `meta` when you verify.
   for in section 4 rule 3. It is the exact text supplied in the brief, so it
   was used verbatim rather than rewritten; Google will truncate it at around
   160. Shorten it if you would rather control where it cuts.
+
+## G. Guide pages P6–P10 (added in Phase 4)
+
+Same rule as section F: every `[VERIFY]` is a factual claim from the brief
+that must be checked against the official source before promoting the page.
+
+| Page | Claim to verify | Where |
+| --- | --- | --- |
+| P6 | What DSU covers, per region | "What does the DSU scholarship cover?" |
+| P6 | Regional body names (ER.GO, EDISU, DiSCo and the rest) | Regional bodies table |
+| P6 | ISEE limits around €25,000–€27,000 | Economic requirements — current bando |
+| P6 | ISPE limits around €50,000–€60,000 | Economic requirements — current bando |
+| P6 | The exact document list | "Documents from India" — each bando differs |
+| P7 | Lender terms for all three loan types | Loan types table |
+| P7 | Interest-subsidy schemes for eligible income groups | Loan types table |
+| P7 | €10,179.85 visa funds figure | "How much funding do you need?" |
+| P7 | Format of loan documents your consulate accepts | "Loan and the Italy student visa" |
+| P7 | Section 80E deduction, 8-year limit | "Repayment and tax benefit" — confirm with a tax adviser |
+| P7 | Margin money, moratorium interest, fees, prepayment, forex | "Comparing two loan offers" — per lender |
+| P7 | **[ADD]** Loan partner names | "How Italy Education Consultants helps" — only once agreements exist |
+| P8 | Class 12 access to university / foundation-year cases | Eligibility — per university and current MUR circular |
+| P8 | Application window dates for 2027 | Timeline table |
+| P8 | **[ADD]** 6–10 real course examples with links | Fields table caption |
+| P9 | Post-study permit conversion rules | "Why a master's in Italy?" |
+| P9 | GRE/GMAT requirements | Eligibility — per course |
+| P9 | University merit scholarships and fee waivers | "Costs and scholarships" — per university |
+| P9 | Application round dates and scholarship priority | Timeline table |
+| P9 | Whether credit shortfalls can be admitted "with debt" | "How credit mapping actually works" |
+| P9 | **[ADD]** Real course examples with links | Fields table caption |
+| P10 | Private universities using their own procedure | "Who needs Universitaly pre-enrolment?" |
+| P10 | 2027/28 Universitaly deadlines per university | "Deadlines" |
+| P10 | Visa issue deadlines (30 Nov 2026 / 31 Oct 2027) | "Deadlines" |
+
+### Still outstanding on P6–P10
+
+Same two items as P1–P5: **no real photos** (all reuse the licensed stock
+architecture images) and **no plagiarism check** — both need action outside
+the codebase.
