@@ -98,3 +98,58 @@ up with no other edit.
   records. Keep that evidence on file. These now appear as plain claims with
   no qualifier, so they should be reviewed each time they are refreshed
   (the brief schedules a refresh in week 12).
+
+---
+
+## F. Guide pages P1–P5 (added in Phase 3)
+
+Every `[VERIFY]` below is a factual claim taken from the brief that must be
+checked against the official source before the page is promoted — MUR /
+Universitaly, the Italian Embassy or VFS, the university, or the regional DSU
+body (brief section 4, rule 12). They are left visible in the page text on
+purpose, so nothing unverified can slip out looking confirmed.
+
+Update the "Last updated" date in each page's `meta` when you verify.
+
+| Page | Claim to verify | Where |
+| --- | --- | --- |
+| P1 | Public tuition set by family income (ISEE) | "Why study in Italy" → per university |
+| P1 | Post-study residence permit conversion rules | "Why study in Italy" → current rules |
+| P1 | Application fees "free to around €100" | FAQ |
+| P1 | Entry requirements / foundation year | "Bachelor's degrees" → per university |
+| P1 | Application window dates (Nov–Apr) | Admission calendar → per university |
+| P1 | **[ADD]** Google rating in "Why students choose us" | Shares `GOOGLE_RATING` (A9) |
+| P2 | Tuition bands (€0–€2,500 / €2,500–€4,500 / €6,000–€20,000+) | Tuition table |
+| P2 | Regional tax and stamp duty €150–€200 | Tuition table caption |
+| P2 | Application and entrance-test fees | "Application and test fees" |
+| P2 | Rent and monthly budget by city | Cost-of-living table |
+| P2 | Student transport pass €20–€40 | Monthly budget list |
+| P2 | **€10,179.85 per year** visa funds figure | Visa funds note — check the current circular |
+| P2 | One-time costs table | All rows |
+| P2 | Sample yearly budget totals | Sample budget table |
+| P3 | Visa issue deadlines (30 Nov 2026 / 31 Oct 2027) | Key deadlines table |
+| P3 | The whole checklist against the current VFS India list | "The checklist" |
+| P3 | €10,179.85 funds rule and that cash is not accepted | Financial documents |
+| P3 | Bank statement period required by your consulate | Financial documents |
+| P3 | Health insurance cover of at least €30,000 | Insurance |
+| P3 | Which consular jurisdiction applies | "Booking the VFS appointment" |
+| P3 | Current visa processing times | "How long does the visa take?" |
+| P4 | Current DoV application procedure at the embassy | DoV vs CIMEA table |
+| P4 | Typical processing times for DoV and CIMEA | DoV vs CIMEA table |
+| P4 | 4–8 week total timeline | "How long does it take?" |
+| P5 | Which English alternatives each university accepts | Alternatives table |
+| P5 | Whether consulates interview applicants on English | "What about the student visa?" |
+| P5 | B2 Italian requirement and accepted certificates | "What if the course is taught in Italian?" |
+
+### Also outstanding on these pages
+
+- **Real photos.** Section 4 rule 8 asks for at least one real photo per page
+  (office, counsellor or students). All five currently reuse the licensed
+  stock architecture images from `src/data/images.js`. Same root cause as A8.
+- **Plagiarism check.** Section 4 rule 1 and correction C14 require running
+  each page through a plagiarism check before publishing. Not done — this
+  needs an external tool (Copyscape or Siteliner).
+- **P5 meta description is 169 characters**, over the 150–160 the brief asks
+  for in section 4 rule 3. It is the exact text supplied in the brief, so it
+  was used verbatim rather than rewritten; Google will truncate it at around
+  160. Shorten it if you would rather control where it cuts.

@@ -18,6 +18,12 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         contact: resolve(__dirname, 'contact/index.html'),
+        // Guide pages P1–P5 (brief section 3)
+        p1: resolve(__dirname, 'italy-university-admissions/index.html'),
+        p2: resolve(__dirname, 'cost-of-studying-in-italy/index.html'),
+        p3: resolve(__dirname, 'italy-student-visa-checklist/index.html'),
+        p4: resolve(__dirname, 'declaration-of-value-italy/index.html'),
+        p5: resolve(__dirname, 'study-in-italy-without-ielts/index.html'),
         privacy: resolve(__dirname, 'privacy-policy/index.html'),
         terms: resolve(__dirname, 'terms-and-conditions/index.html'),
         disclaimer: resolve(__dirname, 'disclaimer/index.html'),

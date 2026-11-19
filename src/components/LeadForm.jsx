@@ -58,7 +58,16 @@ function Field({ id, label, error, optional = false, children }) {
   );
 }
 
-export default function LeadForm() {
+/**
+ * The enquiry form (brief 2.1 H). Shared by the homepage and every guide
+ * page, so the fields, validation and GA4 conversion stay identical
+ * everywhere. Guide pages pass their own heading and formId.
+ */
+export default function LeadForm({
+  heading = 'Book your free profile check',
+  intro = 'Tell us a little about yourself and Italy Education Consultants will come back with guidance built around your profile.',
+  formId = 'profile_check_homepage',
+}) {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -86,7 +95,7 @@ export default function LeadForm() {
      * Until that is wired up, the confirmation panel offers a direct call so an
      * enquiry is never left without a way through.
      */
-    trackLead('profile_check_homepage');
+    trackLead(formId);
     setSubmitted(true);
   };
 
@@ -108,10 +117,10 @@ export default function LeadForm() {
           <div className="grain bg-forest px-8 py-12 sm:px-12 lg:py-16">
             <Eyebrow tone="light">Free Profile Check</Eyebrow>
             <h2 className="max-w-[16ch] text-display-md text-balance text-ivory">
-              Book your free profile check
+              {heading}
             </h2>
             <p className="mt-6 max-w-prose text-[16px] leading-relaxed text-sage/85">
-              Tell us a little about yourself and Italy Education Consultants will come back with guidance built around your profile.
+              {intro}
             </p>
 
             <ul className="mt-10 space-y-4 border-t border-ivory/15 pt-8">
