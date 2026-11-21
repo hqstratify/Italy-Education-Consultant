@@ -1,6 +1,7 @@
 import { MapPin, Phone } from 'lucide-react';
 import Wordmark from './ui/Wordmark';
 import InstagramIcon from './ui/InstagramIcon';
+import AreasWeServe from './AreasWeServe';
 import {
   FOOTER_LINKS,
   INSTAGRAM_URL,
@@ -42,11 +43,11 @@ export default function Footer({ linkPrefix = '', stickyBarSpace = true }) {
   return (
     <footer className="grain bg-forest-800 pt-20 text-sage">
       <div className="container">
-        <div className="grid gap-12 pb-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
+        <div className="grid gap-12 pb-16 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr] lg:gap-8">
           <div>
             <Wordmark tone="light" />
             <p className="mt-6 max-w-[36ch] text-[15px] leading-relaxed text-sage/70">
-              Specialist guidance for Indian students planning to pursue higher education in Italy.
+              Italy education consultants in Delhi, guiding Indian students to universities in Italy.
             </p>
             {/* NAP block — must stay word for word identical to the contact
                 page, the schema and the Google Business Profile (C11). */}
@@ -71,6 +72,7 @@ export default function Footer({ linkPrefix = '', stickyBarSpace = true }) {
 
           <LinkColumn title="Quick Links" links={FOOTER_LINKS.quick} linkPrefix={linkPrefix} />
           <LinkColumn title="Services" links={FOOTER_LINKS.services} linkPrefix={linkPrefix} />
+          <AreasWeServe variant="footer" />
 
           <div className="space-y-10">
             <div>

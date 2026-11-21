@@ -10,7 +10,7 @@ import {
   PHONE_HREF,
   PHONE_DISPLAY,
   COUNSELLING_ANCHOR,
-  CONTENT_PAGES,
+  LINKABLE_PAGES,
 } from '../data/site';
 
 /**
@@ -190,7 +190,7 @@ export function CtaBox({ children, label = 'Book free profile check' }) {
 }
 
 /**
- * Inline link to another guide, by CONTENT_PAGES id.
+ * Inline link to another page, by LINKABLE_PAGES id (P1–P13 or L1–L10).
  *
  * If that page is not published yet the text still reads naturally but is not
  * a link, so a guide can reference the whole set from day one without ever
@@ -198,7 +198,7 @@ export function CtaBox({ children, label = 'Book free profile check' }) {
  * own — no edit to this page.
  */
 export function GuideLink({ id, children }) {
-  const page = CONTENT_PAGES.find((p) => p.id === id);
+  const page = LINKABLE_PAGES.find((p) => p.id === id);
   if (!page?.published) return <span>{children}</span>;
   return (
     <a
@@ -231,7 +231,7 @@ export function Note({ children, title }) {
  * @param {object}   hero        image object from data/images.js
  * @param {string}   ctaLabel    hero + mid-page primary button text
  * @param {Array}    faqs        [{ q, a }] — renders the accordion AND the schema
- * @param {string[]} relatedIds  CONTENT_PAGES ids to link to (section 4 rule 9)
+ * @param {string[]} relatedIds  LINKABLE_PAGES ids to link to (section 4 rule 9)
  * @param {object}   finalCta    { heading, text }
  */
 export default function GuidePage({
@@ -245,7 +245,7 @@ export default function GuidePage({
   children,
 }) {
   const related = relatedIds
-    .map((id) => CONTENT_PAGES.find((p) => p.id === id))
+    .map((id) => LINKABLE_PAGES.find((p) => p.id === id))
     .filter((p) => p && p.published);
 
   const breadcrumbSchema = {

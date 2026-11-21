@@ -9,6 +9,7 @@
  * partnerships, awards, affiliations or scholarship outcomes.
  * ---------------------------------------------------------------------------
  */
+import { LOCATION_ROUTES } from './locations/index.js';
 
 /**
  * THE PUBLIC PHONE NUMBER — one number, everywhere (correction C9).
@@ -170,7 +171,7 @@ export const CONTENT_PAGES = [
     publish: '2026-12-02',
     published: true,
     card: 'University admissions',
-    blurb: 'Course shortlist, applications and offer letters from Italian public universities',
+    blurb: 'Italy university admission consultants in Delhi: shortlist, applications and offer letters',
     icon: 'GraduationCap',
     priority: '0.9',
   },
@@ -192,7 +193,7 @@ export const CONTENT_PAGES = [
     publish: '2026-12-16',
     published: true,
     card: 'Student visa',
-    blurb: 'Type D visa file prepared and checked line by line',
+    blurb: 'Type D visa file prepared and checked line by line by our Delhi team',
     icon: 'Stamp',
     guide: 'Italy Student Visa Checklist 2027',
     priority: '0.8',
@@ -350,10 +351,23 @@ export const ROUTES = [
   { path: '/contact/', priority: '0.8' },
   // Published content pages are added automatically — see CONTENT_PAGES.
   ...LIVE_PAGES.map((p) => ({ path: p.path, priority: p.priority })),
+  // City landing pages L1–L10 — see src/data/locations/.
+  ...LOCATION_ROUTES.map((l) => ({ path: l.path, priority: l.priority })),
   { path: '/privacy-policy/', priority: '0.3' },
   { path: '/terms-and-conditions/', priority: '0.3' },
   { path: '/disclaimer/', priority: '0.3' },
 ];
+
+/**
+ * Everything an inline [[id|label]] link or a "Read next" card can point at:
+ * the P1–P13 guides plus the L1–L10 city pages.
+ *
+ * GuideLink and GuidePage resolve ids against this list rather than
+ * CONTENT_PAGES alone, so a guide can link to a city page and a city page can
+ * link to a guide, with the same "only if published" safety in both
+ * directions.
+ */
+export const LINKABLE_PAGES = [...CONTENT_PAGES, ...LOCATION_ROUTES];
 
 /**
  * Links flagged `external` are real routes, so they are never prefixed with the
@@ -441,7 +455,7 @@ export const SERVICES = [
     number: '05',
     icon: 'Stamp',
     title: 'Italy Student Visa Guidance',
-    body: 'Prepare your documentation and visa application carefully with Italy-focused guidance.',
+    body: 'Prepare your documentation and visa application carefully with Italy student visa consultants in Delhi.',
     cta: 'Get Visa Guidance',
   },
   {
@@ -525,7 +539,7 @@ export const SCHOLARSHIP_DOCUMENTS = [
 
 export const WHY_US = [
   {
-    icon: 'MapPin',
+    icon: 'Compass',
     title: 'Italy-Focused Expertise',
     body: "Italy isn't a side destination in a giant catalogue.",
   },
@@ -537,7 +551,7 @@ export const WHY_US = [
   {
     icon: 'Route',
     title: 'End-to-End Support',
-    body: 'From your first shortlist to pre-departure preparation.',
+    body: 'From your first shortlist to pre-departure and arrival in Italy.',
   },
   {
     icon: 'Coins',
@@ -565,9 +579,9 @@ export const WHY_US = [
     body: 'Your goals come before generic university lists.',
   },
   {
-    icon: 'LifeBuoy',
-    title: 'Support Beyond Admission',
-    body: 'Prepare for the actual transition to Italy.',
+    icon: 'MapPin',
+    title: 'A Delhi Office You Can Visit',
+    body: 'Meet your counsellor in Rajouri Garden, or consult online from anywhere in India.',
   },
 ];
 
@@ -772,8 +786,16 @@ export const FAQS = [
     a: 'That is precisely what the free profile assessment covers. We look at your academics, chosen field, budget and career goals and tell you honestly what looks realistic — including if a different route would serve you better.',
   },
   {
-    q: 'Where is your office?',
-    a: 'Italy Education Consultants, Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi 110015. We are open Monday to Saturday, 10:00 AM to 7:00 PM. Call +91 8796371248 to book a free profile check, or just walk in with your marksheets.',
+    q: 'Where is your Italy education consultancy in Delhi?',
+    a: 'Italy Education Consultants is at Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi 110015, near Rajouri Garden metro station. As study in Italy consultants in Delhi, we are open Monday to Saturday, 10:00 AM to 7:00 PM. Call +91 8796371248 to book a free profile check, or just walk in with your marksheets.',
+  },
+  {
+    q: 'Do you guide students from outside Delhi?',
+    a: 'Yes. Our only office is in Rajouri Garden, New Delhi, and we guide students from across India online — including Noida, Ghaziabad, Meerut, Agra, Kanpur, Lucknow, Faizabad, Prayagraj and Varanasi. Students can visit the Delhi office at any stage.',
+  },
+  {
+    q: 'Where do Delhi students apply for the Italy student visa?',
+    a: 'Students resident in Delhi apply at the visa application centre that serves the Embassy of Italy in New Delhi. As Italy student visa consultants in Delhi, we review your complete file before the appointment.',
   },
   {
     q: 'How do I start?',
@@ -797,8 +819,15 @@ export const FOOTER_LINKS = {
    * go live. While none are published this column falls back to the homepage
    * service sections.
    */
-  services: LIVE_PAGES.length
-    ? LIVE_PAGES.map((p) => ({ label: p.label, href: p.path, external: true }))
+  // City pages are excluded here — they get their own "Students we guide
+  // from" column via <AreasWeServe variant="footer" />. Without the filter a
+  // future Locations entry in CONTENT_PAGES would land in this column.
+  services: LIVE_PAGES.filter((p) => p.group !== 'Locations').length
+    ? LIVE_PAGES.filter((p) => p.group !== 'Locations').map((p) => ({
+        label: p.label,
+        href: p.path,
+        external: true,
+      }))
     : [
         { label: 'University Admissions', href: '#services' },
         { label: 'Student Visa Guidance', href: '#services' },

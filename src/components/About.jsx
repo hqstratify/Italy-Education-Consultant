@@ -23,9 +23,10 @@ export default function About() {
               have to fit together.
             </p>
             <p>
-              Italy Education Consultants helps Indian students understand that complete journey and
-              navigate it with a personalized strategy built around their academic profile, budget
-              and career goals.
+              Unlike general study abroad consultants in Delhi, Italy Education Consultants works on
+              one country. From our office in Rajouri Garden, we help students from Delhi NCR and
+              across India understand that complete journey and navigate it with a personalized
+              strategy built around their academic profile, budget and career goals.
             </p>
           </div>
 

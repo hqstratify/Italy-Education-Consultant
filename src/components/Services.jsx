@@ -49,9 +49,9 @@ export default function Services() {
             Our services for studying in Italy
           </h2>
           <p className="mt-6 max-w-prose text-[16.5px] leading-relaxed text-charcoal/70 text-pretty">
-            Studying in Italy is a sequence, not a single decision. Each service below picks up
-            where the last one ends — admission, Declaration of Value, pre-enrolment, scholarship
-            and visa — so you always know which stage you are in and what is due next.
+            Studying in Italy is a sequence, not a single decision. As Italy study consultants in
+            Delhi, we run each stage in order — admission, Declaration of Value, pre-enrolment,
+            scholarship and visa — so you always know which stage you are in and what is due next.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">

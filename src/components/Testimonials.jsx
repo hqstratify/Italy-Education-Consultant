@@ -21,6 +21,9 @@ export default function Testimonials() {
         <SectionHeading
           eyebrow="Student Stories"
           title="Their Italy Journey Started With a Conversation Too."
+          intro={
+            <p>Students from Delhi and across India share how their Italy plans came together.</p>
+          }
         />
 
         <Reveal delay={100} className="flex shrink-0 gap-2.5">

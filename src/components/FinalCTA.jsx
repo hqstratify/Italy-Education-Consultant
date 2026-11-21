@@ -30,8 +30,8 @@ export default function FinalCTA() {
           </h2>
 
           <p className="mx-auto mt-7 max-w-[58ch] text-[17px] leading-relaxed text-sage/85 text-pretty">
-            Before choosing a university, understand what’s possible for your profile. Start with
-            personalized guidance from a team focused on Italy.
+            Before choosing a university, understand what’s possible for your profile. Start your
+            study in Italy plan from Delhi — at our Rajouri Garden office or online.
           </p>
 
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">

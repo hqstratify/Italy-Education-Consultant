@@ -10,3 +10,7 @@ dist-ssr
 # scratch folders used while sourcing images
 .cand/
 .img/
+
+# SEO pack archive + extraction staging (source material, not part of the build)
+italy-local-seo-pack.zip
+.seo-pack/

@@ -8,6 +8,7 @@ import {
   MessagesSquare,
   Heart,
   LifeBuoy,
+  Compass,
 } from 'lucide-react';
 import Section, { SectionHeading } from './ui/Section';
 import Reveal from './ui/Reveal';
@@ -23,12 +24,13 @@ const ICONS = {
   MessagesSquare,
   Heart,
   LifeBuoy,
+  Compass,
 };
 
 export default function WhyUs() {
   return (
     <Section id="why-us" tone="white">
-      <SectionHeading eyebrow="Why Students Choose Us" title="Specialist Guidance Makes a Difference." />
+      <SectionHeading eyebrow="Why Students Choose Us" title="Why Students Choose Our Italy Education Consultancy in Delhi" />
 
       <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-forest/10 bg-forest/10 sm:grid-cols-2 lg:grid-cols-3 lg:mt-16">
         {WHY_US.map((item, i) => {

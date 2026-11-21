@@ -61,7 +61,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-7 max-w-[54ch] text-[17px] leading-relaxed text-charcoal/75 text-pretty">
-            Study in Italy with specialists who know the process: admissions, DSU scholarships,
+            Study in Italy from Delhi with specialists who know the process: admissions, DSU scholarships,
             Declaration of Value and visa.
           </p>
 

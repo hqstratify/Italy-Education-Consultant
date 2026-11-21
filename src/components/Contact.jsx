@@ -1,6 +1,7 @@
 import { MapPin, Clock, Phone, Navigation, CalendarCheck } from 'lucide-react';
 import Section, { Eyebrow } from './ui/Section';
 import Reveal from './ui/Reveal';
+import AreasWeServe from './AreasWeServe';
 import {
   ADDRESS_LINES,
   HOURS,
@@ -33,7 +34,7 @@ export default function Contact() {
         <Reveal>
           <Eyebrow>Visit Us</Eyebrow>
           <h2 className="max-w-[16ch] text-display-md text-balance text-forest">
-            Visit our Rajouri Garden office
+            Visit Italy Education Consultants in Delhi
           </h2>
 
           <div className="mt-10 space-y-8">
@@ -45,6 +46,9 @@ export default function Contact() {
                   </span>
                 ))}
               </address>
+              <p className="mt-2 text-[14.5px] text-charcoal/60">
+                Nearest metro: Rajouri Garden (Blue and Pink lines).
+              </p>
             </InfoBlock>
 
             <InfoBlock icon={Clock} title="Business Hours">
@@ -100,6 +104,8 @@ export default function Contact() {
           </div>
         </Reveal>
       </div>
+
+      <AreasWeServe />
     </Section>
   );
 }
