@@ -26,6 +26,7 @@ import GuidePage, {
 import { IMAGES } from "../data/images";
 import { PHONE_HREF, SITE_ORIGIN as SITE_URL } from "../data/site";
 import { locationById } from "../data/locations/index.js";
+import { branchById, branchPath } from "../data/branches";
 
 /* ---------- inline link syntax ----------------------------------------------
    [[P6|DSU scholarship guide]]  → RouteLink to ROUTES id P6
@@ -77,20 +78,24 @@ function Block({ block }) {
   return null;
 }
 
-function NearbyCities({ ids, current }) {
-  const items = ids.map(locationById).filter(Boolean);
+function NearbyCities({ ids }) {
+  // Resolves against branches.js: the short location pages are the only other
+  // city pages now. "Study in Italy from {city}" wording removed.
+  const items = ids.map(branchById).filter(Boolean);
   if (!items.length) return null;
   return (
     <>
       <H2 id="other-cities">Students we also guide nearby</H2>
       <P>
-        {items.map((l, i) => (
-          <span key={l.id}>
+        {items.map((b, i) => (
+          <span key={b.id}>
             {i > 0 && " · "}
-            <RouteLink id={l.id}>Study in Italy from {l.city}</RouteLink>
+            <a href={branchPath(b)} className={linkCls}>
+              Italy Education Consultants in {b.city}
+            </a>
           </span>
         ))}
-        {" "}— or return to <a href="/" className={linkCls}>Italy Education Consultants in Delhi</a>.
+        {" "}— or see <a href="/locations/" className={linkCls}>all our locations</a>.
       </P>
     </>
   );
@@ -138,7 +143,7 @@ export default function LocationPage({ id }) {
           ))}
         </section>
       ))}
-      <NearbyCities ids={loc.nearby} current={loc.id} />
+      <NearbyCities ids={loc.nearby} />
     </GuidePage>
   );
 }

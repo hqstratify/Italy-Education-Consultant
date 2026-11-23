@@ -10,10 +10,10 @@ export default {
   seo: {
     title: "Italy Study Consultants in Delhi | Rajouri Garden Office",
     description:
-      "Study in Italy from Delhi with Italy study consultants in Rajouri Garden: university shortlists, Universitaly pre-enrolment, DSU scholarships and visa files.",
+      "Italy study consultants in Rajouri Garden, Delhi: university shortlists, Universitaly pre-enrolment, DSU scholarships and Type D visa files.",
   },
   breadcrumb: "Italy Education Consultants in Delhi",
-  h1: "Study in Italy from Delhi, with an Italy Specialist Team in Rajouri Garden",
+  h1: "Italy Education Consultants in Rajouri Garden, Delhi",
   subheading:
     "Face-to-face counselling in West Delhi for admissions, scholarships, Declaration of Value and the Italy student visa — from first shortlist to departure.",
   ctaLabel: "Book a visit to our Delhi office",
@@ -139,7 +139,7 @@ export default {
     { q: "Is your Delhi counselling free?", a: "The first profile assessment is free. We explain any paid services and their scope in writing before you commit." },
   ],
   relatedIds: ["P1", "P6", "P3"],
-  nearby: ["L6", "L7", "L5"],
+  nearby: ["B2", "B3", "B6"], // Noida, Ghaziabad, Meerut — now branch pages
   finalCta: {
     heading: "Meet an Italy specialist in Delhi",
     text: "Bring your marksheets to Rajouri Garden, or book an online session, and leave with a clear plan for your intake.",

@@ -1,7 +1,6 @@
 import { MapPin, Clock, Phone, Navigation, CalendarCheck } from 'lucide-react';
 import Section, { Eyebrow } from './ui/Section';
 import Reveal from './ui/Reveal';
-import AreasWeServe from './AreasWeServe';
 import {
   ADDRESS_LINES,
   HOURS,
@@ -105,7 +104,6 @@ export default function Contact() {
         </Reveal>
       </div>
 
-      <AreasWeServe />
     </Section>
   );
 }

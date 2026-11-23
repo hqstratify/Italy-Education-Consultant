@@ -9,27 +9,27 @@
  * partnerships, awards, affiliations or scholarship outcomes.
  * ---------------------------------------------------------------------------
  */
+import { GOOGLE_BUSINESS_URL, HOURS } from './contact.js';
 import { LOCATION_ROUTES } from './locations/index.js';
+import {
+  BRANCH_ROUTES,
+  BRANCHES,
+  branchPath,
+  LOCATIONS_HUB,
+} from './branches.js';
 
 /**
- * THE PUBLIC PHONE NUMBER — one number, everywhere (correction C9).
- *
- * Owner-confirmed 19 Nov 2026: this is the only public number. The
- * two older lines (82874 40841, 78387 37649) were removed from the site.
- *
- * The display format matches the Google Business Profile exactly, because
- * Google compares the number shown on the site with the listing. The tel:
- * link uses full international format so the dialer works from any country.
- *
- * Every phone link, Call button and schema field is built from these three
- * constants. Never hard-code a number anywhere else.
+ * Phone, hours and the Maps listing live in contact.js so that branches.js can
+ * read them without site.js and branches.js importing each other. Re-exported
+ * here so every existing `from '../data/site'` import keeps working.
  */
-export const PHONE_DISPLAY = '+91 8796371248';
-export const PHONE_DIGITS = '918796371248';
-export const PHONE_HREF = `tel:+${PHONE_DIGITS}`;
-
-/** Live Google Business Profile / Maps listing. */
-export const GOOGLE_BUSINESS_URL = 'https://maps.app.goo.gl/w7wQryRTsKEsRbgY6';
+export {
+  PHONE_DISPLAY,
+  PHONE_DIGITS,
+  PHONE_HREF,
+  GOOGLE_BUSINESS_URL,
+  HOURS,
+} from './contact.js';
 
 /** TO CONFIRM — direct Google Reviews link (only surface real reviews). */
 export const GOOGLE_REVIEWS_URL = 'https://maps.app.goo.gl/w7wQryRTsKEsRbgY6';
@@ -96,11 +96,7 @@ export const MAP_EMBED_URL =
     `Italy Education Consultants, ${ADDRESS_ONE_LINE}`
   )}&ll=${GEO.lat},${GEO.lng}&z=17&hl=en&output=embed`;
 
-/** TO CONFIRM — business hours (not supplied yet; shown as originally briefed). */
-export const HOURS = {
-  days: 'Monday–Saturday',
-  time: '10:00 AM – 7:00 PM',
-};
+
 
 /**
  * Anchors for the two conversion destinations on the page.
@@ -351,8 +347,13 @@ export const ROUTES = [
   { path: '/contact/', priority: '0.8' },
   // Published content pages are added automatically — see CONTENT_PAGES.
   ...LIVE_PAGES.map((p) => ({ path: p.path, priority: p.priority })),
-  // City landing pages L1–L10 — see src/data/locations/.
+  // Delhi's long location page — see src/data/locations/.
   ...LOCATION_ROUTES.map((l) => ({ path: l.path, priority: l.priority })),
+  // /locations/ hub + the short location pages — see src/data/branches.js.
+  ...BRANCH_ROUTES.filter((b) => b.path !== '/italy-education-consultants-delhi/').map((b) => ({
+    path: b.path,
+    priority: b.priority,
+  })),
   { path: '/privacy-policy/', priority: '0.3' },
   { path: '/terms-and-conditions/', priority: '0.3' },
   { path: '/disclaimer/', priority: '0.3' },
@@ -367,7 +368,7 @@ export const ROUTES = [
  * link to a guide, with the same "only if published" safety in both
  * directions.
  */
-export const LINKABLE_PAGES = [...CONTENT_PAGES, ...LOCATION_ROUTES];
+export const LINKABLE_PAGES = [...CONTENT_PAGES, ...LOCATION_ROUTES, ...BRANCH_ROUTES];
 
 /**
  * Links flagged `external` are real routes, so they are never prefixed with the
@@ -413,6 +414,29 @@ export const NAV_LINKS = [
     ...(livePage('P11') ? { href: '/student-stories/', external: true } : { href: '#stories' }),
   },
   { label: 'FAQ', href: '#faq' },
+  {
+    label: 'Locations',
+    mega: true,
+    footerHref: LOCATIONS_HUB,
+    groups: [
+      {
+        label: 'India',
+        items: BRANCHES.filter((b) => b.region === 'india').map((b) => ({
+          label: b.city,
+          href: branchPath(b),
+          office: b.type === 'office',
+        })),
+      },
+      {
+        label: 'International',
+        items: BRANCHES.filter((b) => b.region === 'international').map((b) => ({
+          label: b.city,
+          href: branchPath(b),
+          office: b.type === 'office',
+        })),
+      },
+    ],
+  },
   { label: 'Contact Us', href: CONTACT_PAGE, external: true },
 ];
 

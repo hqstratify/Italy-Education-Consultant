@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ShieldCheck, ArrowRight, CheckCircle2, Phone } from 'lucide-react';
+import { ShieldCheck, ArrowRight, CheckCircle2, Phone, AlertCircle } from 'lucide-react';
 import { Eyebrow } from './ui/Section';
 import { trackLead } from '../lib/analytics';
+import { sendEnquiry } from '../lib/enquiry';
 import {
   COURSE_OPTIONS,
   QUALIFICATION_OPTIONS,
@@ -12,6 +13,7 @@ import {
 } from '../data/site';
 
 const EMPTY = {
+  company: '', // honeypot
   name: '',
   phone: '',
   email: '',
@@ -71,13 +73,15 @@ export default function LeadForm({
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState('');
 
   const update = (key) => (e) => {
     setValues((v) => ({ ...v, [key]: e.target.value }));
     setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = validate(values);
     setErrors(nextErrors);
@@ -88,15 +92,20 @@ export default function LeadForm({
       return;
     }
 
-    /*
-     * TODO (BEFORE LAUNCH): connect this to the real lead destination —
-     * CRM endpoint or form backend, e.g.
-     *   await fetch('/api/leads', { method: 'POST', body: JSON.stringify(values) })
-     * Until that is wired up, the confirmation panel offers a direct call so an
-     * enquiry is never left without a way through.
-     */
-    trackLead(formId);
-    setSubmitted(true);
+    setSending(true);
+    setSendError('');
+    try {
+      await sendEnquiry({ ...values, formId, location: 'Homepage profile check' });
+      trackLead(formId);
+      setSubmitted(true);
+    } catch {
+      // Honest failure: never show a success panel for an undelivered enquiry.
+      setSendError(
+        'We couldn’t send your details just now. Please try again in a moment, or call us directly.'
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   const inputProps = (key) => ({
@@ -174,7 +183,7 @@ export default function LeadForm({
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate>
+              <form onSubmit={handleSubmit} noValidate className="relative">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field id="name" label="Full Name" error={errors.name}>
                     <input
@@ -246,8 +255,41 @@ export default function LeadForm({
                   </div>
                 </div>
 
-                <button type="submit" className="btn-accent group mt-8 w-full">
-                  Submit
+                {/* Honeypot — hidden from people, tempting to bots. */}
+                <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+                  <label htmlFor="company">Company</label>
+                  <input
+                    id="company"
+                    name="company"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={values.company || ''}
+                    onChange={update('company')}
+                  />
+                </div>
+
+                {sendError && (
+                  <div
+                    role="alert"
+                    className="mt-6 flex gap-3 rounded-xl border border-terracotta/30 bg-terracotta-50 p-5 text-[14.5px] leading-relaxed text-terracotta-700"
+                  >
+                    <AlertCircle size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
+                    <span>
+                      {sendError}{' '}
+                      <a href={PHONE_HREF} className="font-semibold underline underline-offset-2">
+                        {PHONE_DISPLAY}
+                      </a>
+                    </span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="btn-accent group mt-8 w-full disabled:cursor-not-allowed disabled:opacity-70"
+                >
+                  {sending ? 'Sending…' : 'Submit'}
                   <ArrowRight
                     size={17}
                     aria-hidden="true"

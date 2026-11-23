@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { trackLead } from '../lib/analytics';
+import { sendEnquiry } from '../lib/enquiry';
 import Footer from '../components/Footer';
 import Section, { Eyebrow } from '../components/ui/Section';
 import Reveal from '../components/ui/Reveal';
@@ -44,17 +45,13 @@ function validate(values) {
 }
 
 /**
- * TODO (BEFORE LAUNCH): point this at the real destination — a form backend,
- * CRM endpoint or transactional email service, e.g.
- *   const res = await fetch('/api/contact', { method: 'POST', body: … });
- *   if (!res.ok) throw new Error('Request failed');
- *
- * Until that exists there is nowhere for the message to go, so this rejects
- * rather than pretending the enquiry was delivered. The error state below then
- * shows the visitor how to reach us directly, so no enquiry is lost.
+ * Delivered by POST /api/enquiry (Resend). If the endpoint is unconfigured or
+ * unreachable this throws, and the error state below points the visitor at the
+ * phone number — the visitor is never told a message was delivered when it
+ * was not.
  */
-async function submitEnquiry() {
-  throw new Error('No form endpoint configured');
+async function submitEnquiry(values) {
+  return sendEnquiry({ ...values, formId: 'contact_page', location: 'Contact page' });
 }
 
 function Field({ id, label, error, required = true, children, className = '' }) {

@@ -1,7 +1,7 @@
 import { MapPin, Phone } from 'lucide-react';
 import Wordmark from './ui/Wordmark';
 import InstagramIcon from './ui/InstagramIcon';
-import AreasWeServe from './AreasWeServe';
+import { BRANCHES_SORTED, branchPath, LOCATIONS_HUB } from '../data/branches';
 import {
   FOOTER_LINKS,
   INSTAGRAM_URL,
@@ -27,7 +27,11 @@ function LinkColumn({ title, links, linkPrefix = '' }) {
         {links.map((link) => (
           <li key={link.label}>
             <a
-              href={link.external ? link.href : `${linkPrefix}${link.href}`}
+              href={
+                link.external || link.href.startsWith('/')
+                  ? link.href
+                  : `${linkPrefix}${link.href}`
+              }
               className="text-[14.5px] text-sage/85 transition-colors hover:text-ivory"
             >
               {link.label}
@@ -72,7 +76,37 @@ export default function Footer({ linkPrefix = '', stickyBarSpace = true }) {
 
           <LinkColumn title="Quick Links" links={FOOTER_LINKS.quick} linkPrefix={linkPrefix} />
           <LinkColumn title="Services" links={FOOTER_LINKS.services} linkPrefix={linkPrefix} />
-          <AreasWeServe variant="footer" />
+          {/* Locations — built from branches.js, offices first. */}
+          <div>
+            <h3 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-sage/50">
+              Locations
+            </h3>
+            <ul className="mt-5 space-y-2.5">
+              {BRANCHES_SORTED.slice(0, 9).map((b) => (
+                <li key={b.id}>
+                  <a
+                    href={branchPath(b)}
+                    className="text-[14.5px] text-sage/85 transition-colors hover:text-ivory"
+                  >
+                    {b.city}
+                    {b.type === 'office' && (
+                      <span className="ml-1.5 text-[10px] uppercase tracking-wider text-terracotta-400">
+                        Office
+                      </span>
+                    )}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={LOCATIONS_HUB}
+                  className="text-[14.5px] font-semibold text-terracotta-400 transition-colors hover:text-ivory"
+                >
+                  All locations →
+                </a>
+              </li>
+            </ul>
+          </div>
 
           <div className="space-y-10">
             <div>

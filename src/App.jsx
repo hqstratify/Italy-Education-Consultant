@@ -3,7 +3,9 @@ import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
 import About from './components/About';
 import Services from './components/Services';
-import Process from './components/Process';
+import StudyCities from './components/StudyCities';
+import JourneyPath from './components/JourneyPath';
+import LocationsSection from './components/LocationsSection';
 import Scholarships from './components/Scholarships';
 import WhyUs from './components/WhyUs';
 import Achievements from './components/Achievements';
@@ -62,7 +64,8 @@ export default function App() {
         <TrustBar />
         <About />
         <Services />
-        <Process />
+        <StudyCities />
+        <JourneyPath />
         <Scholarships />
         <WhyUs />
         <Achievements />
@@ -72,6 +75,7 @@ export default function App() {
         <LeadForm />
         <FinalCTA />
         <Contact />
+        <LocationsSection />
       </main>
 
       <Footer />

@@ -10,8 +10,13 @@ import { NAV_LINKS, PHONE_HREF, PHONE_DISPLAY, COUNSELLING_ANCHOR } from '../dat
  * section anchors resolve back to the home page from anywhere. Links flagged
  * `external` are real routes and are never prefixed.
  */
-const resolve = (link, linkPrefix) =>
-  link.external ? link.href : `${linkPrefix}${link.href}`;
+const resolve = (link, linkPrefix) => {
+  // Only '#anchor' hrefs get the page prefix. Anything already starting with
+  // '/' is a real route — prefixing it produced '//path', which a browser
+  // reads as a protocol-relative URL pointing at another HOST.
+  if (link.external || link.href?.startsWith('/')) return link.href;
+  return `${linkPrefix}${link.href}`;
+};
 
 /**
  * One desktop dropdown. Opens on hover for mouse users and on focus for
@@ -79,19 +84,58 @@ function Dropdown({ item, linkPrefix }) {
           open ? 'visible opacity-100' : 'invisible -translate-y-1 opacity-0'
         }`}
       >
-        <ul className="min-w-[250px] rounded-2xl border border-forest/10 bg-ivory/95 p-2 shadow-lift backdrop-blur-xl">
-          {item.children.map((child) => (
-            <li key={child.label}>
-              <a
-                href={resolve(child, linkPrefix)}
-                onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-2.5 text-[14px] text-charcoal/80 transition-colors hover:bg-forest hover:text-ivory"
-              >
-                {child.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {item.mega ? (
+          <div className="w-[min(92vw,620px)] rounded-2xl border border-forest/10 bg-ivory/95 p-5 shadow-lift backdrop-blur-xl">
+            <div className="grid gap-6 sm:grid-cols-2">
+              {item.groups.map((g) => (
+                <div key={g.label}>
+                  <p className="px-2 text-[10.5px] font-bold uppercase tracking-[0.2em] text-charcoal/40">
+                    {g.label}
+                  </p>
+                  <ul className="mt-2">
+                    {g.items.map((child) => (
+                      <li key={child.label}>
+                        <a
+                          href={child.href}
+                          onClick={() => setOpen(false)}
+                          className="flex items-center justify-between gap-3 rounded-xl px-2 py-1.5 text-[14px] text-charcoal/80 transition-colors hover:bg-forest hover:text-ivory"
+                        >
+                          {child.label}
+                          {child.office && (
+                            <span className="rounded-full bg-terracotta/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-terracotta">
+                              Office
+                            </span>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <a
+              href={item.footerHref}
+              onClick={() => setOpen(false)}
+              className="mt-4 block border-t border-forest/10 px-2 pt-3 text-[13.5px] font-semibold text-terracotta transition-colors hover:text-terracotta-700"
+            >
+              View all locations →
+            </a>
+          </div>
+        ) : (
+          <ul className="min-w-[250px] rounded-2xl border border-forest/10 bg-ivory/95 p-2 shadow-lift backdrop-blur-xl">
+            {item.children.map((child) => (
+              <li key={child.label}>
+                <a
+                  href={resolve(child, linkPrefix)}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-4 py-2.5 text-[14px] text-charcoal/80 transition-colors hover:bg-forest hover:text-ivory"
+                >
+                  {child.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </li>
   );
@@ -146,7 +190,7 @@ export default function Navbar({ linkPrefix = '' }) {
             spacing returns from xl up, where there is room for it. */}
         <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
           {NAV_LINKS.map((link) =>
-            link.children ? (
+            (link.children || link.mega) ? (
               <Dropdown key={link.label} item={link} linkPrefix={linkPrefix} />
             ) : (
               <li key={link.label}>
@@ -202,13 +246,24 @@ export default function Navbar({ linkPrefix = '' }) {
       >
         <ul className="container flex flex-col py-3">
           {NAV_LINKS.map((link) =>
-            link.children ? (
+            (link.children || link.mega) ? (
               <li key={link.label} className="border-b border-forest/5 py-4">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-charcoal/40">
                   {link.label}
                 </p>
                 <ul className="mt-2">
-                  {link.children.map((child) => (
+                  {(link.mega
+                    ? link.groups.flatMap((g) => [{ label: g.label, heading: true }, ...g.items])
+                    : link.children
+                  ).map((child) =>
+                    child.heading ? (
+                      <li
+                        key={child.label}
+                        className="mt-3 px-0 text-[10.5px] font-bold uppercase tracking-[0.2em] text-charcoal/35"
+                      >
+                        {child.label}
+                      </li>
+                    ) : (
                     <li key={child.label}>
                       <a
                         href={resolve(child, linkPrefix)}
@@ -218,7 +273,8 @@ export default function Navbar({ linkPrefix = '' }) {
                         {child.label}
                       </a>
                     </li>
-                  ))}
+                    )
+                  )}
                 </ul>
               </li>
             ) : (
