@@ -61,8 +61,8 @@ export default function Hero() {
           </h1>
 
           <p className="mt-7 max-w-[54ch] text-[17px] leading-relaxed text-charcoal/75 text-pretty">
-            Study in Italy from Delhi with specialists who know the process: admissions, DSU scholarships,
-            Declaration of Value and visa.
+            We help students in Delhi win places at Italian universities: admissions, DSU
+            scholarships, Declaration of Value and the student visa.
           </p>
 
           <p className="mt-5 max-w-[46ch] border-l-2 border-terracotta/50 pl-4 font-display text-[19px] italic leading-snug text-forest/85">
@@ -122,7 +122,7 @@ export default function Hero() {
           <div className="absolute -left-3 top-8 rounded-2xl border border-forest/10 bg-white/95 px-5 py-3.5 shadow-soft backdrop-blur sm:-left-8">
             <p className="font-display text-2xl leading-none text-forest">11K+</p>
             <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wider text-charcoal/55">
-              Student Success Stories
+              Student Successes
             </p>
           </div>
 

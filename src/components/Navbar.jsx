@@ -98,14 +98,9 @@ function Dropdown({ item, linkPrefix }) {
                         <a
                           href={child.href}
                           onClick={() => setOpen(false)}
-                          className="flex items-center justify-between gap-3 rounded-xl px-2 py-1.5 text-[14px] text-charcoal/80 transition-colors hover:bg-forest hover:text-ivory"
+                          className="block rounded-xl px-2 py-1.5 text-[14px] text-charcoal/80 transition-colors hover:bg-forest hover:text-ivory"
                         >
                           {child.label}
-                          {child.office && (
-                            <span className="rounded-full bg-terracotta/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-terracotta">
-                              Office
-                            </span>
-                          )}
                         </a>
                       </li>
                     ))}
@@ -181,14 +176,16 @@ export default function Navbar({ linkPrefix = '' }) {
         <a
           href={`${linkPrefix}#top`}
           className="rounded-lg py-1"
-          aria-label="Italy Education Consultants — back to top"
+          aria-label="Italy Education Consultants, back to top"
         >
           <Wordmark />
         </a>
 
-        {/* gap tightens at lg so every item fits on one line; the original
-            spacing returns from xl up, where there is room for it. */}
-        <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
+        {/* The desktop row only appears from xl. With nine items plus the
+            phone button and the CTA it overflowed at lg, pushing the button
+            off the edge and wrapping the wordmark; below xl the hamburger
+            carries everything instead. */}
+        <ul className="hidden items-center gap-4 xl:flex 2xl:gap-6">
           {NAV_LINKS.map((link) =>
             (link.children || link.mega) ? (
               <Dropdown key={link.label} item={link} linkPrefix={linkPrefix} />
@@ -209,7 +206,7 @@ export default function Navbar({ linkPrefix = '' }) {
           )}
         </ul>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <a
             href={PHONE_HREF}
             aria-label={`Call us on ${PHONE_DISPLAY}`}
@@ -219,7 +216,7 @@ export default function Navbar({ linkPrefix = '' }) {
           </a>
           <a
             href={`${linkPrefix}${COUNSELLING_ANCHOR}`}
-            className="btn-accent px-5 py-3 text-[13px]"
+            className="btn-accent whitespace-nowrap px-4 py-3 text-[13px]"
           >
             Book free profile check
           </a>
@@ -231,7 +228,7 @@ export default function Navbar({ linkPrefix = '' }) {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="grid h-11 w-11 place-items-center rounded-full border border-forest/20 text-forest lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full border border-forest/20 text-forest xl:hidden"
         >
           {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
@@ -242,7 +239,7 @@ export default function Navbar({ linkPrefix = '' }) {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-forest/10 bg-ivory lg:hidden"
+        className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-forest/10 bg-ivory xl:hidden"
       >
         <ul className="container flex flex-col py-3">
           {NAV_LINKS.map((link) =>

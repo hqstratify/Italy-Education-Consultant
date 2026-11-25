@@ -64,7 +64,7 @@ function Card({ city, active }) {
 
         <a
           href={city.href}
-          aria-label={`Study in ${city.city} — read the related guide`}
+          aria-label={`Study in ${city.city}: read the related guide`}
           className="mt-6 grid h-11 w-11 place-items-center rounded-full border border-ivory/30 text-ivory transition-colors duration-300 hover:border-ivory hover:bg-ivory hover:text-forest"
         >
           <ArrowUpRight size={18} aria-hidden="true" />

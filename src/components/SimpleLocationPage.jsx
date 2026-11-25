@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import EnquiryForm from './EnquiryForm';
 import {
   ChevronRight,
   Phone,
@@ -15,8 +15,6 @@ import {
 import Navbar from './Navbar';
 import Footer from './Footer';
 import Reveal from './ui/Reveal';
-import { trackLead } from '../lib/analytics';
-import { sendEnquiry } from '../lib/enquiry';
 import {
   SITE_ORIGIN,
   PHONE_DISPLAY,
@@ -35,215 +33,32 @@ import { branchBySlug, branchPath, LOCATIONS_HUB } from '../data/branches';
  *
  * Honesty rules baked in, not optional:
  *   - An address, phone, hours and map link render ONLY for type 'office'.
- *   - A 'service-area' renders "Online consultations · Visit our Delhi
- *     office" and never an address, even if `pendingAddress` holds one.
+ *   - A 'service-area' renders a contact card with no address, and says
+ *     nothing about where the business does or does not have an office.
  *   - Schema follows the same split: LocalBusiness for an office, Service
  *     with areaServed (and no address) for a service area.
  * ---------------------------------------------------------------------------
  */
 
-const DESTINATIONS = ['Italy', 'Other European country', 'Not sure yet'];
-
-function validate(v) {
-  const e = {};
-  if (!v.name.trim()) e.name = 'Please enter your full name.';
-  if (!/^[+\d][\d\s-]{7,17}$/.test(v.phone.trim())) e.phone = 'Please enter a valid phone number.';
-  if (v.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim()))
-    e.email = 'Please enter a valid email address.';
-  return e;
-}
-
-function Field({ id, label, error, optional = false, children }) {
+/**
+ * Item 11 — every enquiry on the site uses the one standard form. This page
+ * supplies only the context (which city the enquiry came from), never the
+ * field list.
+ */
+function LocationEnquiry({ branch }) {
   return (
-    <div>
-      <label htmlFor={id} className="field-label">
-        {label}
-        {optional ? (
-          <span className="ml-1.5 font-normal normal-case tracking-normal text-charcoal/35">
-            (optional)
-          </span>
-        ) : (
-          <>
-            <span aria-hidden="true" className="ml-1 text-terracotta">
-              *
-            </span>
-            <span className="sr-only"> (required)</span>
-          </>
-        )}
-      </label>
-      {children}
-      {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-[12.5px] text-terracotta-700">
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function EnquiryForm({ branch }) {
-  const EMPTY = {
-    company: '', // honeypot
-    name: '',
-    phone: '',
-    email: '',
-    destination: 'Italy',
-    message: '',
-  };
-  const [values, setValues] = useState(EMPTY);
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
-
-  const update = (k) => (e) => {
-    setValues((v) => ({ ...v, [k]: e.target.value }));
-    setErrors((p) => (p[k] ? { ...p, [k]: undefined } : p));
-  };
-
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    const next = validate(values);
-    setErrors(next);
-    if (Object.keys(next).length) {
-      document.getElementById(Object.keys(next)[0])?.focus();
-      return;
-    }
-    setStatus('sending');
-    try {
-      await sendEnquiry({
-        ...values,
-        formId: `loc_${branch.slug}`,
-        location: `${branch.city} location page`,
-      });
-      trackLead(`loc_${branch.slug}`);
-      setStatus('sent');
-    } catch {
-      setStatus('error');
-    }
-  };
-
-  const input = (k) => ({
-    id: k,
-    name: k,
-    value: values[k],
-    onChange: update(k),
-    className: `field-input ${errors[k] ? 'border-terracotta focus:border-terracotta' : ''}`,
-    'aria-invalid': errors[k] ? 'true' : undefined,
-    'aria-describedby': errors[k] ? `${k}-error` : undefined,
-  });
-
-  if (status === 'sent') {
-    return (
-      <div role="status" className="py-8 text-center">
-        <CheckCircle2 size={40} aria-hidden="true" className="mx-auto text-forest" />
-        <h3 className="mt-5 font-display text-[26px] text-forest">
-          Thank you, {values.name.split(' ')[0]}.
-        </h3>
-        <p className="mx-auto mt-3 max-w-[40ch] text-[15.5px] leading-relaxed text-charcoal/70">
-          Your enquiry has reached our Delhi team. A counsellor will be in touch during business
-          hours.
-        </p>
-        <a href={PHONE_HREF} className="btn-secondary mt-6">
-          <Phone size={16} aria-hidden="true" />
-          Call {PHONE_DISPLAY}
-        </a>
-      </div>
-    );
-  }
-
-  return (
-    <form onSubmit={onSubmit} noValidate className="relative">
+    <>
       <p className="mb-6 text-[13px] text-charcoal/50">
         Fields marked <span className="text-terracotta">*</span> are required.
       </p>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="name" label="Full Name" error={errors.name}>
-          <input type="text" autoComplete="name" placeholder="Your full name" required {...input('name')} />
-        </Field>
-
-        <Field id="phone" label="Phone Number" error={errors.phone}>
-          <input
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="+91 00000 00000"
-            required
-            {...input('phone')}
-          />
-        </Field>
-
-        <Field id="email" label="Email Address" error={errors.email} optional>
-          <input type="email" autoComplete="email" inputMode="email" placeholder="you@example.com" {...input('email')} />
-        </Field>
-
-        <Field id="destination" label="Preferred Study Destination" optional>
-          <select {...input('destination')}>
-            {DESTINATIONS.map((d) => (
-              <option key={d}>{d}</option>
-            ))}
-          </select>
-        </Field>
-
-        <div className="sm:col-span-2">
-          <Field id="message" label="Message" optional>
-            <textarea
-              rows={4}
-              placeholder="Your course, your marks, and what you'd like help with."
-              {...input('message')}
-              className={`${input('message').className} min-h-[110px] resize-y`}
-            />
-          </Field>
-        </div>
-      </div>
-
-      {/* Hidden location field, so every enquiry says which page it came from. */}
-      <input type="hidden" name="location" value={`${branch.city} location page`} readOnly />
-
-      {/* Honeypot — invisible to people, tempting to bots. */}
-      <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor={`company-${branch.slug}`}>Company</label>
-        <input
-          id={`company-${branch.slug}`}
-          name="company"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={values.company}
-          onChange={update('company')}
-        />
-      </div>
-
-      {status === 'error' && (
-        <div
-          role="alert"
-          className="mt-6 flex gap-3 rounded-xl border border-terracotta/30 bg-terracotta-50 p-5 text-[14.5px] leading-relaxed text-terracotta-700"
-        >
-          <AlertCircle size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
-          <span>
-            <strong className="font-semibold">We couldn’t send your enquiry just now.</strong> Please
-            try again in a moment, or call us on{' '}
-            <a href={PHONE_HREF} className="font-semibold underline underline-offset-2">
-              {PHONE_DISPLAY}
-            </a>
-            .
-          </span>
-        </div>
-      )}
-
-      <button
-        type="submit"
-        disabled={status === 'sending'}
-        className="btn-accent group mt-7 w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-10"
-      >
-        {status === 'sending' ? 'Sending…' : 'Send Enquiry'}
-        <Send size={16} aria-hidden="true" className="transition-transform duration-300 ease-premium group-hover:translate-x-0.5" />
-      </button>
-
-      <p className="mt-5 flex items-start gap-2 text-[12.5px] leading-relaxed text-charcoal/50">
-        <ShieldCheck size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
-        Your details are only used to respond to your enquiry.
-      </p>
-    </form>
+      <EnquiryForm
+        formId={`loc_${branch.slug}`}
+        location={`${branch.city} location page`}
+        idPrefix={`${branch.slug}-`}
+        submitLabel="Send Enquiry"
+        successBody="Your enquiry has reached our team. A counsellor will be in touch during business hours."
+      />
+    </>
   );
 }
 
@@ -270,7 +85,7 @@ export default function SimpleLocationPage({ slug }) {
     ? {
         '@context': 'https://schema.org',
         '@type': 'LocalBusiness',
-        name: `Italy Education Consultants — ${branch.city}`,
+        name: `Italy Education Consultants, ${branch.city}`,
         url: `${SITE_ORIGIN}${path}`,
         telephone: branch.office.phoneDisplay,
         address: {
@@ -291,10 +106,17 @@ export default function SimpleLocationPage({ slug }) {
           'Study in Italy consultancy: admissions, scholarships and student visa guidance',
         url: `${SITE_ORIGIN}${path}`,
         provider: { '@id': `${SITE_ORIGIN}/#organization` },
-        areaServed:
-          branch.region === 'international'
-            ? { '@type': 'Country', name: branch.city }
-            : { '@type': 'City', name: branch.city },
+        // `areaType` comes from the branch row, because region does not
+        // decide this: Dubai is an international CITY while Nepal and
+        // Bangladesh are COUNTRIES. India rows are all cities, so the
+        // field defaults.
+        areaServed: {
+          '@type': branch.areaType ?? 'City',
+          name: branch.city,
+          ...(branch.country
+            ? { containedInPlace: { '@type': 'Country', name: branch.country } }
+            : {}),
+        },
         availableChannel: [{ '@type': 'ServiceChannel', serviceType: 'Online consultation' }],
       };
 
@@ -406,21 +228,21 @@ export default function SimpleLocationPage({ slug }) {
                   <div className="mt-9 rounded-2xl border border-forest/10 bg-white p-7">
                     <h2 className="flex items-center gap-2.5 font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-charcoal/45">
                       <Globe size={14} aria-hidden="true" className="text-terracotta" />
-                      Online across {branch.city} · Delhi office
+                      Talk to us about {branch.city}
                     </h2>
                     <p className="mt-4 max-w-prose text-[15.5px] leading-relaxed text-charcoal/75">
-                      We do not have an office in {branch.city}. Counselling, document checks and
-                      application work are handled online, and you are welcome to visit our only
-                      office in Rajouri Garden, New Delhi at any stage.
+                      Tell us your marks, your budget and the field you want to study. We will
+                      come back with the Italian universities you are eligible for, what they
+                      cost, and which scholarships are worth your time.
                     </p>
                     <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                       <a href={PHONE_HREF} className="btn-secondary">
                         <Phone size={16} aria-hidden="true" />
                         Call {PHONE_DISPLAY}
                       </a>
-                      <a href="/contact/" className="btn-secondary">
-                        <MapPin size={16} aria-hidden="true" />
-                        Delhi office details
+                      <a href="#enquiry" className="btn-secondary">
+                        <Send size={16} aria-hidden="true" />
+                        Send an enquiry
                       </a>
                     </div>
                   </div>
@@ -444,7 +266,7 @@ export default function SimpleLocationPage({ slug }) {
                   your profile.
                 </p>
                 <div className="mt-7">
-                  <EnquiryForm branch={branch} />
+                  <LocationEnquiry branch={branch} />
                 </div>
               </Reveal>
             </div>
@@ -460,8 +282,8 @@ export default function SimpleLocationPage({ slug }) {
                   Get a Free Profile Evaluation
                 </h2>
                 <p className="mt-3 max-w-[52ch] text-[16px] leading-relaxed text-sage/85">
-                  Find out which Italian universities fit your marks, your budget and your course —
-                  before you apply anywhere.
+                  Find out which Italian universities fit your marks, your budget and your
+                  course, before you apply anywhere.
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row">

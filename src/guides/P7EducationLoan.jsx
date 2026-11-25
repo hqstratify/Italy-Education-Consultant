@@ -80,7 +80,8 @@ export default function P7EducationLoan() {
           <>
             <strong className="font-semibold text-forest">Visa funds:</strong> at least{' '}
             <strong className="font-semibold text-forest">€10,179.85 per year</strong> in lawful,
-            traceable funds for the 2026/27 and 2027/28 academic years [VERIFY].
+            traceable funds. The amount is reset for each academic year, so read the figure off the
+            current consulate checklist rather than assuming last year’s.
           </>,
         ]}
       />
@@ -90,7 +91,10 @@ export default function P7EducationLoan() {
       </P>
 
       <H2 id="loan-types">Types of education loans</H2>
-      <P>Lender terms vary [VERIFY lender terms].</P>
+      <P>
+        Terms differ sharply between lenders, and the table below describes the usual shape of
+        each type rather than any one bank’s offer.
+      </P>
       <Table
         head={['Loan type', 'Offered by', 'Collateral', 'Typical features']}
         rows={[
@@ -110,7 +114,7 @@ export default function P7EducationLoan() {
             'Government-scheme loans',
             'Public sector banks',
             'Depends on amount',
-            'Interest subsidy schemes may apply for eligible income groups [VERIFY]',
+            'Interest subsidy schemes may apply for eligible income groups; the bank can tell you whether you qualify',
           ],
         ]}
       />
@@ -150,8 +154,8 @@ export default function P7EducationLoan() {
         A <strong>loan sanction letter</strong>, and in many cases the disbursed amount in the
         student’s or sponsor’s account, can support the proof-of-funds requirement. Consulates
         look for funds that are <strong>lawful and traceable</strong>, so plan disbursement timing
-        with your <GuideLink id="P3">visa appointment</GuideLink> [VERIFY the format your
-        consulate accepts].
+        with your <GuideLink id="P3">visa appointment</GuideLink>. Confirm the format your
+        consulate accepts before you book.
       </Note>
 
       <H2 id="repayment">Repayment and tax benefit</H2>
@@ -166,8 +170,9 @@ export default function P7EducationLoan() {
             <strong className="font-semibold text-forest">Tax benefit:</strong> interest paid on
             an education loan for higher studies can be deducted under{' '}
             <strong className="font-semibold text-forest">Section 80E</strong> of the Income Tax
-            Act, for up to 8 years, by the individual who took the loan [VERIFY with your tax
-            adviser].
+            Act. The deduction covers the interest only, not the principal, and runs for up to eight
+            consecutive years from the year repayment begins. It applies under the old tax
+            regime and only to loans from banks or approved institutions.
           </>,
         ]}
       />
@@ -176,7 +181,7 @@ export default function P7EducationLoan() {
       <P>
         Families often compare only the headline interest rate, then find the cheaper-looking
         loan costs more overall. When you have two sanction letters in front of you, read these
-        lines against each other [VERIFY each with the lender]:
+        lines against each other, confirming each one with the lender:
       </P>
       <Points
         items={[

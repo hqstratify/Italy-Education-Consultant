@@ -77,7 +77,7 @@ export default function P9MastersInItaly() {
           </>,
           <>
             <strong className="font-semibold text-forest">After graduation:</strong> you can
-            usually convert your permit to look for work [VERIFY current rules]
+            can convert your study permit into a job-search permit, which runs for up to a year
           </>,
         ]}
       />
@@ -129,7 +129,7 @@ export default function P9MastersInItaly() {
           </>,
           <>
             <strong className="font-semibold text-forest">GRE / GMAT:</strong> asked by some
-            management and engineering programmes, or used for scholarships [VERIFY per course]
+            management and engineering programmes, or used for scholarships. The course page says whether yours needs one
           </>,
           <>
             <strong className="font-semibold text-forest">Other documents:</strong> SOP, CV, 1–2
@@ -152,7 +152,7 @@ export default function P9MastersInItaly() {
         This is the part of an Italian master’s application that Indian students most often
         underestimate. Italian universities do not simply check that you hold a degree in a
         related field. Most publish a minimum number of credits you must already have in named
-        subject areas — for example a set number in mathematics and informatics for a computer
+        subject areas, for example a set number in mathematics and informatics for a computer
         engineering master’s, or in economics and statistics for a finance master’s.
       </P>
       <P>
@@ -183,7 +183,7 @@ export default function P9MastersInItaly() {
           <>
             <strong className="font-semibold text-forest">A shortfall is not always fatal.</strong>{' '}
             Some universities admit with a “debt” of credits to clear in the first year, or offer
-            a different but related course [VERIFY per university].
+            a different but related course. It is worth asking the admissions office directly rather than ruling yourself out.
           </>,
         ]}
       />
@@ -198,7 +198,7 @@ export default function P9MastersInItaly() {
         Public-university tuition is income-based. Read the{' '}
         <GuideLink id="P2">cost guide</GuideLink>. Most Indian master’s students apply for the{' '}
         <GuideLink id="P6">DSU scholarship</GuideLink>, and some universities offer their own
-        merit scholarships or fee waivers for international students [VERIFY per university].
+        merit scholarships or fee waivers for international students, which are listed on their own admission pages.
       </P>
 
       <H2 id="timeline">Timeline for September 2027</H2>
@@ -211,7 +211,7 @@ export default function P9MastersInItaly() {
           ],
           [
             'November 2026 – April 2027',
-            'Application rounds open and close; many have 2–4 rounds, and early rounds give the best chance and scholarship priority [VERIFY]',
+            'Application rounds open and close; many have 2–4 rounds, and early rounds give the best chance and scholarship priority. Each university publishes its own round dates',
           ],
           ['February – May 2027', 'Results and offer letters'],
           ['April – July 2027', 'DoV/CIMEA; Universitaly pre-enrolment; DSU documents'],

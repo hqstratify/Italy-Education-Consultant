@@ -9,7 +9,9 @@ import LocationsSection from './components/LocationsSection';
 import Scholarships from './components/Scholarships';
 import WhyUs from './components/WhyUs';
 import Achievements from './components/Achievements';
+import VisaApprovals from './components/VisaApprovals';
 import Testimonials from './components/Testimonials';
+import OfferLetters from './components/OfferLetters';
 import VisualBreak from './components/VisualBreak';
 import FAQ from './components/FAQ';
 import LeadForm from './components/LeadForm';
@@ -69,7 +71,9 @@ export default function App() {
         <Scholarships />
         <WhyUs />
         <Achievements />
+        <VisaApprovals />
         <Testimonials />
+        <OfferLetters />
         <VisualBreak />
         <FAQ />
         <LeadForm />

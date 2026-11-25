@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { ArrowRight, MapPin, Globe, Phone } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Reveal from './ui/Reveal';
-import { PHONE_DISPLAY, PHONE_HREF } from '../data/site';
 import { BRANCHES_SORTED, branchPath, LOCATIONS_HUB } from '../data/branches';
 
 /**
@@ -11,8 +10,14 @@ import { BRANCHES_SORTED, branchPath, LOCATIONS_HUB } from '../data/branches';
  * brings its card to the front of a lightly rotated stack on the right.
  * Mobile: the same cards as a scroll-snap swipe row — no hover dependency.
  *
- * A filled dot and the word "Office" mean a real staffed address. An outline
- * dot and "Online" mean a service area, and that card never shows an address.
+ * Every location is presented identically: the same card, the same marker
+ * and the same copy, with no Office/Online distinction. The office address
+ * lives on /contact/ and in the footer, which is the one place it belongs.
+ *
+ * NOTE: this is a presentation change only. The structured data is unchanged
+ * and still emits LocalBusiness (with the address) for the real office and
+ * Service (no address) for everywhere else, which is what keeps the markup
+ * honest regardless of how the cards look.
  */
 
 const REGIONS = [
@@ -20,52 +25,26 @@ const REGIONS = [
   { key: 'international', label: 'International' },
 ];
 
-function Dot({ office }) {
+function Dot() {
   return (
     <span
       aria-hidden="true"
-      className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${
-        office ? 'bg-terracotta' : 'border border-forest/40'
-      }`}
+      className="mt-[7px] h-2 w-2 shrink-0 rounded-full border border-forest/40"
     />
   );
 }
 
 function Card({ branch, className = '', style }) {
-  const office = branch.type === 'office';
   return (
     <article
       className={`rounded-2xl border border-forest/10 bg-white p-7 shadow-soft ${className}`}
       style={style}
     >
-      <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-terracotta">
-        {office ? <MapPin size={13} aria-hidden="true" /> : <Globe size={13} aria-hidden="true" />}
-        {office ? 'Office' : 'Online'}
-      </p>
-      <h3 className="mt-3 font-display text-[26px] leading-none text-forest">{branch.city}</h3>
+      <h3 className="font-display text-[26px] leading-none text-forest">{branch.city}</h3>
 
-      {office ? (
-        <>
-          <address className="mt-4 not-italic text-[15px] leading-relaxed text-charcoal/75">
-            {branch.office.address.map((l) => (
-              <span key={l} className="block">
-                {l}
-              </span>
-            ))}
-          </address>
-          <a
-            href={branch.office.phoneHref}
-            className="mt-3 inline-flex items-center gap-2 text-[15px] tabular-nums text-charcoal/80 transition-colors hover:text-forest"
-          >
-            <Phone size={14} aria-hidden="true" className="text-terracotta" />
-            {branch.office.phoneDisplay}
-          </a>
-        </>
-      ) : (
-        <p className="mt-4 text-[15px] leading-relaxed text-charcoal/75">
-          Online consultations · Visit our Delhi office
-        </p>
-      )}
+      <p className="mt-4 text-[15px] leading-relaxed text-charcoal/75">
+        Guidance for students planning an Italian degree
+      </p>
 
       <a
         href={branchPath(branch)}
@@ -105,11 +84,11 @@ export default function LocationsSection() {
             Where we work
           </p>
           <h2 className="max-w-[22ch] text-display-md text-balance text-forest">
-            Our offices and the cities we serve
+            The places we serve
           </h2>
           <p className="mt-5 max-w-prose text-[16px] leading-relaxed text-charcoal/70">
-            Our only Italy Education Consultants office is in Rajouri Garden, New Delhi. Students
-            everywhere else are guided online, and are always welcome to visit.
+            We work with students across India and abroad who are planning a degree in Italy.
+            Find your location and start with a free profile check.
           </p>
         </Reveal>
 
@@ -136,7 +115,7 @@ export default function LocationsSection() {
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:gap-14">
           {/* ---- List (two columns on desktop) ---- */}
           <Reveal>
-            <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
+            <ul className="grid gap-x-8 gap-y-0.5 sm:grid-cols-2">
               {list.map((b) => {
                 const isActive = active?.id === b.id;
                 return (
@@ -149,15 +128,8 @@ export default function LocationsSection() {
                         isActive ? 'bg-white' : 'hover:bg-white/60'
                       }`}
                     >
-                      <Dot office={b.type === 'office'} />
-                      <span>
-                        <span className="block text-[15.5px] font-semibold text-forest">
-                          {b.city}
-                        </span>
-                        <span className="block text-[13px] text-charcoal/55">
-                          {b.type === 'office' ? 'Office' : 'Online'}
-                        </span>
-                      </span>
+                      <Dot />
+                      <span className="text-[15.5px] font-semibold text-forest">{b.city}</span>
                     </a>
                   </li>
                 );

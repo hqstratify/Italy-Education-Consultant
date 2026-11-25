@@ -49,9 +49,10 @@ export default function Services() {
             Our services for studying in Italy
           </h2>
           <p className="mt-6 max-w-prose text-[16.5px] leading-relaxed text-charcoal/70 text-pretty">
-            Studying in Italy is a sequence, not a single decision. As Italy study consultants in
-            Delhi, we run each stage in order — admission, Declaration of Value, pre-enrolment,
-            scholarship and visa — so you always know which stage you are in and what is due next.
+            Studying in Italy is a sequence, not a single decision. As Italy Education
+            Consultants, we run each stage in order: admission, Declaration of Value,
+            pre-enrolment, scholarship and visa. You always know which stage you are in and what
+            is due next.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -142,7 +143,7 @@ export default function Services() {
           <h2 className="max-w-[20ch] text-display-md text-balance text-forest">Free guides</h2>
           <p className="mt-5 max-w-prose text-[16px] leading-relaxed text-charcoal/70">
             Plain-English guides to the parts of the Italian process that catch Indian students
-            out — costs, scholarships, documents and the visa.
+            out: costs, scholarships, documents and the visa.
           </p>
         </Reveal>
 
@@ -178,7 +179,7 @@ export default function Services() {
           <Reveal className="mt-7">
             <p className="text-[14px] leading-relaxed text-charcoal/55">
               These guides are being published between December 2026 and February 2027. In the
-              meantime, ask us anything on the enquiry form below — we answer the same questions
+              meantime, ask us anything on the enquiry form below. We answer the same questions
               every day.
             </p>
           </Reveal>

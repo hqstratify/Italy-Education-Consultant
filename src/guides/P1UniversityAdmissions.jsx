@@ -8,11 +8,11 @@ const faqs = [
   },
   {
     q: 'Is there an entrance exam for Italian universities?',
-    a: 'Some courses use one: CISIA TOLC tests for engineering or economics, IMAT for medicine in English, or the university’s own test. Many master’s courses select on your transcript and documents only.',
+    a: 'Some courses use one: the CISIA CEnT-S for English-taught bachelor’s degrees in areas such as engineering, economics and the sciences, IMAT for medicine in English, or the university’s own test. Many master’s courses select on your transcript and documents only.',
   },
   {
     q: 'How much does it cost to apply?',
-    a: 'Application fees are set by each university and range from free to around €100 per application [VERIFY]. Our profile check is free.',
+    a: 'Application fees are set by each university and range from free to around €100 per application. Our profile check is free.',
   },
   {
     q: 'When should I start for the September 2027 intake?',
@@ -65,7 +65,7 @@ export default function P1UniversityAdmissions() {
           <>
             <strong className="font-semibold text-forest">Affordable public universities:</strong>{' '}
             tuition at public universities is usually set by family income (ISEE), so fees can be
-            far lower than in English-speaking countries [VERIFY per university].
+            far lower than in English-speaking countries. Each university publishes its own fee bands.
           </>,
           <>
             <strong className="font-semibold text-forest">English-taught degrees:</strong> hundreds
@@ -84,8 +84,8 @@ export default function P1UniversityAdmissions() {
           </>,
           <>
             <strong className="font-semibold text-forest">Life after study:</strong> graduates can
-            usually apply to convert their residence permit to look for work or start a job in
-            Italy [VERIFY current rules].
+            can convert their study permit into a job-search permit, valid for up to a year, and
+            convert it again once they have a job.
           </>,
         ]}
       />
@@ -111,7 +111,7 @@ export default function P1UniversityAdmissions() {
           </>,
           <>
             <strong className="font-semibold text-forest">Entrance tests:</strong> if your course
-            needs a TOLC (CISIA), IMAT or the university’s own test, we explain it and help you
+            needs the CEnT-S (CISIA), IMAT or the university’s own test, we explain it and help you
             book it.
           </>,
           <>
@@ -151,7 +151,7 @@ export default function P1UniversityAdmissions() {
         Italian universities check your total years of schooling. Most Indian students apply with a
         Class 12 certificate from CBSE, ISC or a state board, and the subjects you studied must
         match the course. Some universities also ask for a foundation year or entrance test,
-        depending on the course [VERIFY per university]. English-taught courses usually ask for
+        depending on the course, so read the admission notice for each one. English-taught courses usually ask for
         IELTS, TOEFL or an equivalent, but some accept a{' '}
         <GuideLink id="P5">Medium of Instruction (MOI) letter</GuideLink> or an online interview.
       </P>
@@ -180,7 +180,7 @@ export default function P1UniversityAdmissions() {
           ],
           [
             'November – April',
-            'Most university application windows for September intake open and close (some close as early as January) [VERIFY per university]',
+            'Most university application windows for September intake open and close (some close as early as January); each university sets its own dates',
           ],
           [
             'February – June',
@@ -197,7 +197,7 @@ export default function P1UniversityAdmissions() {
         items={[
           <>
             <strong className="font-semibold text-forest">Italy only:</strong> we don’t sell 20
-            countries. Italy is all we do, so we know Declaration of Value, TOLC, Universitaly, DSU
+            countries. Italy is all we do, so we know Declaration of Value, CEnT-S, Universitaly, DSU
             and permesso inside out.
           </>,
           <>
@@ -213,8 +213,8 @@ export default function P1UniversityAdmissions() {
             fiscale, housing and residence permit guidance.
           </>,
           <>
-            <strong className="font-semibold text-forest">Rated ★[ADD current rating]</strong> on
-            Google by our students.
+            <strong className="font-semibold text-forest">5-Star Rating</strong> on Google from our
+            students.
           </>,
         ]}
       />

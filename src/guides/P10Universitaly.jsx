@@ -68,7 +68,8 @@ export default function P10Universitaly() {
       <P>
         Non-EU students living outside Italy who need a visa to enrol in the first year of a
         bachelor’s, master’s, single-cycle or AFAM course. That includes almost every Indian
-        student. Some private universities use their own procedure [VERIFY].
+        student. Some private universities run their own parallel procedure instead, which their
+        admission notice will set out.
       </P>
 
       <H2 id="before-you-start">Before you start: what to keep ready</H2>
@@ -139,10 +140,11 @@ export default function P10Universitaly() {
       <P>
         There is no single national date. Universities publish their own Universitaly deadlines,
         and for 2026/27 these ranged roughly from <strong>mid-May to 30 September</strong>, with
-        limited-enrolment courses often earlier [VERIFY 2027/28 dates per university]. The study
+        limited-enrolment courses often earlier. Dates are published per university and change
+        each year, so confirm yours rather than working from last year’s. The study
         visa itself must be issued by the date set in the ministerial circular:{' '}
         <strong>30 November 2026</strong> for 2026/27 and <strong>31 October 2027</strong> for
-        2027/28 [VERIFY].
+        2027/28.
       </P>
       <Note title="Our advice">
         Submit Universitaly as soon as the portal opens and your offer arrives. Visa slots in
@@ -176,7 +178,7 @@ export default function P10Universitaly() {
           </>,
           <>
             <strong className="font-semibold text-forest">Log in to the portal directly</strong>{' '}
-            rather than waiting for email — the application status updates there first.
+            rather than waiting for email. The application status updates there first.
           </>,
           <>
             <strong className="font-semibold text-forest">

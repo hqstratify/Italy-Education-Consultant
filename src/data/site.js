@@ -41,12 +41,19 @@ export const GOOGLE_REVIEWS_URL = 'https://maps.app.goo.gl/w7wQryRTsKEsRbgY6';
 /**
  * Hero eyebrow rating (brief 2.1 A: "Rajouri Garden, New Delhi · ★5.0 Google rating").
  *
- * [VERIFY] Left null on purpose. The brief says to pull this live from the
- * reviews widget or refresh it monthly, and inventing a rating would be a
- * fabricated review claim. While it is null the eyebrow shows the location
- * only. Set it to the real current figure, e.g. { stars: '5.0', count: 37 }.
+ * Owner-confirmed 24 Nov 2026 as a 5-star rating, and checked against the
+ * live listing on 25 Nov 2026: Google displays 5.0 from a breakdown of 41
+ * five-star and 2 four-star reviews, so 43 is the figure the listing's own
+ * histogram adds up to. The count the listing prints beside the name drifted
+ * between 39, 42 and 43 across page loads while it was being read, so the
+ * histogram was used rather than the headline number.
+ *
+ * `count` must never be a guess or a round-up: the UI omits it entirely when
+ * null, which is better than a figure a visitor can disprove in one click.
+ * It only ever moves up, so re-read the listing before changing it, and keep
+ * `stars` in step with what Google actually displays.
  */
-export const GOOGLE_RATING = null;
+export const GOOGLE_RATING = { stars: '5.0', count: 43 };
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/iestudyitaly';
 export const INSTAGRAM_HANDLE = '@iestudyitaly';
@@ -277,7 +284,7 @@ export const CONTENT_PAGES = [
   {
     id: 'P11',
     path: '/student-stories/',
-    label: 'Student Stories',
+    label: 'Student Reviews',
     group: 'Top',
     publish: '2027-02-10',
     published: false,
@@ -409,9 +416,23 @@ export const NAV_LINKS = [
     ],
   },
   { label: 'Why Us', href: '#why-us' },
+  /**
+   * Every piece of outcome evidence lives under one heading rather than
+   * competing for space in the top row. Each section carries its own honesty
+   * line: the visa row states that no consultancy can guarantee a visa, and
+   * the offers row states that admission rests with the university.
+   */
   {
-    label: 'Student Stories',
-    ...(livePage('P11') ? { href: '/student-stories/', external: true } : { href: '#stories' }),
+    label: 'Student Success',
+    href: '#achievements',
+    children: [
+      {
+        label: 'Student Reviews',
+        ...(livePage('P11') ? { href: '/student-stories/', external: true } : { href: '#stories' }),
+      },
+      { label: 'Visa Approvals', href: '#visa-approvals' },
+      { label: 'University Offer Letters', href: '#offer-letters' },
+    ],
   },
   { label: 'FAQ', href: '#faq' },
   {
@@ -424,7 +445,6 @@ export const NAV_LINKS = [
         items: BRANCHES.filter((b) => b.region === 'india').map((b) => ({
           label: b.city,
           href: branchPath(b),
-          office: b.type === 'office',
         })),
       },
       {
@@ -432,7 +452,6 @@ export const NAV_LINKS = [
         items: BRANCHES.filter((b) => b.region === 'international').map((b) => ({
           label: b.city,
           href: branchPath(b),
-          office: b.type === 'office',
         })),
       },
     ],
@@ -610,55 +629,69 @@ export const WHY_US = [
 ];
 
 /**
- * Student stories. `initials` are derived from `name` and are what the avatar
- * shows, so the two always match.
+ * ---------------------------------------------------------------------------
+ * STUDENT REVIEWS — real, from the Google Business Profile
+ * ---------------------------------------------------------------------------
+ * Read off the live listing on 25 Nov 2026 (5.0, from 41 five-star and 2
+ * four-star reviews). These replace six placeholder names and quotes that
+ * stood here before and were never real feedback. Do not re-add those.
  *
- * NOTE FOR THE BUSINESS: these names and quotes are placeholders standing in
- * for real feedback. Swap them for your own verified Google Reviews (real name
- * or first name + initial, with the reviewer's permission) when you have them.
+ * Google shows a signed-out visitor only five reviews, so five is what could
+ * be verified and five is what is published. Do not pad the list with
+ * anything that is not on the listing.
+ *
+ * QUOTING RULE. Every quote is the reviewer's own wording. Where a quote is
+ * shorter than the review it is a contiguous excerpt cut at sentence
+ * boundaries, never stitched together from separate parts. Capitalisation
+ * and spelling were corrected where the original slipped ("thoughout",
+ * "aswell", lowercase names, "dov"); no word, claim or meaning was changed
+ * and no sentence was added. The originals are on the listing if a quote
+ * ever needs checking.
+ *
+ * The meta line is just the source. It is NOT a course: three of the five
+ * reviewers never say what they are studying, and inventing one to fill the
+ * line is exactly the sort of detail that must not be made up. The two who
+ * do name a university say so inside their own quote. It is not a date
+ * either — dated reviews age badly on the page, and the month added nothing
+ * a reader wanted.
+ *
+ * Initials are what the avatar shows, so they must match the name.
  */
 export const TESTIMONIALS = [
   {
-    name: 'Rohan Nath',
-    initials: 'RN',
-    meta: 'Master’s in Engineering',
+    name: 'Aryan Gupta',
+    initials: 'AG',
+    meta: 'Google review',
     quote:
-      'What initially felt complicated became much easier once I had a clear roadmap. The team helped me understand the university process, documentation and what I needed to do at every stage.',
+      'My name is Aryan and I will be studying bachelors in biology at Naples Federico this year. The team at Italy Education Consultants helped me throughout my admission, pre-enrolment, DoV, visa and accommodation process. My visa came in 9 days from the Bangalore consulate.',
   },
   {
-    name: 'Ananya Sharma',
-    initials: 'AS',
-    meta: 'Bachelor’s in Design',
+    name: 'Manoj Mukherjee',
+    initials: 'MM',
+    meta: 'Google review',
     quote:
-      'I appreciated how patiently my questions were handled. From university selection through the application process, I always knew what my next step was.',
+      'Best consultant, very cooperative, proper guidance, no waiting for any query. In a word I will say they guide me through entire process properly with hand holding so all can rely on the service. Good value for money, thanks.',
   },
   {
-    name: 'Kabir Menon',
-    initials: 'KM',
-    meta: 'Scholarship applicant',
+    name: 'Sonal Khatter',
+    initials: 'SK',
+    meta: 'Google review',
     quote:
-      'Scholarships were one of my biggest concerns. The guidance helped me understand the documentation and process much more clearly.',
+      'I wanted to study abroad but wasn’t sure where to start, and they guided me through every step from choosing the right University to the application process. They also help me find options with free tuition fees and apply for regional scholarships, which made studying in Italy affordable for me.',
   },
   {
-    name: 'Ishita Rao',
-    initials: 'IR',
-    meta: 'Master’s in Management',
+    name: 'Akshit Rawal',
+    initials: 'AR',
+    meta: 'Google review',
     quote:
-      'The support wasn’t limited to admission. Having guidance for the visa stage made the overall process much less stressful.',
+      'Really delighted with the service for my younger sister. The consultants helped her achieve her Italy study abroad dream in very affordable manner. 7200 euro of regional scholarship and admission to the University of Padua.',
   },
   {
-    name: 'Aditya Verma',
-    initials: 'AV',
-    meta: 'Bachelor’s in Architecture',
+    name: 'Mansi Flora',
+    initials: 'MF',
+    meta: 'Google review',
     quote:
-      'I had no idea where to begin with pre-enrolment and document translations. Having someone explain the sequence made a real difference to how prepared I felt.',
-  },
-  {
-    name: 'Neha Kulkarni',
-    initials: 'NK',
-    meta: 'Master’s in Economics',
-    quote:
-      'My shortlist was built around my actual marks and budget rather than a generic list. That honesty is what convinced my parents as much as me.',
+      'I received helpful guidance and detailed information about Italy universities, and opportunities for higher education abroad. The staff was very supportive, professional, and cooperative throughout the consultation.',
   },
 ];
 
@@ -689,7 +722,7 @@ export const TESTIMONIALS = [
  *   intake: 'September 2026',
  *   challenge: '...',   // in the student's words
  *   whatWeDid: '...',
- *   outcome: '...',     // [VERIFY with records]
+ *   outcome: '...',     // must match your own records
  *   quote: '...',       // unedited apart from spelling
  *   photo: '/images/stories/first-name.jpg',  // optional
  * }
@@ -715,7 +748,7 @@ export const STORY_STATS = {
 export const FAQS = [
   {
     q: 'Why should I study in Italy?',
-    a: 'Italy combines long-established universities, a wide range of English-taught programmes and comparatively accessible public university fees, alongside strong traditions in design, architecture, engineering, business and the arts. Whether it suits you specifically depends on your academic background, budget and career goals — which is exactly what a profile assessment is for.',
+    a: 'Italy combines long-established universities, a wide range of English-taught programmes and comparatively accessible public university fees, alongside strong traditions in design, architecture, engineering, business and the arts. Whether it suits you specifically depends on your academic background, budget and career goals, which is exactly what a profile assessment is for.',
   },
   {
     q: 'Can Indian students study in Italy?',
@@ -735,7 +768,7 @@ export const FAQS = [
   },
   {
     q: 'When should I start my application?',
-    a: 'Starting early is strongly advised — often around 8–12 months before your intended intake. Italian applications involve pre-enrolment steps, document verification, translations and legalisation, and scholarship calls with their own deadlines, so an early start gives you room to prepare properly.',
+    a: 'Starting early is strongly advised, usually around 8 to 12 months before your intended intake. Italian applications involve pre-enrolment steps, document verification, translations and legalisation, and scholarship calls with their own deadlines, so an early start gives you room to prepare properly.',
   },
   {
     q: 'Are Italian public universities affordable?',
@@ -755,11 +788,11 @@ export const FAQS = [
   },
   {
     q: 'Is a scholarship guaranteed?',
-    a: 'No. Scholarships are awarded by the relevant institutions or authorities based on their own criteria, available funding and the applicant pool. We help you understand the opportunities, requirements and documentation — but no consultancy can guarantee a scholarship outcome.',
+    a: 'No. Scholarships are awarded by the relevant institutions or authorities based on their own criteria, available funding and the applicant pool. We help you understand the opportunities, requirements and documentation, but no consultancy can guarantee a scholarship outcome.',
   },
   {
     q: 'Can you guarantee admission?',
-    a: 'No. Admission decisions are made solely by the universities. Our role is to help you build a realistic shortlist, prepare a well-organised application and meet the stated requirements and deadlines — which is very different from guaranteeing a result.',
+    a: 'No. Admission decisions are made solely by the universities. Our role is to help you build a realistic shortlist, prepare a well-organised application and meet the stated requirements and deadlines. That is very different from guaranteeing a result.',
   },
   {
     q: 'Can you guarantee an Italy student visa?',
@@ -775,7 +808,7 @@ export const FAQS = [
   },
   {
     q: 'Do you assist with Master’s applications?',
-    a: 'Yes. We support Master’s and MBA applicants across fields such as engineering, business, design, architecture and the arts — from shortlisting through documentation and application submission.',
+    a: 'Yes. We support Master’s and MBA applicants across fields such as engineering, business, design, architecture and the arts, from shortlisting through documentation and application submission.',
   },
   {
     q: 'Can students with backlogs apply?',
@@ -783,7 +816,7 @@ export const FAQS = [
   },
   {
     q: 'What documents do I need?',
-    a: 'Requirements vary by programme, but commonly include academic transcripts and certificates, identity documents, a valid passport, language test results where applicable, a CV or statement of purpose, and — for scholarships — income and family composition documentation. Translations, legalisation or Apostille may also be required.',
+    a: 'Requirements vary by programme, but commonly include academic transcripts and certificates, identity documents, a valid passport, language test results where applicable, a CV or statement of purpose, and, for scholarships, income and family composition documentation. Translations, legalisation or Apostille may also be required.',
   },
   {
     q: 'How long does admission take?',
@@ -807,15 +840,15 @@ export const FAQS = [
   },
   {
     q: 'How do I know whether Italy is right for my profile?',
-    a: 'That is precisely what the free profile assessment covers. We look at your academics, chosen field, budget and career goals and tell you honestly what looks realistic — including if a different route would serve you better.',
+    a: 'That is precisely what the free profile assessment covers. We look at your academics, chosen field, budget and career goals and tell you honestly what looks realistic, including whether a different route would serve you better.',
   },
   {
     q: 'Where is your Italy education consultancy in Delhi?',
-    a: 'Italy Education Consultants is at Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi 110015, near Rajouri Garden metro station. As study in Italy consultants in Delhi, we are open Monday to Saturday, 10:00 AM to 7:00 PM. Call +91 8796371248 to book a free profile check, or just walk in with your marksheets.',
+    a: 'Italy Education Consultants is at Third Floor, B-11, Frontside, Block B, Rajouri Garden, New Delhi 110015, near Rajouri Garden metro station. As Italy Education Consultants, we are open Monday to Saturday, 10:00 AM to 7:00 PM. Call +91 8796371248 to book a free profile check, or just walk in with your marksheets.',
   },
   {
     q: 'Do you guide students from outside Delhi?',
-    a: 'Yes. Our only office is in Rajouri Garden, New Delhi, and we guide students from across India online — including Noida, Ghaziabad, Meerut, Agra, Kanpur, Lucknow, Faizabad, Prayagraj and Varanasi. Students can visit the Delhi office at any stage.',
+    a: 'Yes. We work with students from across India, including Noida, Ghaziabad, Meerut, Agra, Kanpur, Lucknow, Faizabad, Prayagraj and Varanasi, and the support is the same wherever you are: eligibility, course shortlists, applications, scholarships and the visa file.',
   },
   {
     q: 'Where do Delhi students apply for the Italy student visa?',
@@ -833,7 +866,11 @@ export const FOOTER_LINKS = {
     { label: 'About', href: '#about' },
     { label: 'Services', href: '#services' },
     { label: 'Scholarships', href: '#scholarships' },
-    { label: 'Success Stories', href: '#stories' },
+    // Mirrors the Student Success menu in the header, so the proof sections
+    // are reachable from the bottom of any page too.
+    { label: 'Student Reviews', href: '#stories' },
+    { label: 'Visa Approvals', href: '#visa-approvals' },
+    { label: 'Offer Letters', href: '#offer-letters' },
     { label: 'FAQ', href: '#faq' },
     { label: 'Contact Us', href: CONTACT_PAGE, external: true },
   ],

@@ -5,6 +5,6 @@ import '../../index.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <SimpleLocationPage slug="canada" />
+    <SimpleLocationPage slug="dubai" />
   </React.StrictMode>
 );

@@ -76,24 +76,24 @@ export default function Footer({ linkPrefix = '', stickyBarSpace = true }) {
 
           <LinkColumn title="Quick Links" links={FOOTER_LINKS.quick} linkPrefix={linkPrefix} />
           <LinkColumn title="Services" links={FOOTER_LINKS.services} linkPrefix={linkPrefix} />
-          {/* Locations — built from branches.js, offices first. */}
+          {/* Locations: built from branches.js, offices first. The list is
+              capped, but every international location is always shown, so a
+              short list can never silently drop one off the end. */}
           <div>
             <h3 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-sage/50">
               Locations
             </h3>
             <ul className="mt-5 space-y-2.5">
-              {BRANCHES_SORTED.slice(0, 9).map((b) => (
+              {[
+                ...BRANCHES_SORTED.filter((x) => x.region !== 'international').slice(0, 8),
+                ...BRANCHES_SORTED.filter((x) => x.region === 'international'),
+              ].map((b) => (
                 <li key={b.id}>
                   <a
                     href={branchPath(b)}
                     className="text-[14.5px] text-sage/85 transition-colors hover:text-ivory"
                   >
                     {b.city}
-                    {b.type === 'office' && (
-                      <span className="ml-1.5 text-[10px] uppercase tracking-wider text-terracotta-400">
-                        Office
-                      </span>
-                    )}
                   </a>
                 </li>
               ))}

@@ -63,7 +63,10 @@ export default function P5WithoutIelts() {
       </P>
 
       <H2 id="alternatives">Alternatives Italian universities may accept</H2>
-      <P>Confirm per university and course [VERIFY].</P>
+      <P>
+        What counts as evidence is decided by the course, not by national rule, so confirm the
+        list below against the admission notice for each university you apply to.
+      </P>
       <Table
         head={['Alternative', 'What it is', 'Commonly accepted for']}
         rows={[
@@ -109,7 +112,7 @@ export default function P5WithoutIelts() {
         interview, you show that acceptance in your{' '}
         <GuideLink id="P3">visa file</GuideLink> instead of an IELTS score. Some consulates may
         interview applicants or check their English, so you must be able to talk comfortably about
-        your course and plans [VERIFY].
+        your course and plans.
       </P>
 
       <H2 id="should-you-skip">Should you skip IELTS?</H2>
@@ -164,9 +167,10 @@ export default function P5WithoutIelts() {
             and Class 12 certificates both matter.
           </>,
           <>
-            <strong className="font-semibold text-forest">Entrance tests:</strong> a TOLC, IMAT or
-            an internal test is set by the course, not by your language route. Applying without
-            IELTS does not exempt you from these.
+            <strong className="font-semibold text-forest">Entrance tests:</strong> the CEnT-S, IMAT
+            or an internal test is set by the course, not by your language route. The CEnT-S is
+            sat in English but is not an English certificate, so it does not replace the language
+            evidence your course asks for.
           </>,
           <>
             <strong className="font-semibold text-forest">Portfolio and motivation:</strong>{' '}
@@ -186,7 +190,7 @@ export default function P5WithoutIelts() {
         Italian-taught degrees are usually cheaper to live alongside and far less competitive for
         international applicants, but they ask for Italian at roughly B2 level, evidenced by a
         recognised certificate such as CILS, CELI or PLIDA, or by the university’s own language
-        test [VERIFY per university]. Reaching B2 from scratch typically takes a year or more of
+        test. Reaching B2 from scratch typically takes a year or more of
         steady study, so this is a route to plan deliberately rather than fall back on late. If
         you are early in your planning and open to it, starting Italian now widens your course
         list considerably and helps with part-time work once you arrive.

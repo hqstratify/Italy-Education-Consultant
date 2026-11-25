@@ -1,6 +1,6 @@
 /**
  * ---------------------------------------------------------------------------
- * GOOGLE ANALYTICS 4 — loader
+ * GOOGLE ANALYTICS 4: loader
  * ---------------------------------------------------------------------------
  * OWNER: replace the placeholder below with your real GA4 Measurement ID
  * (Admin → Data streams → Web → "Measurement ID", format G-XXXXXXXXXX).
@@ -10,7 +10,7 @@
  * placeholder, so the live site stays clean until you are ready.
  *
  * This file is in public/, so it is served at /analytics.js and is NOT
- * processed or renamed by the build — the owner can edit it on the server
+ * processed or renamed by the build, so the owner can edit it on the server
  * after deploying if that is easier.
  *
  * Full instructions: OWNER_ACTIONS.md (action 4).

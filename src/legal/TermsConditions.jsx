@@ -86,8 +86,8 @@ export default function TermsConditions() {
 
       <Clause heading="7. Scholarships and Costs">
         <p>
-          Scholarships in Italy — including regional (DSU) scholarships, university scholarships and
-          government-supported opportunities — are awarded by the institutions or authorities that
+          Scholarships in Italy, including regional (DSU) scholarships, university scholarships and
+          government-supported opportunities, are awarded by the institutions or authorities that
           offer them, based on their own criteria, their available funding and the applicant pool
           for that year.
         </p>

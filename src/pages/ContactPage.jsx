@@ -1,18 +1,13 @@
-import { useState } from 'react';
+import EnquiryForm from '../components/EnquiryForm';
 import {
   Phone,
   MapPin,
   Clock,
   Navigation,
   Send,
-  CheckCircle2,
-  AlertCircle,
   ArrowRight,
-  ShieldCheck,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
-import { trackLead } from '../lib/analytics';
-import { sendEnquiry } from '../lib/enquiry';
 import Footer from '../components/Footer';
 import Section, { Eyebrow } from '../components/ui/Section';
 import Reveal from '../components/ui/Reveal';
@@ -29,217 +24,25 @@ import {
   INSTAGRAM_HANDLE,
 } from '../data/site';
 
-const EMPTY = { name: '', email: '', phone: '', subject: '', message: '' };
-
-function validate(values) {
-  const errors = {};
-  if (!values.name.trim()) errors.name = 'Please enter your full name.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim()))
-    errors.email = 'Please enter a valid email address.';
-  if (!/^[+\d][\d\s-]{7,17}$/.test(values.phone.trim()))
-    errors.phone = 'Please enter a valid phone number.';
-  if (!values.subject.trim()) errors.subject = 'Please enter a subject.';
-  if (values.message.trim().length < 10)
-    errors.message = 'Please tell us a little more (at least 10 characters).';
-  return errors;
-}
-
 /**
- * Delivered by POST /api/enquiry (Resend). If the endpoint is unconfigured or
- * unreachable this throws, and the error state below points the visitor at the
- * phone number — the visitor is never told a message was delivered when it
- * was not.
+ * Item 11 — the contact page uses the same standard enquiry form as the rest
+ * of the site. The old Subject/Message pair is gone: the seven standard
+ * fields are what reaches the business now, from every page.
  */
-async function submitEnquiry(values) {
-  return sendEnquiry({ ...values, formId: 'contact_page', location: 'Contact page' });
-}
-
-function Field({ id, label, error, required = true, children, className = '' }) {
-  return (
-    <div className={className}>
-      <label htmlFor={id} className="field-label">
-        {label}
-        {required && (
-          <>
-            <span aria-hidden="true" className="ml-1 text-terracotta">
-              *
-            </span>
-            <span className="sr-only"> (required)</span>
-          </>
-        )}
-      </label>
-      {children}
-      {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-[12.5px] text-terracotta-700">
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
-
 function ContactForm() {
-  const [values, setValues] = useState(EMPTY);
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
-
-  const update = (key) => (e) => {
-    setValues((v) => ({ ...v, [key]: e.target.value }));
-    setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const nextErrors = validate(values);
-    setErrors(nextErrors);
-
-    if (Object.keys(nextErrors).length) {
-      document.getElementById(Object.keys(nextErrors)[0])?.focus();
-      return;
-    }
-
-    setStatus('sending');
-    try {
-      await submitEnquiry(values);
-      trackLead('contact_page');
-      setStatus('sent');
-    } catch {
-      setStatus('error');
-    }
-  };
-
-  const inputProps = (key) => ({
-    id: key,
-    name: key,
-    value: values[key],
-    onChange: update(key),
-    className: `field-input ${errors[key] ? 'border-terracotta focus:border-terracotta' : ''}`,
-    'aria-invalid': errors[key] ? 'true' : undefined,
-    'aria-describedby': errors[key] ? `${key}-error` : undefined,
-  });
-
-  if (status === 'sent') {
-    return (
-      <div role="status" className="py-10 text-center">
-        <CheckCircle2 size={44} aria-hidden="true" className="mx-auto text-forest" />
-        <h3 className="mt-6 text-display-md text-forest">Thank you for getting in touch.</h3>
-        <p className="mx-auto mt-4 max-w-[46ch] text-[15.5px] leading-relaxed text-charcoal/70">
-          Your message has been received. A counsellor will get back to you during business hours.
-        </p>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href={PHONE_HREF} className="btn-primary">
-            <Phone size={17} aria-hidden="true" />
-            Call {PHONE_DISPLAY}
-          </a>
-          <button
-            type="button"
-            onClick={() => {
-              setValues(EMPTY);
-              setStatus('idle');
-            }}
-            className="btn-secondary"
-          >
-            Send Another Message
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <form onSubmit={handleSubmit} noValidate>
+    <>
       <p className="mb-6 text-[13px] text-charcoal/50">
         Fields marked <span className="text-terracotta">*</span> are required.
       </p>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="name" label="Full Name" error={errors.name}>
-          <input
-            type="text"
-            autoComplete="name"
-            placeholder="Your full name"
-            required
-            {...inputProps('name')}
-          />
-        </Field>
-
-        <Field id="email" label="Email Address" error={errors.email}>
-          <input
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            placeholder="you@example.com"
-            required
-            {...inputProps('email')}
-          />
-        </Field>
-
-        <Field id="phone" label="Phone Number" error={errors.phone}>
-          <input
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="+91 00000 00000"
-            required
-            {...inputProps('phone')}
-          />
-        </Field>
-
-        <Field id="subject" label="Subject" error={errors.subject}>
-          <input
-            type="text"
-            placeholder="What is your enquiry about?"
-            required
-            {...inputProps('subject')}
-          />
-        </Field>
-
-        <Field id="message" label="Message" error={errors.message} className="sm:col-span-2">
-          <textarea
-            rows={6}
-            placeholder="Tell us about your academic background, preferred programme and what you'd like help with."
-            required
-            {...inputProps('message')}
-            className={`${inputProps('message').className} resize-y min-h-[150px]`}
-          />
-        </Field>
-      </div>
-
-      {status === 'error' && (
-        <div
-          role="alert"
-          className="mt-6 flex gap-3 rounded-xl border border-terracotta/30 bg-terracotta-50 p-5 text-[14.5px] leading-relaxed text-terracotta-700"
-        >
-          <AlertCircle size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
-          <span>
-            <strong className="font-semibold">We couldn’t send your message just now.</strong> Please
-            try again in a moment, or call us directly on{' '}
-            <a href={PHONE_HREF} className="font-semibold underline underline-offset-2">
-              {PHONE_DISPLAY}
-            </a>{' '}
-            — we’ll be glad to help.
-          </span>
-        </div>
-      )}
-
-      <button
-        type="submit"
-        disabled={status === 'sending'}
-        className="btn-primary group mt-8 w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-10"
-      >
-        {status === 'sending' ? 'Sending…' : 'Send Message'}
-        <Send
-          size={16}
-          aria-hidden="true"
-          className="transition-transform duration-300 ease-premium group-hover:translate-x-0.5"
-        />
-      </button>
-
-      <p className="mt-5 flex items-start gap-2 text-[12.5px] leading-relaxed text-charcoal/50">
-        <ShieldCheck size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
-        Your details are only used to respond to your enquiry.
-      </p>
-    </form>
+      <EnquiryForm
+        formId="contact_page"
+        location="Contact page"
+        idPrefix="contact-"
+        submitLabel="Send Enquiry"
+        successBody="Your enquiry has reached our team. A counsellor will be in touch during business hours."
+      />
+    </>
   );
 }
 
@@ -306,8 +109,8 @@ export default function ContactPage() {
 
             <p className="mt-6 max-w-[58ch] text-[17px] leading-relaxed text-charcoal/75 text-pretty">
               Whether you are just beginning to consider Italy or already comparing universities,
-              we are glad to help. Send us a message or call our office directly — a counsellor
-              will walk you through your options.
+              we are glad to help. Send us a message or call us directly, and a counsellor will
+              walk you through your options.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -382,7 +185,7 @@ export default function ContactPage() {
                   {INSTAGRAM_HANDLE}
                 </a>
                 <span className="mt-1 block text-[13.5px] text-charcoal/55">
-                  Student stories and updates from Italy.
+                  Student reviews and updates from Italy.
                 </span>
               </InfoCard>
             </Reveal>

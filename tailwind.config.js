@@ -68,6 +68,18 @@ export default {
       },
       animation: {
         'fade-up': 'fade-up .7s cubic-bezier(0.22,1,0.36,1) both',
+        // The track holds the list twice, so -50% lands on an identical
+        // frame and the loop has no seam. Linear, or it would visibly stall
+        // at the join.
+        marquee: 'marquee 70s linear infinite',
+        // The offer-letter cards are portrait and narrower, so the same
+        // duration would crawl. Tuned to roughly the same pixels per second
+        // as the visa row, so the two sections feel like one system.
+        'marquee-offers': 'marquee 46s linear infinite',
+        // Reviews are wide text cards and there are only five of them, so the
+        // set is repeated before the track is duplicated (see Testimonials).
+        // Tuned to the same pixels per second as the other two rows.
+        'marquee-reviews': 'marquee 62s linear infinite',
       },
     },
   },

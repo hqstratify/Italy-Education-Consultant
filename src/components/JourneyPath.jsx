@@ -22,22 +22,48 @@ import { JOURNEY_STEPS } from '../data/journey';
  * ---------------------------------------------------------------------------
  */
 
-/* SVG geometry — a gentle wave across a 1000×320 viewBox. */
-const VB_W = 1000;
-const VB_H = 320;
-const LOW = 215;
-const HIGH = 105;
+/* ---------------------------------------------------------------------------
+ * SVG geometry
+ * ---------------------------------------------------------------------------
+ * The viewBox is deliberately wider and taller than the wave it contains. The
+ * path runs from x 150 to x 1050 inside a 1200-unit box, which leaves 150
+ * units of gutter at each end — enough for half a label block (130) plus
+ * breathing room. That is what stops the first and last checkpoint captions
+ * being clipped by the edge of the box.
+ *
+ * Vertically the same logic: the wave occupies y 180–280, so there is room for
+ * a full label block above the high points and below the low points without
+ * either crossing the curve or running past the bottom edge.
+ * ------------------------------------------------------------------------- */
+const VB_W = 1200;
+const VB_H = 480;
+const LOW = 280;
+const HIGH = 180;
 const PATH_D =
-  'M 40 215 C 140 215, 160 105, 260 105 S 400 215, 500 215 S 640 105, 740 105 S 880 215, 960 215';
+  'M 150 280 C 240 280, 285 180, 375 180 S 510 280, 600 280 S 735 180, 825 180 S 960 280, 1050 280';
 
 /** x positions of the five checkpoints, and whether each sits low or high. */
 const POINTS = [
-  { x: 40, y: LOW, low: true },
-  { x: 260, y: HIGH, low: false },
-  { x: 500, y: LOW, low: true },
-  { x: 740, y: HIGH, low: false },
-  { x: 960, y: LOW, low: true },
+  { x: 150, y: LOW, low: true },
+  { x: 375, y: HIGH, low: false },
+  { x: 600, y: LOW, low: true },
+  { x: 825, y: HIGH, low: false },
+  { x: 1050, y: LOW, low: true },
 ];
+
+/**
+ * Label block size. One foreignObject per checkpoint holds the whole caption
+ * (eyebrow + title + body) so the browser does the text layout and the three
+ * lines can never drift apart or collide with each other.
+ *
+ * LABEL_GAP is measured from the marker centre, so the real clearance from the
+ * r=16 plane bubble is LABEL_GAP - 16 = 14 units. High labels are bottom-
+ * aligned and low labels top-aligned, which means they grow away from the
+ * curve as text wraps rather than into it.
+ */
+const LABEL_W = 260;
+const LABEL_H = 148;
+const LABEL_GAP = 30;
 
 function Checkpoint({ step, index, active }) {
   const p = POINTS[index];
@@ -57,31 +83,28 @@ function Checkpoint({ step, index, active }) {
       />
       {active && <circle cx={p.x} cy={p.y} r="4.5" className="fill-ivory" />}
 
-      {/* label */}
-      <text
-        x={p.x}
-        y={labelAbove ? p.y - 58 : p.y + 42}
-        textAnchor="middle"
-        className="fill-terracotta text-[11px] font-bold uppercase"
-        style={{ letterSpacing: '0.18em' }}
-      >
-        {`Step 0${index + 1}`}
-      </text>
-      <text
-        x={p.x}
-        y={labelAbove ? p.y - 38 : p.y + 62}
-        textAnchor="middle"
-        className="fill-forest font-display text-[17px]"
-      >
-        {step.title}
-      </text>
+      {/* label — a single block, bottom-aligned above the curve and
+          top-aligned below it, so nothing can overlap the path or the plane */}
       <foreignObject
-        x={p.x - 105}
-        y={labelAbove ? p.y - 32 : p.y + 70}
-        width="210"
-        height="56"
+        x={p.x - LABEL_W / 2}
+        y={labelAbove ? p.y - LABEL_GAP - LABEL_H : p.y + LABEL_GAP}
+        width={LABEL_W}
+        height={LABEL_H}
       >
-        <p className="text-center text-[12.5px] leading-snug text-charcoal/65">{step.body}</p>
+        <div
+          className={`flex h-full flex-col px-2 text-center ${
+            labelAbove ? 'justify-end' : 'justify-start'
+          }`}
+        >
+          <p
+            className="text-[11px] font-bold uppercase text-terracotta"
+            style={{ letterSpacing: '0.18em' }}
+          >
+            {`Step 0${index + 1}`}
+          </p>
+          <h3 className="mt-1 font-display text-[17px] leading-tight text-forest">{step.title}</h3>
+          <p className="mt-1.5 text-[12.5px] leading-snug text-charcoal/65">{step.body}</p>
+        </div>
       </foreignObject>
     </g>
   );
@@ -223,7 +246,9 @@ export default function JourneyPath() {
   return (
     <section id="process" className="bg-ivory">
       <div ref={wrapRef} style={{ height: '320vh' }}>
-        <div className="sticky top-0 flex h-screen flex-col justify-center">
+        {/* pt clears the fixed 76px header: the panel is centred in the
+            viewport, and without it the eyebrow sits under the navbar. */}
+        <div className="sticky top-0 flex h-screen flex-col justify-center pt-[76px]">
           <div className="container">{heading}</div>
 
           <div className="container mt-6">
@@ -269,11 +294,15 @@ export default function JourneyPath() {
                 aria-hidden="true"
               >
                 <circle r="16" className="fill-forest" />
+                {/* A dart whose apex sits at +x. The group is rotated to the
+                    path tangent, so the apex always points the way the marker
+                    is travelling — left to right. The old path had its apex at
+                    -x, which made the marker appear to fly backwards. */}
                 <path
-                  d="M -7 0 L 6 -4.5 L 6 4.5 Z M -7 0 L -1 0"
+                  d="M 7.5 0 L -6 -5 L -2.5 0 L -6 5 Z"
                   fill="#F8F5EE"
                   stroke="#F8F5EE"
-                  strokeWidth="1.6"
+                  strokeWidth="1.4"
                   strokeLinejoin="round"
                 />
               </g>

@@ -14,3 +14,15 @@ dist-ssr
 # SEO pack archive + extraction staging (source material, not part of the build)
 italy-local-seo-pack.zip
 .seo-pack/
+
+# Unredacted source scans of students' visas. These show names, faces and a
+# passport number. The published copies in public/images/visas/ are redacted
+# by scripts/prepare-visa-images.mjs; only those belong in the repo, because
+# anything committed here stays in git history even after it is deleted.
+VISA IMAGE/
+
+# Original student offer letters. Like the visa scans these are real
+# documents carrying names, a birthplace, an email address and dates of
+# birth. Only the redacted copies in public/images/offers/ are published;
+# committing the originals would put them in git history permanently.
+Student Offer Letters/

@@ -21,7 +21,7 @@ Last updated: 19 November 2026 (end of Phase 5 — all phases complete)
 | A10 | `src/data/site.js` → `PARTNER_UNIVERSITIES` | `[]` | **[ADD]** Brief 2.1 B wants partner university logos or names — only universities you hold a real agreement or working relationship with. The strip is hidden while the array is empty. |
 | A11 | `src/data/site.js` → `HOW_TO_REACH` | `null` | **[ADD]** Brief 2.4 wants a "How to reach us" line on the contact page: nearest Metro station and a landmark. The block is hidden while null. |
 | A12 | `index.html` schema → `sameAs` | Instagram + Google Maps only | **[ADD]** Brief 2.5 also lists YouTube, Facebook and the `maps.google.com/?cid=` link. Add each profile URL once confirmed. |
-| A13 | Homepage student stories (brief 2.1 E) | placeholder testimonials | **[VERIFY]** Brief 2.1 E wants 3 real students with photo, name, university and city, linking to `/student-stories/` — "Only real students who agreed in writing". Still the placeholder names from B6. |
+| A13 | Homepage student reviews (brief 2.1 E) | **RESOLVED 25 Nov 2026** | Replaced with 5 real reviews read off the Google Business Profile. Brief 2.1 E also wants a photo per student and a link to `/student-stories/`; neither exists yet, so the section shows the Google reviews only. |
 
 ## A-RESOLVED. Answered by the owner on 19 November 2026
 
@@ -42,7 +42,7 @@ Last updated: 19 November 2026 (end of Phase 5 — all phases complete)
 | B3 | `index.html` schema → `image` | not set | **[ADD]** Real photo of the Rajouri Garden office, as `/images/office-rajouri-garden.jpg`. |
 | B4 | `src/pages/ContactPage.jsx` → `submitEnquiry()` | throws | **[ADD]** No form endpoint. A valid submission currently shows the error state, which points the visitor at the phone number — deliberate, so no one is told their message was delivered when it was not. |
 | B5 | `src/components/LeadForm.jsx` → `handleSubmit` | client-side only | **[ADD]** Same: the home-page profile-assessment form has no destination. |
-| B6 | `src/data/site.js` → `TESTIMONIALS` | 6 placeholder names and quotes | **[VERIFY]** Not real reviews. Replace with verified Google reviews, with the students' written consent. |
+| B6 | `src/data/site.js` → `TESTIMONIALS` | **RESOLVED 25 Nov 2026** | The 6 placeholder names and quotes are gone. Now 5 verbatim Google reviews (5.0 from 43). Google shows a signed-out visitor only 5, so that is the ceiling without the owner exporting them from the GBP dashboard. |
 | B7 | `src/data/site.js` → `GOOGLE_REVIEWS_URL` | the Maps short link | **[VERIFY]** Should point to the reviews tab of the listing. |
 | B8 | `public/images/` (7 photos) | Wikimedia CC BY-SA | **[ADD]** Stock architecture photos, not the business's own. Correction rules require at least one real photo per page. Attribution is currently required and published at `/image-credits.html`; replacing them with the business's own photography removes that obligation. |
 | B9 | `src/data/site.js` → `EMAIL_*` | removed on request | No public email address is published. Confirm this is still intended. |

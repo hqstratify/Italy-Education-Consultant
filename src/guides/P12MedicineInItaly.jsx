@@ -82,13 +82,13 @@ export default function P12MedicineInItaly() {
         an open first “filter semester” (<em>semestre filtro</em>). That reform{' '}
         <strong>does not apply to English-taught courses</strong>: for 2026/27 the IMAT remained
         the admission route for Medicine, Dentistry and Veterinary Medicine in English. Check each
-        year’s ministerial decree for test dates, seats and rules [VERIFY for 2027/28].
+        year’s ministerial decree for test dates, seats and rules before you plan around them.
       </Note>
 
       <H3>How the IMAT works</H3>
       <Points
         items={[
-          'A single national multiple-choice test, usually held in September, with test centres in Italy and abroad [VERIFY for 2027: dates and whether a centre in India is offered]',
+          'A single national multiple-choice test, usually held in September, with test centres in Italy and abroad. Centres are confirmed in the yearly decree, so check that one is running near you before you plan travel',
           'Topics: biology, chemistry, physics and mathematics, plus reasoning and general knowledge',
           'You rank your preferred universities, and seats are allocated by score',
           <>
@@ -103,7 +103,7 @@ export default function P12MedicineInItaly() {
       <H3>Private universities</H3>
       <P>
         Some private Italian universities run their own English-taught medicine admissions and
-        tests, at higher fees [VERIFY].
+        tests, and their fees are considerably higher than at public universities. Each publishes its own admission notice.
       </P>
 
       <H2 id="eligibility">Eligibility for Indian students</H2>
@@ -115,7 +115,7 @@ export default function P12MedicineInItaly() {
             <strong className="font-semibold text-forest">NEET:</strong> if you plan to practise
             in India, you must qualify NEET-UG before studying medicine abroad and meet the
             National Medical Commission’s (NMC) foreign medical graduate rules on course length,
-            internship and licensing. Check the current NMC regulations before choosing [VERIFY].
+            internship and licensing. Read the current NMC regulations in full before you commit to a course.
           </>,
           <>
             <GuideLink id="P10">Universitaly pre-enrolment</GuideLink> and a{' '}
@@ -138,7 +138,10 @@ export default function P12MedicineInItaly() {
       </P>
 
       <H2 id="timeline">Timeline for the 2027 intake</H2>
-      <P>Confirm against the 2027 IMAT decree [VERIFY].</P>
+      <P>
+        Dates move each year. Confirm every row against the IMAT decree for your intake before
+        you build a plan on it.
+      </P>
       <Table
         head={['When', 'Step']}
         rows={[
@@ -182,7 +185,7 @@ export default function P12MedicineInItaly() {
           </>,
           <>
             <strong className="font-semibold text-forest">Keep NEET running in parallel</strong>{' '}
-            if practising in India is part of your plan — the two timetables overlap and you
+            if practising in India is part of your plan. The two timetables overlap and you
             cannot sit NEET retrospectively.
           </>,
         ]}
@@ -204,7 +207,7 @@ export default function P12MedicineInItaly() {
           <>
             <strong className="font-semibold text-forest">Backup:</strong> many IMAT candidates
             also apply to related English-taught degrees (biotechnology, pharmacy, biomedical
-            sciences) [VERIFY availability]. Several of these accept students{' '}
+            sciences), where places are usually easier to secure. Several of these accept students{' '}
             <GuideLink id="P5">without IELTS</GuideLink> where an MOI letter is allowed, and most
             follow the <GuideLink id="P8">bachelor’s route after Class 12</GuideLink>.
           </>,

@@ -29,7 +29,7 @@ const urls = ROUTES.map(
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <!--
-  GENERATED FILE — do not edit by hand.
+  GENERATED FILE. Do not edit by hand.
   Source: src/data/site.js (ROUTES)   Generator: scripts/generate-sitemap.mjs
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -77,7 +77,7 @@ export default function P3VisaChecklist() {
 
       <H2 id="deadlines">Key deadlines</H2>
       <Table
-        head={['Academic year', 'Last date the visa can be issued [VERIFY]']}
+        head={['Academic year', 'Last date the visa can be issued']}
         rows={[
           ['2026/27', '30 November 2026'],
           ['2027/28', '31 October 2027'],
@@ -86,7 +86,10 @@ export default function P3VisaChecklist() {
       />
 
       <H2 id="checklist">The checklist</H2>
-      <P>Confirm against the current VFS India checklist [VERIFY].</P>
+      <P>
+        This is the usual set of documents. Your consulate publishes the binding list, so check
+        the current VFS India checklist for your jurisdiction before you assemble the file.
+      </P>
 
       <H3>Identity and application</H3>
       <Checklist
@@ -123,9 +126,9 @@ export default function P3VisaChecklist() {
             Proof of funds of at least{' '}
             <strong className="font-semibold text-forest">€10,179.85 per year</strong> (about €783
             a month over the academic year), from lawful and traceable sources. Cash is not
-            accepted [VERIFY].
+            accepted.
           </>,
-          'Bank statements for the last 6 months, stamped and signed by the bank [VERIFY the period for your consulate]',
+          'Bank statements, stamped and signed by the bank; six months is the usual period, but consulates differ, so check which they ask for',
           'If a parent is the sponsor: affidavit of support, relationship proof (birth certificate) and the sponsor’s income documents (ITRs, salary slips or business proof)',
           <>
             Scholarship letter (<GuideLink id="P6">DSU</GuideLink> or other), if any: it can count
@@ -142,7 +145,7 @@ export default function P3VisaChecklist() {
         items={[
           'Proof of accommodation in Italy: university residence letter, rent contract or hostel booking, as accepted by your consulate',
           'Flight reservation (a booking, not a paid ticket, unless asked)',
-          'Health insurance valid in Italy for the visa period, usually with cover of at least €30,000 [VERIFY]',
+          'Health insurance valid in Italy for the visa period, with cover of at least €30,000 for illness, accident and hospital treatment',
         ]}
       />
 
@@ -188,13 +191,13 @@ export default function P3VisaChecklist() {
       <P>
         Indian applicants submit through VFS Global on behalf of the Italian Embassy or Consulate
         that covers their jurisdiction, which is decided by where you live rather than where you
-        studied [VERIFY your jurisdiction]. Slots for Delhi open on the VFS portal and are taken
+        studied. Slots for Delhi open on the VFS portal and are taken
         quickly once results are released, so treat the appointment date as the fixed point and
         work backwards from it.
       </P>
       <Points
         items={[
-          'Check which consular jurisdiction your address falls under before creating an account — applying to the wrong one costs weeks.',
+          'Check which consular jurisdiction your address falls under before creating an account. Applying to the wrong one costs weeks.',
           'Have your Universitaly pre-enrolment validated first; most checklists expect it at submission.',
           'Book as soon as your offer letter and funds are in place, even if one supporting document is still in progress.',
           'Carry originals plus one clear photocopy of everything, arranged in the order of the checklist.',
@@ -204,8 +207,8 @@ export default function P3VisaChecklist() {
 
       <H2 id="how-long">How long does the visa take?</H2>
       <P>
-        The embassy usually decides within a few weeks of a complete application [VERIFY current
-        processing times]. Peak season (July–August) takes longer, so apply as early as your
+        The embassy usually decides within a few weeks of a complete application, though published
+        processing times change through the year. Peak season (July–August) takes longer, so apply as early as your
         documents allow.
       </P>
     </GuidePage>

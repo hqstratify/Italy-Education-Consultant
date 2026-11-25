@@ -95,7 +95,7 @@ function NearbyCities({ ids }) {
             </a>
           </span>
         ))}
-        {" "}— or see <a href="/locations/" className={linkCls}>all our locations</a>.
+        {" "}or see <a href="/locations/" className={linkCls}>all our locations</a>.
       </P>
     </>
   );
@@ -105,7 +105,7 @@ export default function LocationPage({ id }) {
   const loc = locationById(id);
   if (!loc) throw new Error(`Unknown location id ${id}`);
 
-  // Service schema: the consultancy (one Delhi office) serving students from this city.
+  // Service schema: the consultancy serving students from this city. No address.
   // Deliberately NOT a LocalBusiness with an address in the city.
   const serviceSchema = {
     "@context": "https://schema.org",

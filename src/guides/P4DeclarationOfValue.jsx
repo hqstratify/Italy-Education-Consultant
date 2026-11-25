@@ -81,13 +81,13 @@ export default function P4DeclarationOfValue() {
           ['Issued by', 'Italian Embassy / Consulate in India', 'CIMEA (Italy), online via Diplome'],
           [
             'How you apply',
-            'Through the embassy’s process or appointment [VERIFY current procedure]',
+            'Through the embassy’s own process or an appointment',
             'Online upload, paid in euros',
           ],
           [
             'Typical time',
-            'Several weeks; longer in peak season [VERIFY]',
-            'Several weeks, depending on the service chosen [VERIFY]',
+            'Several weeks; longer in peak season',
+            'Several weeks, depending on the service chosen',
           ],
           ['Accepted by', 'All Italian universities', 'Most universities. Check yours.'],
           [
@@ -152,7 +152,7 @@ export default function P4DeclarationOfValue() {
       <H2 id="how-long">How long does it take?</H2>
       <P>
         Plan for <strong>4–8 weeks</strong> in total for apostille plus DoV or CIMEA, and longer
-        between May and August [VERIFY]. That is why our calendar starts this step in winter for a
+        between May and August, when demand peaks. That is why our calendar starts this step in winter for a
         September intake.
       </P>
 

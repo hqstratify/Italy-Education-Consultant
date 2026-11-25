@@ -55,7 +55,10 @@ export default function P13PartTimeWork() {
       </P>
 
       <H2 id="hours">How many hours can students work?</H2>
-      <P>Confirm against current law before you start a job [VERIFY current law].</P>
+      <P>
+        These are the limits set for non-EU students holding a study permit. Your contract can
+        never run beyond the expiry of that permit.
+      </P>
       <Points
         items={[
           <>
@@ -78,7 +81,7 @@ export default function P13PartTimeWork() {
           [
             'University jobs (collaborazioni studentesche: library, help desks)',
             'Basic to good',
-            'Paid by the university; apply through university calls [VERIFY]',
+            'Paid by the university; apply through the calls your university publishes',
           ],
           ['Tutoring and English teaching', 'Low', 'English is an advantage'],
           ['Hospitality: cafes, restaurants, hotels', 'Basic to good', 'Busiest in tourist cities'],
@@ -95,7 +98,8 @@ export default function P13PartTimeWork() {
       <H2 id="earnings">How much can you earn?</H2>
       <P>
         Part-time pay varies by city, sector and contract. Many student jobs pay roughly{' '}
-        <strong>€7–€10 an hour</strong> before tax [VERIFY current market rates]. Even at full
+        <strong>€7–€10 an hour</strong> before tax, though this moves with the city and the
+        sector, and a contract is the only place the real figure is settled. Even at full
         permitted hours, earnings cover part of your monthly costs, not tuition plus living costs
         together. Use this when you read our <GuideLink id="P2">cost guide</GuideLink>.
       </P>
@@ -125,7 +129,7 @@ export default function P13PartTimeWork() {
             You get a <strong className="font-semibold text-forest">codice fiscale</strong> (tax
             code), which every employer needs.
           </>,
-          'Income from a regular contract is taxed under Italian rules, and a low annual income may fall below the taxable threshold [VERIFY].',
+          'Income from a regular contract is taxed under Italian rules. A low annual income may fall below the threshold at which tax is due, but the threshold changes, so check the figure for the year you are working.',
           <>
             Keep your payslips (<em>buste paga</em>): they support your permit renewal and{' '}
             <GuideLink id="P6">DSU applications</GuideLink>.
@@ -138,7 +142,7 @@ export default function P13PartTimeWork() {
         items={[
           'Stay within the hours your permit allows.',
           'Keep studying: permit renewal and the DSU scholarship depend on earning credits.',
-          'If you have the DSU scholarship, check whether your income from work affects your eligibility in the next year [VERIFY per region].',
+          'If you have the DSU scholarship, check how income from work is treated in your region’s bando. Each regional body sets its own rules, and earnings can affect the following year’s eligibility.',
         ]}
       />
       <Note>
@@ -155,7 +159,7 @@ export default function P13PartTimeWork() {
       </P>
       <Points
         items={[
-          'University job calls (bandi) for library, help-desk and lab roles — these are posted on your university portal and have deadlines, so check it in your first week.',
+          'University job calls (bandi) for library, help-desk and lab roles are posted on your university portal and have deadlines, so check it in your first week.',
           'Walking into cafes and shops near campus with a one-page Italian CV, in the quiet hours rather than at lunch.',
           'Student noticeboards and Facebook or Telegram groups for your city and university.',
           'Your course coordinator, for tutoring and lab assistant work in your own department.',
@@ -170,7 +174,8 @@ export default function P13PartTimeWork() {
       <H2 id="after-graduation">After graduation</H2>
       <P>
         Graduates can usually apply to convert their study permit to look for work or take up a
-        job in Italy, subject to current rules [VERIFY]. Internships and part-time experience
+        job in Italy. The job-search permit runs for up to a year and is not renewable, so a role
+        has to be found inside it. Internships and part-time experience
         during your degree make this much easier.
       </P>
 

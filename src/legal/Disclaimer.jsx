@@ -16,9 +16,9 @@ export default function Disclaimer() {
     >
       <Clause heading="1. General Information Only">
         <p>
-          Everything published on this website — including material about universities, courses,
+          Everything published on this website, including material about universities, courses,
           intakes, eligibility, English-language requirements, tuition costs, scholarships,
-          documentation and student visas — is provided for general informational and counselling
+          documentation and student visas, is provided for general informational and counselling
           purposes.
         </p>
         <p>
@@ -58,8 +58,8 @@ export default function Disclaimer() {
           and the funding available in a given year.
         </p>
         <p>
-          Any reference on this website to potential benefits — such as tuition support,
-          accommodation, meals or living allowances — describes what certain schemes may include. It
+          Any reference on this website to potential benefits, such as tuition support,
+          accommodation, meals or living allowances, describes what certain schemes may include. It
           is not an offer, an entitlement or a guarantee that you will receive any award.
         </p>
       </Clause>

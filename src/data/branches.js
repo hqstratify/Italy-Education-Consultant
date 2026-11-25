@@ -11,7 +11,7 @@
  *   'office'       → a real, staffed address. The page and cards show the
  *                    address, phone, hours and a Maps link, and the page
  *                    emits LocalBusiness schema.
- *   'service-area' → students served online, with the Delhi office to visit.
+ *   'service-area' → a city we serve. No address, no office claim either way.
  *                    NO address is shown anywhere and the page emits Service
  *                    schema with areaServed instead.
  *
@@ -70,11 +70,11 @@ export const BRANCHES = [
     seo: {
       title: 'Italy Education Consultants in Noida',
       description:
-        'Planning to study in Italy from Noida? Italian public university admissions, DSU scholarships and Type D visa guidance, online or at our Delhi office.',
+        'Planning to study in Italy? Guidance for Noida students on Italian public university admissions, DSU scholarships and the Type D student visa.',
     },
     intro: [
       'Noida sends more engineering and management graduates abroad each year than almost anywhere else in the NCR, and a growing number are looking at Italy rather than the usual English-speaking destinations. Students from Amity, Jaypee, Sharda, Galgotias and the AKTU-affiliated colleges around Sector 62 and Greater Noida typically come to us for English-taught Master’s programmes in computer, mechanical and management engineering, or for economics and management at Italian public universities.',
-      'We guide Noida students online — counselling, transcript checks, applications, the DSU scholarship file and the Type D visa file are all handled over video calls. Our office is in Rajouri Garden, around an hour across the city, and many families come in once before the visa appointment.',
+      'We take Noida students through the whole sequence: the first profile check, transcript and credit checks, applications, the DSU scholarship file and the Type D visa file. Each stage has its own deadline, and we work to the earliest one rather than the last.',
     ],
   },
   {
@@ -90,7 +90,7 @@ export const BRANCHES = [
     },
     intro: [
       'Ghaziabad students arrive with strong technical profiles and a clear budget in mind, which is a good fit for Italy. Graduates of ABES, KIET, IMS and the other AKTU colleges along the NH-9 corridor usually apply for English-taught Master’s degrees in engineering, computer science and management, where Italian public universities set fees against family income rather than charging a flat international rate.',
-      'Everything is handled online, from the first profile check through to the visa file. Trans-Hindon and Indirapuram families often prefer to visit our Rajouri Garden office in person once documents are ready, which is a straightforward trip on the Blue Line.',
+      'We cover every stage, from the first profile check through to the visa file. Documents are the usual bottleneck for Ghaziabad applicants, so transcripts and attestation are started well before the application windows open.',
     ],
   },
   {
@@ -102,11 +102,11 @@ export const BRANCHES = [
     seo: {
       title: 'Italy Education Consultants in Faridabad',
       description:
-        'Italy study guidance for Faridabad students: Italian public university admissions, DSU scholarships and Type D visa support, online or at our Delhi office.',
+        'Italy Education Consultants for Faridabad students: Italian public university admissions, DSU scholarships and Type D student visa support.',
     },
     intro: [
-      'Faridabad’s engineering intake — J.C. Bose University of Science and Technology, Manav Rachna and the surrounding colleges — produces exactly the profile Italian technical universities look for: a four-year degree with a heavy core in mathematics and physics. Most students we work with from Faridabad apply for Master’s programmes in mechanical, automotive or production engineering, fields where Italy has a genuine industrial reputation rather than just a marketing one.',
-      'Counselling, credit mapping and the visa file are done remotely. Our only office is in Rajouri Garden, New Delhi, which is a direct run up the Mathura Road for families who want to come in.',
+      'Faridabad’s engineering intake, from J.C. Bose University of Science and Technology, Manav Rachna and the surrounding colleges, produces exactly the profile Italian technical universities look for: a four-year degree with a heavy core in mathematics and physics. Most students we work with from Faridabad apply for Master’s programmes in mechanical, automotive or production engineering, fields where Italy has a genuine industrial reputation rather than just a marketing one.',
+      'Counselling, credit mapping and the visa file are all handled for you. Faridabad students most often come to us from engineering and management backgrounds, where credit mapping decides how an Italian Master’s application is read.',
     ],
   },
   {
@@ -125,7 +125,7 @@ export const BRANCHES = [
     },
     intro: [
       'Lucknow students tend to come to Italy from two directions. Graduates of the University of Lucknow, BBAU and Integral University looking at Master’s degrees in economics, management or the sciences; and architecture and design students, for whom Italy is an obvious destination rather than a compromise. Both groups benefit from the same thing: public university fees calculated against family income, with the regional DSU scholarship on top.',
-      'We work with Lucknow families online, which in practice means evening video calls once students are home from college. Document collection from Lucknow institutions can be slow, so we start transcripts and attestation earlier than most agencies would.',
+      'Sessions with Lucknow families usually run in the evening, once students are home from college. Document collection from Lucknow institutions can be slow, so we start transcripts and attestation earlier than most agencies would.',
     ],
   },
   {
@@ -141,7 +141,7 @@ export const BRANCHES = [
     },
     intro: [
       'Meerut students usually reach us through CCS University and the engineering and management colleges around it, and the questions are almost always about cost before they are about course. That is the right order, and it is where Italy does well: a public university place with income-linked fees is often cheaper over two years than a private Indian programme, before any scholarship.',
-      'We handle Meerut applications remotely, from profile check to visa file. The Rapid Rail has made the trip to our Rajouri Garden office short enough that most families now visit once, usually to have original documents checked before the Declaration of Value is started.',
+      'We handle Meerut applications from the profile check through to the visa file. Original documents are checked carefully before the Declaration of Value is started, because an error found at that stage costs weeks.',
     ],
   },
   {
@@ -156,8 +156,8 @@ export const BRANCHES = [
         'Italy study guidance for Jaipur students: Italian university admissions, design and architecture pathways, DSU scholarships and Type D visa support.',
     },
     intro: [
-      'Jaipur sends us a different mix from the NCR. Alongside MNIT and University of Rajasthan engineering graduates, we see architecture and design students — a city built on craft produces students who want to study where that is taken seriously, and Italian design and architecture schools are among the few places that genuinely qualify.',
-      'Design applications need more lead time than most: portfolios, and sometimes an entrance test, sit on top of the usual transcript and recognition work. We plan Jaipur applications backwards from the portfolio deadline. All counselling is online, with our Delhi office available for a document check.',
+      'Jaipur sends us a different mix from the NCR. Alongside MNIT and University of Rajasthan engineering graduates, we see architecture and design students. A city built on craft produces students who want to study where that is taken seriously, and Italian design and architecture schools are among the few places that genuinely qualify.',
+      'Design applications need more lead time than most: portfolios, and sometimes an entrance test, sit on top of the usual transcript and recognition work. We plan Jaipur applications backwards from the portfolio deadline, which is almost always the earliest fixed date in the calendar.',
     ],
   },
   {
@@ -176,7 +176,7 @@ export const BRANCHES = [
     },
     intro: [
       'Mumbai students ask sharper questions about return on investment than most, and Italy answers them well in two areas in particular: finance and management at public universities, and fashion, luxury management and design, where Milan is not a sideways move. Graduates of Mumbai University colleges, VJTI and ICT also apply strongly to Italian engineering and chemical engineering programmes.',
-      'Our counselling for Mumbai is online end to end, including the DSU scholarship file and the visa document check. Students apply through the Italian consular jurisdiction that covers Maharashtra, which differs from Delhi — we confirm yours before you book anything.',
+      'Our counselling for Mumbai is online end to end, including the DSU scholarship file and the visa document check. Students apply through the Italian consular jurisdiction that covers Maharashtra, which differs from Delhi. We confirm yours before you book anything.',
     ],
   },
   {
@@ -192,7 +192,7 @@ export const BRANCHES = [
     },
     intro: [
       'Pune is a student city with a habit of looking abroad, and Savitribai Phule Pune University, COEP and Symbiosis graduates make competitive applicants for Italian Master’s programmes in automotive, mechanical and computer engineering as well as management. The automotive link in particular is real: Pune’s industry and Italy’s overlap closely enough that the degree reads well on both sides.',
-      'We guide Pune students online, from the first eligibility check through credit mapping, the scholarship file and the visa documents. Our only office is in Rajouri Garden, New Delhi, and students are welcome to visit at any stage.',
+      'We guide Pune students from the first eligibility check through credit mapping, the scholarship file and the visa documents. Pune’s engineering and management graduates usually have strong transcripts, and the work is in matching them to the right course rather than the best-known one.',
     ],
   },
   {
@@ -210,8 +210,8 @@ export const BRANCHES = [
         'Italy study guidance for Hyderabad students: Italian university admissions for CS and engineering, DSU scholarships and Type D visa support, online.',
     },
     intro: [
-      'Hyderabad produces a very large computer science and engineering cohort — Osmania, JNTUH, IIIT and the colleges along the Kukatpally corridor — and most of it looks at the US by default. Italy is worth a second look for students who want a European degree without US-scale fees: data science, AI and computer engineering are widely taught in English at Italian public universities, with fees set against family income.',
-      'Everything is handled online for Hyderabad students, including transcript credit mapping, which matters more for Italian Master’s admission than most applicants expect. Our office is in Rajouri Garden, New Delhi, for anyone who wants to come in.',
+      'Hyderabad produces a very large computer science and engineering cohort, from Osmania, JNTUH, IIIT and the colleges along the Kukatpally corridor, and most of it looks at the US by default. Italy is worth a second look for students who want a European degree without US-scale fees: data science, AI and computer engineering are widely taught in English at Italian public universities, with fees set against family income.',
+      'Transcript credit mapping matters more for Italian Master’s admission than most Hyderabad applicants expect, and it is the first thing we check. A course that looks like a match on paper can fail on credits in a single subject area.',
     ],
   },
   {
@@ -226,8 +226,8 @@ export const BRANCHES = [
         'Italy study guidance for Kolkata students: Italian public university admissions, DSU scholarships, document recognition and Type D visa support.',
     },
     intro: [
-      'Kolkata students bring strong academic records from Jadavpur, Calcutta University and Presidency, and a tradition of taking the humanities and pure sciences seriously — which suits Italy better than destinations that treat anything outside engineering as a risk. We see applications across economics, engineering, architecture and the sciences, and Italian public universities read a strong transcript closely rather than screening on test scores alone.',
-      'Counselling runs online, with particular attention to getting transcripts and syllabus copies out of Kolkata institutions early. Students apply through the Italian consular jurisdiction covering West Bengal; we confirm yours before documents are prepared.',
+      'Kolkata students bring strong academic records from Jadavpur, Calcutta University and Presidency, and a tradition of taking the humanities and pure sciences seriously, which suits Italy better than destinations that treat anything outside engineering as a risk. We see applications across economics, engineering, architecture and the sciences, and Italian public universities read a strong transcript closely rather than screening on test scores alone.',
+      'We pay particular attention to getting transcripts and syllabus copies out of Kolkata institutions early. Students apply through the Italian consular jurisdiction covering West Bengal; we confirm yours before documents are prepared.',
     ],
   },
   {
@@ -246,7 +246,7 @@ export const BRANCHES = [
     },
     intro: [
       'Chennai’s engineering pipeline is one of the deepest in the country, and Anna University and University of Madras graduates apply well to Italian Master’s programmes in mechanical, civil, electrical and computer engineering. The appeal is usually straightforward: a two-year European degree, taught in English, at public university fees linked to family income rather than a flat overseas rate.',
-      'We work with Chennai students entirely online, including the credit mapping that decides most Italian Master’s applications. Our only office is in Rajouri Garden, New Delhi, and visiting is optional rather than expected.',
+      'Credit mapping decides most Italian Master’s applications, and it is where Chennai students most often need the detail checked. We read your transcript against the course requirement before you commit to an application fee.',
     ],
   },
   {
@@ -262,7 +262,7 @@ export const BRANCHES = [
     },
     intro: [
       'Bangalore students often already have a few years of work behind them, and they ask about Italy for specific reasons: a Master’s in data science, AI or computer engineering from a European public university, without the fee structure of the US or UK. Bangalore University, RVCE and Christ graduates also apply strongly to design programmes, where a portfolio counts for more than a test score.',
-      'All counselling for Bangalore is online, fitted around work hours where needed. We handle the scholarship file and the visa document check remotely, and our Rajouri Garden office in Delhi is open if you want an in-person review.',
+      'Many Bangalore enquiries come from people already working, so sessions are fitted around work hours. We handle the scholarship file and the visa document check alongside the application itself.',
     ],
   },
   {
@@ -294,63 +294,78 @@ export const BRANCHES = [
     },
     intro: [
       'Dehradun students come to us mainly from UPES, Graphic Era, DIT and the other private universities in the valley, usually with engineering, computer science or management degrees and a clear preference for Europe over a longer-haul move. Italy fits that brief: English-taught Master’s programmes at public universities, fees calculated against family income and a scholarship system open to international students.',
-      'Counselling, applications and the visa file are handled online. Dehradun to Delhi is a short enough trip that most families visit our Rajouri Garden office once, usually to have original certificates checked before recognition is started.',
+      'Counselling, applications and the visa file run as one sequence. Original certificates are checked before recognition is started, which is the step where Dehradun applicants most often lose time.',
     ],
   },
 
   /* -------------------------- INTERNATIONAL -------------------------- */
+  /* Canada, Australia and the USA were removed on 24 Nov 2026; their old URLs
+     301 to /locations/ in vercel.json. Dubai, Nepal and Bangladesh are the
+     owner's international list as of 25 Nov 2026.
+
+     `areaType` exists because two of these three are COUNTRIES, not cities.
+     The page schema reads it to emit the right areaServed type: marking
+     Nepal as a City, or Dubai as a Country, is simply wrong and search
+     engines read it. Every India row is a city, so the field defaults there.
+
+     No row here carries an address or implies a local office. Italy's study
+     visa is applied for from the applicant's country of residence, so each
+     page says that the post covering the applicant is confirmed first,
+     without naming one: the arrangement differs by country, has changed
+     before, and an out-of-date consulate name on a visa page is worse than
+     no name at all. */
   {
     id: 'B16',
-    slug: 'canada',
-    city: 'Canada',
+    slug: 'dubai',
+    city: 'Dubai',
     region: 'international',
+    areaType: 'City',
+    country: 'United Arab Emirates',
     type: 'service-area',
-    // CONFIRM — group office, Toronto (345 Bloor Street East)
-    // CONFIRM address (kept as a comment, not data, so nothing unverified
-    // is shipped in the JS bundle): 345 Bloor Street East Toronto Ontario
     seo: {
-      title: 'Italy Education Consultants for Students in Canada',
+      title: 'Italy Education Consultants for Students in Dubai',
       description:
-        'Indian-origin students in Canada considering an Italian degree: public university admissions, DSU scholarships and Italy student visa guidance, online.',
+        'Students in Dubai planning an Italian degree: public university admissions, DSU scholarships and Italy student visa guidance.',
     },
     intro: [
-      'We hear from two kinds of students in Canada. Indian students already studying there who are weighing a European Master’s against continuing in Canada, and families settled in Canada whose children want an Italian degree in design, architecture or engineering. Both find the same thing attractive: Italian public university fees are set against family income, which is a very different structure from North American tuition.',
-      'All guidance is delivered online across time zones, covering admissions, academic recognition, the DSU scholarship and the study visa. Note that the Italian visa is applied for from your country of residence, not from India — we will tell you which consulate applies to you before anything is prepared.',
+      'Indian families in Dubai come to us with a particular question: whether a European degree is a better long-term move than the options closer to home. Italy answers it well. Fees at public universities are assessed against family income rather than charged at a flat international rate, Master’s programmes in engineering, economics, design and architecture are taught fully in English, and the qualification sits inside the European credit system.',
+      'We cover eligibility, course shortlists, academic recognition, the DSU scholarship and the study visa file. One point matters more in Dubai than almost anywhere else: the Italian study visa is applied for from your country of residence, so the consulate that covers you may not be the Indian one. We confirm which applies before any document is prepared.',
     ],
   },
   {
     id: 'B17',
-    slug: 'australia',
-    city: 'Australia',
+    slug: 'nepal',
+    city: 'Nepal',
     region: 'international',
+    areaType: 'Country',
     type: 'service-area',
-    // CONFIRM — group office, Melbourne (Level 1, 530 Little Collins St)
-    // CONFIRM address (kept as a comment, not data, so nothing unverified
-    // is shipped in the JS bundle): Level 1 530 Little Collins Street Melbourne Victoria
     seo: {
-      title: 'Italy Education Consultants for Students in Australia',
+      title: 'Italy Education Consultants for Students in Nepal',
       description:
-        'Indian-origin students in Australia considering an Italian degree: admissions, DSU scholarships and Italy student visa guidance, delivered online.',
+        'Students in Nepal planning an Italian degree: public university admissions, DSU scholarships, document recognition and Italy student visa guidance.',
     },
     intro: [
-      'Students contacting us from Australia are usually comparing a second degree in Italy against staying put, and the deciding factor is almost always cost against outcome. Italian public universities charge fees linked to family income and teach a wide range of Master’s programmes fully in English, so a European qualification often costs substantially less than an equivalent Australian one.',
-      'Everything is handled online, scheduled around the time difference. We cover eligibility, credit mapping, applications, the DSU scholarship and the visa file. Your Italian study visa is applied for from your country of residence, and we confirm the right consulate at the start.',
+      'Students in Nepal looking beyond the usual destinations keep arriving at the same conclusion about Italy: the public universities charge tuition assessed against family income rather than a flat international rate, a large number of Master’s and a growing number of Bachelor’s programmes are taught entirely in English, and the degree sits inside the European credit system. Engineering, computer science, management, economics and the life sciences are where most of the applications we handle from Nepal are concentrated.',
+      'The work runs in one sequence: a profile check first, then a course shortlist built around your marks and budget, academic recognition of your qualifications, the Universitaly pre-enrolment, scholarship applications where you qualify, and the study visa file. Recognition is the step that most often costs Nepali applicants time, because a Declaration of Value or a CIMEA statement has to be arranged alongside the application rather than after it.',
+      'One point we settle at the very start: an Italian study visa is applied for from your country of residence, and the arrangements covering applicants in Nepal are not the same as those for applicants in India. We confirm the current process and the documents it asks for before anything is prepared, rather than working from a checklist written for somewhere else.',
     ],
   },
   {
     id: 'B18',
-    slug: 'usa',
-    city: 'USA',
+    slug: 'bangladesh',
+    city: 'Bangladesh',
     region: 'international',
-    type: 'service-area', // CONFIRM — no office is listed anywhere
+    areaType: 'Country',
+    type: 'service-area',
     seo: {
-      title: 'Italy Education Consultants for Students in the USA',
+      title: 'Italy Education Consultants for Students in Bangladesh',
       description:
-        'Indian-origin students in the USA considering an Italian degree: public university admissions, DSU scholarships and Italy student visa guidance, online.',
+        'Students in Bangladesh planning an Italian degree: public university admissions, DSU scholarships, document recognition and Italy student visa guidance.',
     },
     intro: [
-      'The students who write to us from the USA are generally doing the maths on a second degree, and Italy comes up because the cost structure is so different. Fees at Italian public universities are assessed against family income, and a two-year Master’s taught in English in engineering, economics or design can cost a fraction of the US equivalent while still sitting inside the European credit system.',
-      'We guide students in the USA entirely online, covering eligibility, applications, academic recognition, the DSU scholarship and the visa file. The Italian study visa is applied for from your country of residence, so we confirm your consulate before preparing documents.',
+      'Italy has become one of the more realistic European options for students in Bangladesh, for a straightforward reason: at public universities, tuition is calculated against family income instead of a flat international fee, and the scholarship system is open to international students on the same terms as Italian ones. Most of the applications we handle from Bangladesh are for English-taught programmes in engineering, computer science, business and economics, and in the biological and health sciences.',
+      'We take the whole sequence in order: eligibility and a course shortlist, academic recognition of your certificates, the Universitaly pre-enrolment, the DSU scholarship file where you qualify, and the study visa application. Financial documentation and proof of accommodation tend to need the most lead time, so they are started early rather than left until the visa stage.',
+      'As with every country outside Italy, the study visa is applied for from your country of residence, and the requirements set for applicants in Bangladesh are their own. We confirm the current process, the appointment route and the document list that actually applies to you before any file is built.',
     ],
   },
 ];

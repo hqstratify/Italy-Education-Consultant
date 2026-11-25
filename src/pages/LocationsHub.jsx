@@ -1,47 +1,27 @@
-import { ChevronRight, ArrowRight, MapPin, Globe, Phone } from 'lucide-react';
+import { ChevronRight, ArrowRight, Phone } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Reveal from '../components/ui/Reveal';
 import { SITE_ORIGIN, PHONE_DISPLAY, PHONE_HREF } from '../data/site';
-import { OFFICES, SERVICE_AREAS, branchPath, LOCATIONS_HUB } from '../data/branches';
+import { BRANCHES_SORTED, branchPath, LOCATIONS_HUB } from '../data/branches';
 
 /**
- * /locations/ — the hub. Offices first, then service areas, using the same
- * card design as the homepage locations section.
+ * /locations/: the hub. Every location is listed once, in a single grid,
+ * with the same card design as the homepage locations section and no
+ * Office/Online distinction.
+ *
+ * The structured data is untouched: the office still emits LocalBusiness with
+ * its address and every other city emits Service without one.
  */
 
 function Card({ branch }) {
-  const office = branch.type === 'office';
   return (
     <article className="flex h-full flex-col rounded-2xl border border-forest/10 bg-white p-7 transition-all duration-400 ease-premium hover:-translate-y-1 hover:border-forest/20 hover:shadow-soft">
-      <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-terracotta">
-        {office ? <MapPin size={13} aria-hidden="true" /> : <Globe size={13} aria-hidden="true" />}
-        {office ? 'Office' : 'Online'}
-      </p>
-      <h3 className="mt-3 font-display text-[24px] leading-none text-forest">{branch.city}</h3>
+      <h3 className="font-display text-[24px] leading-none text-forest">{branch.city}</h3>
 
-      {office ? (
-        <>
-          <address className="mt-4 flex-1 not-italic text-[15px] leading-relaxed text-charcoal/75">
-            {branch.office.address.map((l) => (
-              <span key={l} className="block">
-                {l}
-              </span>
-            ))}
-          </address>
-          <a
-            href={branch.office.phoneHref}
-            className="mt-3 inline-flex items-center gap-2 text-[15px] tabular-nums text-charcoal/80 transition-colors hover:text-forest"
-          >
-            <Phone size={14} aria-hidden="true" className="text-terracotta" />
-            {branch.office.phoneDisplay}
-          </a>
-        </>
-      ) : (
-        <p className="mt-4 flex-1 text-[15px] leading-relaxed text-charcoal/75">
-          Online consultations · Visit our Delhi office
-        </p>
-      )}
+      <p className="mt-4 flex-1 text-[15px] leading-relaxed text-charcoal/75">
+        Guidance for students planning an Italian degree
+      </p>
 
       <a
         href={branchPath(branch)}
@@ -104,13 +84,12 @@ export default function LocationsHub() {
             </nav>
 
             <h1 className="mt-6 max-w-[20ch] text-display-lg text-balance text-forest">
-              Our offices and the cities we serve
+              The places we serve
             </h1>
             <p className="mt-6 max-w-prose text-[17px] leading-relaxed text-charcoal/75 text-pretty">
-              Italy Education Consultants has one office, in Rajouri Garden, New Delhi. Students
-              everywhere else are guided online — counselling, applications, the DSU scholarship
-              file and the visa check all work over video call — and everyone is welcome to visit
-              the Delhi office at any stage.
+              We work with students across India and abroad who are planning a degree in Italy.
+              Counselling, course shortlists, the DSU scholarship file and the visa check are the
+              same wherever you are. Choose your location below to start.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href={PHONE_HREF} className="btn-accent">
@@ -118,46 +97,25 @@ export default function LocationsHub() {
                 Call {PHONE_DISPLAY}
               </a>
               <a href="/contact/" className="btn-secondary">
-                Delhi office details
+                Contact us
               </a>
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="offices-heading" className="bg-white py-16 sm:py-20">
-          <div className="container">
-            <Reveal>
-              <h2 id="offices-heading" className="text-display-md text-balance text-forest">
-                Our office
-              </h2>
-              <p className="mt-4 max-w-prose text-[16px] leading-relaxed text-charcoal/70">
-                The only address where you can meet an Italy Education Consultants counsellor in
-                person.
-              </p>
-            </Reveal>
-            <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {OFFICES.map((b) => (
-                <Reveal as="li" key={b.id}>
-                  <Card branch={b} />
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section aria-labelledby="areas-heading" className="bg-ivory py-16 sm:py-20">
+        <section aria-labelledby="areas-heading" className="bg-white py-16 sm:py-20">
           <div className="container">
             <Reveal>
               <h2 id="areas-heading" className="text-display-md text-balance text-forest">
-                Cities we serve online
+                Every location we cover
               </h2>
               <p className="mt-4 max-w-prose text-[16px] leading-relaxed text-charcoal/70">
-                We do not have offices in these cities. Students here are guided online, with the
-                Delhi office open for a visit whenever it helps.
+                Students at every location below get the same end-to-end support: eligibility,
+                course shortlists, applications, scholarships and the visa file.
               </p>
             </Reveal>
             <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {SERVICE_AREAS.map((b, i) => (
+              {BRANCHES_SORTED.map((b, i) => (
                 <Reveal as="li" key={b.id} delay={(i % 3) * 60}>
                   <Card branch={b} />
                 </Reveal>

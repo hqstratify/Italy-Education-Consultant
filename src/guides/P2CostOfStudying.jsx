@@ -67,24 +67,24 @@ export default function P2CostOfStudying() {
       </P>
 
       <Table
-        head={['Type of university', 'Typical yearly tuition [VERIFY per university]']}
+        head={['Type of university', 'Typical yearly tuition']}
         rows={[
           ['Public university with ISEE parificato', 'approx. €0 – €2,500'],
           ['Public university at the maximum band', 'approx. €2,500 – €4,500'],
           ['Private university', 'approx. €6,000 – €20,000+'],
         ]}
-        caption="Plus a regional tax and stamp duty of around €150–€200 a year [VERIFY]."
+        caption="Indicative bands only: every university sets its own fees, plus a regional tax and stamp duty of around €150–€200 a year."
       />
 
       <H3>Application and test fees</H3>
       <P>
-        Application fees range from free to about €100 per university. Entrance tests such as TOLC
-        or IMAT have their own fees [VERIFY].
+        Application fees range from free to about €100 per university. Entrance tests such as CEnT-S
+        or IMAT charge their own fee for each sitting.
       </P>
 
       <H2 id="living-costs">Monthly cost of living by city</H2>
       <Table
-        head={['City', 'Rent: room in shared flat', 'Total monthly budget incl. rent [VERIFY]']}
+        head={['City', 'Rent: room in shared flat', 'Total monthly budget incl. rent']}
         rows={[
           ['Milan', '€550 – €850', '€1,100 – €1,500'],
           ['Rome', '€450 – €700', '€950 – €1,300'],
@@ -99,7 +99,7 @@ export default function P2CostOfStudying() {
         items={[
           'Rent and bills (electricity, gas, Wi-Fi): the biggest item, usually 45–60% of the budget',
           'Food: about €200–€300 when you cook, less if you eat at the university canteen (mensa)',
-          'Transport: a student monthly pass costs about €20–€40 in most cities [VERIFY]',
+          'Transport: a student monthly pass costs about €20–€40 in most cities',
           'Phone and data: about €8–€15',
           'Books, personal costs and leisure: about €80–€150',
         ]}
@@ -111,10 +111,11 @@ export default function P2CostOfStudying() {
 
       <H2 id="visa-funds">Funds needed for the student visa</H2>
       <Note title="The figure to plan around">
-        For the 2026/27 and 2027/28 academic years, the Italian authorities ask students to show at
-        least <strong className="font-semibold text-forest">€10,179.85 per year</strong> in lawful,
-        traceable funds (a scholarship can count). Check the latest Universitaly / embassy circular
-        before you apply [VERIFY].
+        The Italian authorities set a minimum each year that students must show in lawful,
+        traceable funds, and a scholarship can count towards it. For 2026/27 the figure is{' '}
+        <strong className="font-semibold text-forest">€10,179.85 per year</strong>. It is reset
+        annually, so read the current figure off the Universitaly or embassy circular before you
+        apply.
       </Note>
       <P>
         This is a minimum for the visa, not your real budget. See our{' '}
@@ -123,7 +124,7 @@ export default function P2CostOfStudying() {
 
       <H2 id="one-time-costs">One-time costs before and after you fly</H2>
       <Table
-        head={['Item', 'Approximate cost [VERIFY]']}
+        head={['Item', 'Approximate cost']}
         rows={[
           [
             'Declaration of Value / CIMEA statement',
@@ -177,16 +178,16 @@ export default function P2CostOfStudying() {
         items={[
           <>
             <strong className="font-semibold text-forest">Winter before departure:</strong>{' '}
-            apostille fees, translations and the Declaration of Value or CIMEA statement — small
+            apostille fees, translations and the Declaration of Value or CIMEA statement: small
             amounts individually, spread over weeks.
           </>,
           <>
             <strong className="font-semibold text-forest">Spring:</strong> application fees per
-            university, and any entrance test fees such as TOLC or IMAT.
+            university, and any entrance test fees such as CEnT-S or IMAT.
           </>,
           <>
             <strong className="font-semibold text-forest">Early summer:</strong> the funds for
-            the visa must already be sitting in a traceable account — this is a balance to show,
+            the visa must already be sitting in a traceable account. This is a balance to show,
             not a fee to pay, but it has to be there and seasoned.
           </>,
           <>
@@ -209,15 +210,15 @@ export default function P2CostOfStudying() {
       <P>
         That last point matters most. Regional scholarship rankings are published on the region’s
         own timetable, and a student who has budgeted only for the post-scholarship figure can be
-        short during the first term. We build both versions of the budget — with and without the
-        scholarship — for every student we work with.
+        short during the first term. We build both versions of the budget, with and without the
+        scholarship, for every student we work with.
       </P>
 
       <H2 id="sample-budget">
         Sample yearly budget (public university, mid-sized city, no scholarship)
       </H2>
       <Table
-        head={['Item', 'Per year [VERIFY]']}
+        head={['Item', 'Per year']}
         rows={[
           ['Tuition and regional tax', '€2,000 – €4,000'],
           ['Rent and bills', '€4,800 – €6,600'],

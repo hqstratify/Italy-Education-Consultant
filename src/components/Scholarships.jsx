@@ -26,9 +26,9 @@ export default function Scholarships() {
               scholarship opportunities in Italy.
             </p>
             <p>
-              Our Delhi team helps you understand the opportunities relevant to your profile, their
-              eligibility requirements, documentation and application process — and families can
-              bring original documents to our Rajouri Garden office for checking.
+              Our team helps you understand the opportunities relevant to your profile, their
+              eligibility requirements, documentation and the application process, and checks your
+              original documents before anything is submitted.
             </p>
           </>
         }
@@ -91,7 +91,7 @@ export default function Scholarships() {
               Funding is decided on documents, not luck.
             </p>
             <p className="mt-3 text-[14.5px] leading-relaxed text-sage/80">
-              Most missed scholarships come down to a deadline or a missing paper — not merit.
+              Most missed scholarships come down to a deadline or a missing paper, not merit.
             </p>
           </div>
         </Reveal>

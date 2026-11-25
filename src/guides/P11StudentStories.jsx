@@ -33,7 +33,7 @@ function StoryCard({ story }) {
   return (
     <article className="mt-8 rounded-2xl border border-forest/10 bg-ivory/60 p-7 sm:p-8">
       <H3>
-        {story.name} — {story.course}, {story.university}, {story.city}
+        {story.name}, {story.course}, {story.university}, {story.city}
       </H3>
       <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-1.5 text-[14px] text-charcoal/65">
         {story.from && (
@@ -91,8 +91,8 @@ export default function P11StudentStories() {
     <GuidePage
       meta={{
         path: '/student-stories/',
-        breadcrumb: 'Student Stories',
-        h1: 'Student Stories: From Delhi to Italy',
+        breadcrumb: 'Student Reviews',
+        h1: 'Student Reviews: From Delhi to Italy',
         subheading: 'Real students, real universities, in their own words.',
         lastUpdated: '19 November 2026',
       }}
@@ -117,7 +117,7 @@ export default function P11StudentStories() {
 
       {STUDENT_VIDEOS.length > 0 && (
         <>
-          <H2 id="videos">Featured video stories</H2>
+          <H2 id="videos">Featured video reviews</H2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {STUDENT_VIDEOS.map((v) => (
               <figure key={v.youtubeId}>
@@ -142,10 +142,10 @@ export default function P11StudentStories() {
       {STUDENT_STORIES.length > 0 ? (
         STUDENT_STORIES.map((story) => <StoryCard key={story.name + story.university} story={story} />)
       ) : (
-        <Note title="Stories coming soon">
+        <Note title="Reviews coming soon">
           We are collecting written consent from students currently studying in Italy before
           publishing their stories here. We will never publish an invented or anonymous story. If
-          you studied with us and would like to share yours, call {PHONE_DISPLAY} — see “Share
+          you studied with us and would like to share yours, call {PHONE_DISPLAY}. See “Share
           your story” below.
         </Note>
       )}
@@ -191,7 +191,7 @@ export default function P11StudentStories() {
       <H2 id="start">Where these journeys begin</H2>
       <P>
         Nearly every story on this page started the same way: a free profile check, an honest
-        shortlist, and then the long middle part — the{' '}
+        shortlist, and then the long middle part: the{' '}
         <GuideLink id="P4">Declaration of Value</GuideLink>, the{' '}
         <GuideLink id="P6">DSU file</GuideLink>, the{' '}
         <GuideLink id="P10">Universitaly pre-enrolment</GuideLink> and the{' '}

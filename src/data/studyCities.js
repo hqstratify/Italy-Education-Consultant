@@ -7,8 +7,10 @@
  * fallback panel instead of a broken image. Dropping a real photo in at the
  * same filename upgrades the card with no code change.
  *
- * MISSING PHOTOGRAPHS (listed in PLACEHOLDERS_TODO.md):
- *   city-milan.jpg · city-florence.jpg · city-turin.jpg
+ * All six cards now have a photograph. Every file is a Creative Commons
+ * ShareAlike photograph from Wikimedia Commons, credited in
+ * public/images/CREDITS.md and on /image-credits.html — if you swap one for the
+ * business's own photography, remove its row from both.
  */
 export const STUDY_CITIES = [
   {
@@ -18,7 +20,7 @@ export const STUDY_CITIES = [
     chips: ['Fashion & design', 'Management', 'Engineering'],
     badge: 'English-taught programmes',
     href: '/masters-in-italy/',
-    image: { src: '/images/city-milan.jpg', alt: 'University district in Milan, Italy' },
+    image: { src: '/images/city-milan.jpg', alt: "Arcaded courtyard of the Ca' Granda, Universita degli Studi di Milano" },
   },
   {
     id: 'rome',
@@ -51,7 +53,7 @@ export const STUDY_CITIES = [
     chips: ['Architecture', 'Design', 'Art history'],
     badge: 'Portfolio pathways',
     href: '/study-in-italy-after-12th/',
-    image: { src: '/images/city-florence.jpg', alt: 'Historic university quarter in Florence, Italy' },
+    image: { src: '/images/city-florence.jpg', alt: 'Facade of the Basilica di Santa Croce in central Florence, Italy' },
   },
   {
     id: 'turin',
@@ -60,7 +62,7 @@ export const STUDY_CITIES = [
     chips: ['Automotive', 'Mechanical', 'Computer science'],
     badge: 'Affordable living',
     href: '/cost-of-studying-in-italy/',
-    image: { src: '/images/city-turin.jpg', alt: 'University building in Turin, Italy' },
+    image: { src: '/images/city-turin.jpg', alt: "Porticoed courtyard of the Palazzo dell'Universita in Turin, Italy" },
   },
   {
     id: 'padua',

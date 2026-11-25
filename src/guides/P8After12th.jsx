@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: 'Is there an entrance exam for bachelor’s in Italy?',
-    a: 'Some courses use TOLC, SAT or their own test; others select on marks only.',
+    a: 'Some courses use the CISIA CEnT-S, SAT or their own test; others select on marks only.',
   },
   {
     q: 'Are bachelor’s degrees in Italy taught in English?',
@@ -110,7 +110,8 @@ export default function P8After12th() {
             universities check that your Class 12 gives access to university in India. Most accept
             a 12-year school certificate from CBSE, ISC, NIOS or a recognised state board for
             bachelor’s admission. Some ask for a foundation year or extra certification in
-            specific cases [VERIFY per university and the current MUR circular].
+            specific cases, which the university’s admission notice and the current MUR circular
+            will tell you.
           </>,
           <>
             <strong className="font-semibold text-forest">Subjects:</strong> your Class 12 stream
@@ -127,9 +128,10 @@ export default function P8After12th() {
             <GuideLink id="P5">Study in Italy without IELTS</GuideLink>.
           </>,
           <>
-            <strong className="font-semibold text-forest">Entrance tests:</strong> some courses
-            use CISIA TOLC tests (TOLC-I for engineering, TOLC-E for economics, and so on), SAT
-            scores or the university’s own test. Medicine uses the IMAT.
+            <strong className="font-semibold text-forest">Entrance tests:</strong> most English-taught
+            bachelor’s courses that test applicants now use the CISIA CEnT-S, a single test that
+            replaced the separate English TOLC papers. Others use SAT scores or the university’s
+            own test. Medicine in English uses the IMAT.
           </>,
           <>
             <strong className="font-semibold text-forest">Portfolio:</strong> design and
@@ -158,11 +160,11 @@ export default function P8After12th() {
         rows={[
           [
             'Class 11 – early Class 12',
-            'Choose a field; shortlist universities; plan IELTS/SAT/TOLC if needed',
+            'Choose a field; shortlist universities; plan IELTS/SAT/CEnT-S if needed',
           ],
           [
             'November 2026 – April 2027',
-            'Applications open and close (some early rounds close by January) [VERIFY]',
+            'Applications open and close (some early rounds close by January); check each university’s own dates',
           ],
           ['February – April 2027', 'Board exams; tests; interviews'],
           [
@@ -198,8 +200,9 @@ export default function P8After12th() {
           </>,
           <>
             <strong className="font-semibold text-forest">Early Class 12:</strong> shortlist
-            universities and note each one’s deadline and entrance test. Register for a TOLC
-            sitting if your course needs it — slots are limited.
+            universities and note each one’s deadline and entrance test. Book a CEnT-S sitting if your
+            course needs it. The test runs in set periods through the year and you can sit it
+            once per period, so places go early.
           </>,
           <>
             <strong className="font-semibold text-forest">Alongside board preparation:</strong>{' '}
@@ -233,8 +236,8 @@ export default function P8After12th() {
         Career and course counselling for students and parents, shortlist and applications,
         entrance-test guidance, <GuideLink id="P4">DoV/CIMEA</GuideLink> after results,{' '}
         <GuideLink id="P6">DSU scholarship</GuideLink>,{' '}
-        <GuideLink id="P3">visa</GuideLink> and pre-departure, all from one Delhi office in
-        Rajouri Garden.
+        <GuideLink id="P3">visa</GuideLink> and pre-departure, handled as one continuous
+        sequence rather than separate services.
       </P>
     </GuidePage>
   );

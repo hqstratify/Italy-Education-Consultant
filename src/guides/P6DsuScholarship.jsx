@@ -67,7 +67,10 @@ export default function P6DsuScholarship() {
       </P>
 
       <H2 id="what-it-covers">What does the DSU scholarship cover?</H2>
-      <P>Benefits vary by region [VERIFY per region].</P>
+      <P>
+        Each region funds its own scheme, so the exact benefits and their value differ. Read the
+        bando published by the regional body for your university.
+      </P>
       <Points
         items={[
           <>
@@ -92,7 +95,7 @@ export default function P6DsuScholarship() {
 
       <H2 id="regional-bodies">Who manages DSU? The regional bodies</H2>
       <Table
-        head={['Region', 'Body (examples) [VERIFY]', 'Main university cities']}
+        head={['Region', 'Body', 'Main university cities']}
         rows={[
           ['Emilia-Romagna', 'ER.GO', 'Bologna, Modena, Parma, Ferrara'],
           ['Veneto', 'ESU Padova / ESU Venezia / ESU Verona', 'Padua, Venice, Verona'],
@@ -115,12 +118,12 @@ export default function P6DsuScholarship() {
         items={[
           <>
             <strong className="font-semibold text-forest">ISEE:</strong> a combined income and
-            assets indicator. Regional limits are usually around €25,000–€27,000 [VERIFY current
-            bando].
+            assets indicator. Regional limits sit at roughly €25,000–€27,000, but each bando sets
+            its own and they are revised every year.
           </>,
           <>
             <strong className="font-semibold text-forest">ISPE:</strong> an assets indicator.
-            Limits are usually around €50,000–€60,000 [VERIFY current bando].
+            Limits sit at roughly €50,000–€60,000, again set by each bando.
           </>,
         ]}
       />
@@ -141,7 +144,10 @@ export default function P6DsuScholarship() {
       </CtaBox>
 
       <H2 id="documents">Documents from India</H2>
-      <P>Verify the exact list in each bando [VERIFY].</P>
+      <P>
+        The documents below are what regional bodies normally ask Indian students for. The
+        binding list is the one in your region’s bando.
+      </P>
       <Checklist
         items={[
           'Family composition certificate (all members of the household)',
@@ -194,7 +200,7 @@ export default function P6DsuScholarship() {
       <Note title="Plan for the gap">
         Rankings are published on the region’s own timetable, often well into the academic year,
         and the first grant instalment can arrive later still. Budget as though the scholarship
-        has not yet been paid for your first term — see the{' '}
+        has not yet been paid for your first term. See the{' '}
         <GuideLink id="P2">cost of studying guide</GuideLink> for a full breakdown.
       </Note>
 
