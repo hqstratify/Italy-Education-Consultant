@@ -28,7 +28,7 @@ it in Step 2.
 ## Step 1 — Prepare the Google Sheet
 
 1. Open the spreadsheet you want to use (or create one).
-2. Rename the tab at the bottom to exactly **`Enquiries`** — capital E, no spaces.
+2. Rename the tab at the bottom to exactly **`Italy_Website_Enquiries`** — underscores, no spaces, capital I, W and E.
 3. In **row 1**, type these column headers, one per cell starting at A1:
 
    | A | B | C | D | E | F | G | H | I | J |
@@ -54,9 +54,19 @@ above.
 ## Step 2 — Create the receiver script
 
 1. In the spreadsheet: **Extensions → Apps Script**. A new tab opens.
+   (A project created at script.google.com works too — the script opens the
+   spreadsheet by its id rather than relying on being attached to one.)
 2. Delete whatever is in the editor.
 3. Paste the entire contents of **`google-sheet/Code.gs`** from this repository.
-4. Near the top, replace the placeholder secret:
+4. Check `SPREADSHEET_ID` near the top matches the long string in your
+   spreadsheet's URL, between `/d/` and `/edit`. If you ever move to a
+   different spreadsheet, this is the one line to change.
+
+   `SHEET_NAME` is the name on the **tab at the bottom** of the spreadsheet
+   window, not the name of the file. They are usually different — do not
+   paste the filename here.
+
+5. Near the top, replace the placeholder secret:
 
    ```js
    const SECRET = 'PASTE_A_LONG_RANDOM_STRING_HERE';
@@ -66,7 +76,7 @@ above.
    numbers. Invent one or generate it; it is a password, not something you
    need to remember. **Keep a copy, you need it again in Step 4.**
 
-5. Click the **save** icon. Name the project anything, e.g. `Enquiry receiver`.
+6. Click the **save** icon. Name the project anything, e.g. `Enquiry receiver`.
 
 ---
 
@@ -146,7 +156,7 @@ Vercel → your project → **Logs**, submit again, and read the error:
 |---|---|
 | `Enquiry delivery is not configured yet` (503) | Neither destination is set. Variables missing, or the site was not redeployed after adding them. |
 | `Apps Script refused the row: Unauthorized` | The secret in Vercel does not match `SECRET` in the script. Check for a trailing space. |
-| `Apps Script refused the row: No tab named Enquiries` | The tab is not named exactly `Enquiries`. |
+| `Apps Script refused the row: No tab named Italy_Website_Enquiries` | The tab is not named exactly `Italy_Website_Enquiries`. |
 | `Apps Script did not return JSON...` | The deployment is not set to **Anyone**. Redeploy with that access level. |
 | `Apps Script refused the row: SECRET is still the placeholder` | Step 2.4 was skipped. |
 

@@ -41,19 +41,25 @@ export const GOOGLE_REVIEWS_URL = 'https://maps.app.goo.gl/w7wQryRTsKEsRbgY6';
 /**
  * Hero eyebrow rating (brief 2.1 A: "Rajouri Garden, New Delhi · ★5.0 Google rating").
  *
- * Owner-confirmed 24 Nov 2026 as a 5-star rating, and checked against the
- * live listing on 25 Nov 2026: Google displays 5.0 from a breakdown of 41
- * five-star and 2 four-star reviews, so 43 is the figure the listing's own
- * histogram adds up to. The count the listing prints beside the name drifted
- * between 39, 42 and 43 across page loads while it was being read, so the
- * histogram was used rather than the headline number.
+ * Owner-confirmed 24 Nov 2026 as a 5-star rating. Set to 38 on 30 Nov 2026
+ * from the count Google prints beside the business name on the live listing.
  *
- * `count` must never be a guess or a round-up: the UI omits it entirely when
- * null, which is better than a figure a visitor can disprove in one click.
- * It only ever moves up, so re-read the listing before changing it, and keep
- * `stars` in step with what Google actually displays.
+ * It was 43 before that, taken on 25 Nov from the rating histogram (41
+ * five-star + 2 four-star), because the headline count was drifting between
+ * 39, 42 and 43 across page loads. The headline has since settled at 38, so
+ * the headline is what we publish now: it is the number a visitor sees when
+ * they click through, and matching it is what matters.
+ *
+ * DO NOT assume this figure only grows. It went 43 -> 38, because Google
+ * removes reviews it judges to be spam or policy violations. Re-read the
+ * live listing before changing it, and never round up or carry an old
+ * number forward.
+ *
+ * `count` must never be a guess: the UI omits it entirely when null, which
+ * is better than a figure a visitor can disprove in one click. Keep `stars`
+ * in step with what Google actually displays.
  */
-export const GOOGLE_RATING = { stars: '5.0', count: 43 };
+export const GOOGLE_RATING = { stars: '5.0', count: 38 };
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/iestudyitaly';
 export const INSTAGRAM_HANDLE = '@iestudyitaly';

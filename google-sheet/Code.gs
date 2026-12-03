@@ -6,8 +6,12 @@
  * (Extensions > Apps Script), set SECRET below, then deploy it as a Web App.
  * Full instructions: GOOGLE_SHEET_SETUP.md in the website repository.
  *
- * It is bound to the spreadsheet it lives in, so there is no spreadsheet ID
- * to copy and nothing to keep in sync if the file is renamed or moved.
+ * It opens the spreadsheet by ID rather than relying on being bound to one.
+ * A script created at script.google.com (rather than through the sheet's own
+ * Extensions > Apps Script) has no "active spreadsheet", so getActiveSpreadsheet
+ * returns null there and every row fails. Addressing it by ID works in both
+ * cases. The ID is the long string in the spreadsheet's own URL, between
+ * /d/ and /edit — it is not a secret, and it does not grant anyone access.
  *
  * HOW ROWS ARE WRITTEN
  * The script reads row 1 of the sheet and places each value under the column
@@ -27,7 +31,19 @@
 /** Must match GOOGLE_SHEET_SECRET in the Vercel project. Change both together. */
 const SECRET = 'PASTE_A_LONG_RANDOM_STRING_HERE';
 
-/** Tab to append to. Rename here if you rename the tab in the spreadsheet. */
+/**
+ * The spreadsheet to write into — the long id from its URL, the part between
+ * /d/ and /edit. Used instead of getActiveSpreadsheet so this works whether
+ * the script is bound to the sheet or standalone.
+ */
+const SPREADSHEET_ID = '1hMJc7yCZzcwvNrkfHJmMkqrYZLjdpdaqdeRjDfYF53s';
+
+/**
+ * The TAB to append to — the name on the little tab at the bottom of the
+ * window, NOT the name of the spreadsheet file. They are different things:
+ * the file here is called Italy_Website_Enquiries and the tab is Enquiries.
+ * If you rename the tab, change this to match.
+ */
 const SHEET_NAME = 'Enquiries';
 
 /** Field sent by the website -> column header in row 1. */
@@ -62,10 +78,19 @@ function doPost(e) {
       return json({ ok: false, error: 'Unauthorized' });
     }
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let ss;
+    try {
+      ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    } catch (e) {
+      return json({ ok: false, error: 'Cannot open spreadsheet ' + SPREADSHEET_ID + ': ' + e });
+    }
+
     const sheet = ss.getSheetByName(SHEET_NAME);
     if (!sheet) {
-      return json({ ok: false, error: 'No tab named ' + SHEET_NAME });
+      // Name the tabs that do exist — the usual cause is confusing the
+      // spreadsheet's filename with the name on the tab at the bottom.
+      const names = ss.getSheets().map(function (s) { return s.getName(); }).join(', ');
+      return json({ ok: false, error: 'No tab named ' + SHEET_NAME + '. Tabs found: ' + names });
     }
 
     // A lock stops two submissions arriving together from landing on the
@@ -102,9 +127,25 @@ function doPost(e) {
   }
 }
 
-/** A GET is only ever a human checking the deployment is live. */
+/**
+ * A GET is only ever a human checking the deployment is live. It also reports
+ * whether the spreadsheet and tab can actually be reached, so the two most
+ * common setup mistakes show up here rather than on a real enquiry. It
+ * deliberately reveals nothing beyond the tab names and never the secret.
+ */
 function doGet() {
-  return json({ ok: true, message: 'Enquiry receiver is deployed. Send enquiries with POST.' });
+  const out = { ok: true, message: 'Enquiry receiver is deployed. Send enquiries with POST.' };
+  out.secretSet = SECRET !== 'PASTE_A_LONG_RANDOM_STRING_HERE';
+  try {
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    out.spreadsheet = ss.getName();
+    out.tabs = ss.getSheets().map(function (s) { return s.getName(); });
+    out.tabFound = out.tabs.indexOf(SHEET_NAME) !== -1;
+  } catch (e) {
+    out.ok = false;
+    out.error = 'Cannot open spreadsheet ' + SPREADSHEET_ID + ': ' + e;
+  }
+  return json(out);
 }
 
 function json(obj) {
