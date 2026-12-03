@@ -15,11 +15,23 @@
  *
  *   Email:
  *     RESEND_API_KEY          from https://resend.com → API Keys
- *     ENQUIRY_TO_EMAIL        the inbox enquiries should land in
+ *     ENQUIRY_TO_EMAIL        who the enquiry is sent to. One address, or
+ *                             SEVERAL SEPARATED BY COMMAS — every address
+ *                             gets its own copy, e.g.
+ *                               a@example.com,b@example.com,c@example.com
+ *                             They are sent as To, so each recipient can see
+ *                             the others. That is intended: these are the
+ *                             team's own addresses, not customers'.
  *     ENQUIRY_FROM_EMAIL      optional; defaults to onboarding@resend.dev,
  *                             which works immediately for testing. Switch to
  *                             an address on your own verified domain before
  *                             launch, or Gmail may put messages in spam.
+ *
+ *   NOTE ON MORE THAN ONE RECIPIENT: until a domain is verified in Resend,
+ *   Resend delivers ONLY to the address the Resend account was opened with
+ *   and silently drops the rest. Sending to a team therefore requires
+ *   verifying a domain in Resend first and setting ENQUIRY_FROM_EMAIL to an
+ *   address on it. Nothing in this file can work around that.
  *
  *   Google Sheet:
  *     GOOGLE_SHEET_WEBHOOK_URL   the Apps Script Web App /exec URL
@@ -78,9 +90,27 @@ const esc = (s) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
+/**
+ * ENQUIRY_TO_EMAIL as a list. One address or several separated by commas;
+ * blanks and stray spaces around them are dropped, so a trailing comma or a
+ * value pasted across two lines does not produce an empty recipient that
+ * Resend would reject for the whole batch. Duplicates are removed so nobody
+ * receives the same lead twice.
+ */
+function recipients() {
+  return [
+    ...new Set(
+      String(process.env.ENQUIRY_TO_EMAIL || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    ),
+  ];
+}
+
 async function deliverEmail({ rows, name, where, replyTo }) {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.ENQUIRY_TO_EMAIL;
+  const to = recipients();
   const from =
     process.env.ENQUIRY_FROM_EMAIL || 'Italy Education Consultants <onboarding@resend.dev>';
 
@@ -103,7 +133,7 @@ async function deliverEmail({ rows, name, where, replyTo }) {
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from,
-      to: [to],
+      to,
       subject: `New enquiry — ${name} (${where})`,
       text,
       html,
@@ -156,7 +186,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
-  const emailConfigured = Boolean(process.env.RESEND_API_KEY && process.env.ENQUIRY_TO_EMAIL);
+  const emailConfigured = Boolean(process.env.RESEND_API_KEY) && recipients().length > 0;
   const sheetConfigured = Boolean(
     process.env.GOOGLE_SHEET_WEBHOOK_URL && process.env.GOOGLE_SHEET_SECRET
   );
