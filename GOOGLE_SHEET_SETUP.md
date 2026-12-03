@@ -9,6 +9,11 @@ settings below and all twenty-odd forms start writing to the sheet at once.
 The sheet is a **second** destination, not a replacement. Email delivery is
 untouched, and the two cannot break each other (see "How failures behave").
 
+> **Status: set up and verified working on 3 Dec 2026.** Steps 1–5 below are
+> already done; keep them for reference, or if the sheet is ever rebuilt.
+> The email half is documented separately in `ENQUIRY_EMAIL_SETUP.md`, which
+> also covers how the two destinations behave together and how to test both.
+
 You need about 15 minutes. No coding.
 
 ---
