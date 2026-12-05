@@ -297,6 +297,39 @@ export const BRANCHES = [
       'Counselling, applications and the visa file run as one sequence. Original certificates are checked before recognition is started, which is the step where Dehradun applicants most often lose time.',
     ],
   },
+  {
+    /* Rohini is the only row that is not a city in its own right: it is a
+       neighbourhood of Delhi, roughly 13 km from the Rajouri Garden office.
+       That has two consequences handled nowhere else.
+
+       Schema: calling Rohini a City would be wrong and search engines read
+       it, so `areaType` is Place and `within` nests it inside the City of
+       Delhi. `within` is the general form of the `country` field the three
+       international rows use.
+
+       Content: because this page and the Delhi page could compete for the
+       same searches, the copy here is written for the North West Delhi
+       catchment specifically and shares no sentences with the Delhi page.
+       It is still a service area, not an office — the only published office
+       is Rajouri Garden, and nothing here implies otherwise. */
+    id: 'B19',
+    slug: 'rohini',
+    city: 'Rohini',
+    region: 'india',
+    type: 'service-area',
+    areaType: 'Place',
+    within: { type: 'City', name: 'Delhi' },
+    seo: {
+      title: 'Italy Education Consultants in Rohini, Delhi',
+      description:
+        'Study-in-Italy guidance for students in Rohini, North West Delhi: public university admissions, DSU scholarships and Type D student visa support.',
+    },
+    intro: [
+      'Rohini is one of Delhi’s largest planned sub-cities, and the applications we see from its sectors tend to come from two groups: students finishing Class 12 at the CBSE schools across the sectors, and engineering or management graduates from the colleges around North West Delhi, Maharaja Agrasen Institute of Technology in Sector 22 and Delhi Technological University up Bawana Road among them. Italy answers both well — English-taught degrees at public universities, tuition calculated against family income rather than a flat international rate, and a scholarship system open to international students.',
+      'Counselling for Rohini runs from our Rajouri Garden office, close enough that most families prefer to come in with the documents on the table rather than work through them on a call. Walk in with your marksheets, or call first and we will keep a slot. Everything can be done online instead if that suits you better.',
+      'One thing worth knowing before you start: an Italian application is not a UK or Canada application with different forms. Universitaly pre-enrolment and document recognition, the Declaration of Value or a CIMEA statement, both sit outside the university’s own deadline and run on their own clock. Together they are usually what decides whether a September intake is realistic or whether you are really applying for the year after.',
+    ],
+  },
 
   /* -------------------------- INTERNATIONAL -------------------------- */
   /* Canada, Australia and the USA were removed on 24 Nov 2026; their old URLs

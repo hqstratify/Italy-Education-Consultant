@@ -110,12 +110,17 @@ export default function SimpleLocationPage({ slug }) {
         // decide this: Dubai is an international CITY while Nepal and
         // Bangladesh are COUNTRIES. India rows are all cities, so the
         // field defaults.
+        // `within` nests the area inside a larger one and is the general
+        // form: Rohini is a Place inside the City of Delhi, while the
+        // international rows use `country` to sit inside a Country.
         areaServed: {
           '@type': branch.areaType ?? 'City',
           name: branch.city,
-          ...(branch.country
-            ? { containedInPlace: { '@type': 'Country', name: branch.country } }
-            : {}),
+          ...(branch.within
+            ? { containedInPlace: { '@type': branch.within.type, name: branch.within.name } }
+            : branch.country
+              ? { containedInPlace: { '@type': 'Country', name: branch.country } }
+              : {}),
         },
         availableChannel: [{ '@type': 'ServiceChannel', serviceType: 'Online consultation' }],
       };

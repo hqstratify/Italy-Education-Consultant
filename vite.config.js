@@ -52,6 +52,7 @@ export default defineConfig({
         loc16: resolve(__dirname, 'italy-education-consultants-dubai/index.html'),
         loc17: resolve(__dirname, 'italy-education-consultants-nepal/index.html'),
         loc18: resolve(__dirname, 'italy-education-consultants-bangladesh/index.html'),
+        loc19: resolve(__dirname, 'italy-education-consultants-rohini/index.html'),
         privacy: resolve(__dirname, 'privacy-policy/index.html'),
         terms: resolve(__dirname, 'terms-and-conditions/index.html'),
         disclaimer: resolve(__dirname, 'disclaimer/index.html'),
