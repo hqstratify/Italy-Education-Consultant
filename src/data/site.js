@@ -39,27 +39,31 @@ export const GOOGLE_REVIEWS_URL = 'https://maps.app.goo.gl/w7wQryRTsKEsRbgY6';
  * correction C12 (which had assumed it belonged to a different brand).
  */
 /**
- * Hero eyebrow rating (brief 2.1 A: "Rajouri Garden, New Delhi · ★5.0 Google rating").
+ * Hero eyebrow rating, and the figures shown in the trust bar, the reviews
+ * section and the student stories page. All four read this one object.
  *
- * Owner-confirmed 24 Nov 2026 as a 5-star rating. Set to 38 on 30 Nov 2026
- * from the count Google prints beside the business name on the live listing.
+ * Set to 4.9 from 41 reviews on 8 Dec 2026, read off the live Google
+ * listing. BOTH numbers changed: the rating is no longer 5.0, because a
+ * review below five stars has landed.
  *
- * It was 43 before that, taken on 25 Nov from the rating histogram (41
- * five-star + 2 four-star), because the headline count was drifting between
- * 39, 42 and 43 across page loads. The headline has since settled at 38, so
- * the headline is what we publish now: it is the number a visitor sees when
- * they click through, and matching it is what matters.
+ * History, because it shows how fast this moves and in which directions:
  *
- * DO NOT assume this figure only grows. It went 43 -> 38, because Google
- * removes reviews it judges to be spam or policy violations. Re-read the
- * live listing before changing it, and never round up or carry an old
- * number forward.
+ *   25 Nov  5.0 / 43   histogram (41 five-star + 2 four-star); the headline
+ *                      count was drifting between 39, 42 and 43 per load
+ *   30 Nov  5.0 / 38   headline count; five reviews had gone
+ *    8 Dec  4.9 / 41   headline count and rating, both moved
  *
- * `count` must never be a guess: the UI omits it entirely when null, which
- * is better than a figure a visitor can disprove in one click. Keep `stars`
- * in step with what Google actually displays.
+ * So: the count goes DOWN as well as up, because Google removes reviews it
+ * judges to be spam or policy violations, and the rating is not fixed at
+ * 5.0 either. Never carry an old number forward, never round up, and read
+ * the live listing — not the histogram, not a cached search result — before
+ * changing either field.
+ *
+ * A site claiming a higher rating than the listing it links to is worse
+ * than one claiming nothing: `count` may be set to null, and the UI then
+ * omits it entirely. Consider doing that if this needs correcting again.
  */
-export const GOOGLE_RATING = { stars: '5.0', count: 38 };
+export const GOOGLE_RATING = { stars: '4.9', count: 41 };
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/iestudyitaly';
 export const INSTAGRAM_HANDLE = '@iestudyitaly';
