@@ -5,11 +5,12 @@
   "type": "module",
   "description": "One-page website for Italy Education Consultants, Rajouri Garden, New Delhi.",
   "scripts": {
-    "dev": "node scripts/generate-sitemap.mjs && vite",
-    "prebuild": "node scripts/generate-sitemap.mjs",
+    "dev": "node scripts/generate-sitemap.mjs && node scripts/inject-static-fallback.mjs && vite",
+    "prebuild": "node scripts/generate-sitemap.mjs && node scripts/inject-static-fallback.mjs",
     "build": "vite build",
     "sitemap": "node scripts/generate-sitemap.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "fallback": "node scripts/inject-static-fallback.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.454.0",
