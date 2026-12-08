@@ -51,8 +51,6 @@ const HOURS = 'Monday–Saturday, 10:00 AM – 7:00 PM';
  *  stylesheet exists at the moment this markup is on screen. */
 const S = {
   wrap: "max-width:52rem;margin:0 auto;padding:3.5rem 1.5rem;font-family:Georgia,'Times New Roman',serif;color:#12372A",
-  eyebrow:
-    "margin:0 0 1rem;font:600 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#B9583C",
   h1: 'margin:0 0 1.25rem;font-size:2rem;line-height:1.15;font-weight:400',
   p: "margin:0 0 1rem;font:400 16px/1.65 system-ui,-apple-system,sans-serif;color:#3a3a38",
   meta: "margin:1.75rem 0 0;font:400 15px/1.7 system-ui,-apple-system,sans-serif;color:#3a3a38",
@@ -88,7 +86,8 @@ const LINKS = [
 function headingFor(dir, title) {
   const branch = BRANCHES.find((b) => dir === `italy-education-consultants-${b.slug}`);
   if (branch) return `Italy Education Consultants in ${branch.city}`;
-  if (dir === '.') return 'Italy Education Consultants';
+  // The homepage's real rendered h1, not the brand name on its own.
+  if (dir === '.') return 'Italy Education Consultants in Delhi';
   // Otherwise the <title>, minus the brand suffix it carries for search.
   return decode(title)
     .replace(/\s*[|–-]\s*Italy Education Consultants\s*$/i, '')
@@ -112,7 +111,11 @@ function block(dir, title, description) {
   return [
     START,
     `      <div style="${S.wrap}">`,
-    `        <p style="${S.eyebrow}">Italy Education Consultants</p>`,
+    // No brand eyebrow above the heading: every heading already begins with
+    // or contains the brand name, and repeating it made the extracted text
+    // read as "Italy Education Consultants Italy Education Consultants
+    // Italy Education Consultants in ...", which is the kind of repetitive
+    // boilerplate an automated quality check reads badly.
     `        <h1 style="${S.h1}">${esc(h1)}</h1>`,
     paras,
     `        <p style="${S.meta}">${esc(NAP)}<br>`,
