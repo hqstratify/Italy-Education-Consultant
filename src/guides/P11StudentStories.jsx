@@ -2,6 +2,7 @@ import GuidePage, { H2, H3, P, Table, CtaBox, Note, GuideLink } from './GuidePag
 import { GUIDE_IMAGES } from '../data/images';
 import {
   STUDENT_STORIES,
+  TESTIMONIALS,
   STUDENT_VIDEOS,
   STORY_STATS,
   GOOGLE_RATING,
@@ -142,10 +143,11 @@ export default function P11StudentStories() {
       {STUDENT_STORIES.length > 0 ? (
         STUDENT_STORIES.map((story) => <StoryCard key={story.name + story.university} story={story} />)
       ) : (
-        <Note title="Reviews coming soon">
+        <Note title="Full journeys coming soon">
           We are collecting written consent from students currently studying in Italy before
-          publishing their stories here. We will never publish an invented or anonymous story. If
-          you studied with us and would like to share yours, call {PHONE_DISPLAY}. See “Share
+          publishing their full journeys here. We will never publish an invented or anonymous
+          story. In the meantime, the reviews our students have left on Google are below. If you
+          studied with us and would like to share your journey, call {PHONE_DISPLAY}. See “Share
           your story” below.
         </Note>
       )}
@@ -163,9 +165,33 @@ export default function P11StudentStories() {
 
       <H2 id="google-reviews">What students say on Google</H2>
       <P>
-        We don’t reprint review text here as our own content. Read what our students have written,
-        in full and unedited, on our Google Business Profile.
+        These are reviews students have left on our Google Business Profile, quoted as excerpts.
+        Nothing is reworded and no claim is added: spelling and capitalisation are tidied where a
+        sentence would otherwise be hard to read, and each quote is cut at a sentence boundary.
+        Read them in full, unedited and alongside every other review, on Google.
       </P>
+
+      {TESTIMONIALS.map((t) => (
+        <figure
+          key={t.name}
+          className="mt-6 rounded-2xl border border-forest/10 bg-ivory/60 p-6 sm:p-7"
+        >
+          <blockquote className="text-[16px] leading-relaxed text-charcoal/80">
+            “{t.quote}”
+          </blockquote>
+          <figcaption className="mt-4 flex items-center gap-2.5 text-[14px]">
+            <span
+              aria-hidden="true"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest/10 text-[11px] font-bold text-forest"
+            >
+              {t.initials}
+            </span>
+            <span className="font-semibold text-forest">{t.name}</span>
+            <span className="text-charcoal/45">· {t.meta}</span>
+          </figcaption>
+        </figure>
+      ))}
+
       <P>
         <a
           href={GOOGLE_REVIEWS_URL}

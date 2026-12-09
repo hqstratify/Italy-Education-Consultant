@@ -297,7 +297,7 @@ export const CONTENT_PAGES = [
     label: 'Student Reviews',
     group: 'Top',
     publish: '2027-02-10',
-    published: false,
+    published: true,
     priority: '0.7',
   },
   {
